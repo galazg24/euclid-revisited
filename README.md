@@ -6,7 +6,7 @@
 
 This project follows Euclid’s propositions from classical mathematical text into Lean and back into mathematical prose. The formal development makes the objects, hypotheses and steps available for inspection. The reconstructed books explain what the proofs establish and which assumptions they use. A reader can follow the exposition without installing Lean.
 
-Repository release **v1.0.0** covers **Books I and II**. Edition **4.1** adds title-page credit and licence information to the reconstructed books. The [complete LaTeX source](books/source/elements-latex) accompanies the three volumes. Lean **4.35.0** identifies the compiler for the accepted Books I–II proof library. Subsequent books are outside this distribution.
+Repository release **v1.0.0** covers **Books I and II**. The authors accepted back-translation **Edition 4.1**, and Fabian Januszewski signed its scholarly edition tag. [Acceptance and signature verification](provenance/edition-4.1/ACCEPTANCE.md) The [complete LaTeX source](books/source/elements-latex) accompanies the three volumes. Lean **4.35.0** identifies the compiler for the accepted Books I–II proof library. Subsequent books are outside this distribution.
 
 ## Read a proposition in Lean
 

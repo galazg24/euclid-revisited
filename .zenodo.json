@@ -12,7 +12,7 @@
       "orcid": "0000-0002-3184-237X"
     }
   ],
-  "description": "This research software contains Lean formalisations of Books I and II of Euclid’s Elements, the English back-translation (Edition 4.1), and the records needed to inspect the correspondence between propositions, formal proofs and reconstructed exposition. The principal proof library uses Lean 4.35.0. Historical Lean 4.31.0 developments and models accompany it. Attributed excerpts and adaptations from Richard Fitzpatrick’s translation are included with his permission.",
+  "description": "This research software contains Lean formalisations of Books I and II of Euclid’s Elements, the accepted English back-translation (signed Edition 4.1), and the records needed to inspect the correspondence between propositions, formal proofs and reconstructed exposition. The principal proof library uses Lean 4.35.0. Historical Lean 4.31.0 developments and models accompany it. Attributed excerpts and adaptations from Richard Fitzpatrick’s translation are included with his permission.",
   "upload_type": "software",
   "keywords": [
     "Euclid",

@@ -6,4 +6,4 @@ The earlier editorial review examined Edition 4.1 at `1b4ca02c777faf88dd2a4b848b
 
 Edition 4.0 remains in the private historical archive at `47aafc494da165621ec4a6a9d995e6d747f33d40`, signed tag object `b6fca1c17c6eebdc5e5410ef8a657b7b8deb847c`. The private archive retains its full sources and PDFs, acceptance records, signatures, manifests and independent verification evidence. [Historical source and acceptance record](../README.md) · [Current build and verification](../../verification/EDITION.md)
 
-The [final apostrophe correction, hashes and reproduction findings](FINAL_TITLE_PAGES.md) identify the volumes prepared for owner signing.
+The [final apostrophe correction, hashes and reproduction findings](FINAL_TITLE_PAGES.md) identify the three volumes certified by Fabian’s [signed edition tag](ACCEPTANCE.md).

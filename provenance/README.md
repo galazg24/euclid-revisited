@@ -26,6 +26,6 @@ Fernando’s November 6 documentary acceptance accompanies the joint-acceptance 
 
 ## Edition 4.1
 
-Edition 4.1 carries the Fitzpatrick acknowledgement and scoped licence on the title pages. The [edition dossier](edition-4.1/README.md) records the verified relationship to Edition 4.0. The distributed TeX directory contains the complete effective source set for Edition 4.1.
+The [Edition 4.1 acceptance record](edition-4.1/ACCEPTANCE.md) identifies Fabian’s verified signature and Fernando’s documentary acceptance. Edition 4.1 carries the Fitzpatrick acknowledgement and scoped licence on the title pages. The [edition dossier](edition-4.1/README.md) records the verified relationship to Edition 4.0. The distributed TeX directory contains the complete effective source set for Edition 4.1.
 
 The four file-register entries marked “this distribution” identify the corrected title input and its three PDF outputs directly by blob and SHA-256. [Final title-page verification](edition-4.1/FINAL_TITLE_PAGES.md)
