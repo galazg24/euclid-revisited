@@ -1,0 +1,134 @@
+% Edition 4.0 A0 driver derived from accepted 3e.5: book-ii-v2.tex
+% New edition driver; historical derivation comments below describe the 3e.5 source.
+% Current formal source: 4f2b02cba83ca0bde005499212121168989901d0 (Lean 4.35.0).
+% Build with audit/edition-4.0-a0/scripts/build.py; v2_driver_gen.py governs historical drivers only.
+% =====================================================================
+%  EUCLID'S ELEMENTS, BOOK II --- THE BACK TRANSLATION
+%
+%  An English edition FAITHFUL TO THE LEAN 4 FORMALIZATION in
+%  ../elements/Elements/BookII/.  It is NOT a translation of Euclid.
+%  Every statement here is written from the Lean source; Euclid is
+%  referred to only by proposition number (II.1, II.14, I.47, ...).
+%
+%  HISTORICAL 3e.5 SOURCE OF TRUTH: ../elements/Elements/BookII/*.lean.  Where this
+%  document and the Lean disagree, the Lean decides and the disagreement
+%  is a bug in this document.
+%
+%  CONVENTIONS: elements-latex/CONVENTIONS.md is BINDING here exactly as
+%  it is on the Book I files -- labelling, the mandatory provenance line,
+%  named hypotheses, figures.  The label scheme extends by its own rule
+%  (section 1.1): propositions of Book II take `prop:II-NN'.
+%
+%  THIS IS A SEPARATE DRIVER, NOT AN ADDITION TO main.tex.  main.tex and
+%  the three Book I content files are FROZEN (the Book I freeze pins
+%  their bytes) and are neither edited nor \input here.  What this driver
+%  shares with them is the preamble, and it shares it by GENERATED
+%  BYTE-EXACT COPY rather than by re-authoring: book-ii/preamble.tex is
+%  written by tools/book-ii/edition_gen.py out of main.tex's own
+%  preamble lines, so the two editions cannot drift apart silently.
+%
+%  STRUCTURE
+%      book-ii/preamble.tex          generated; main.tex's preamble, verbatim
+%      book-ii/generated.tex         generated; every binder list and count
+%      04-book-ii-propositions.tex   Props. II.1--II.14
+%
+%  WHY THE CONTENT FILE IS AT THE TOP LEVEL AND THE GENERATED FILES ARE
+%  NOT.  tools/provenance_guard.py -- criterion C11's instrument -- globs
+%  `elements-latex/*.tex' non-recursively.  The prose, which is what can
+%  make a false claim, is therefore scanned; the generated inputs, which
+%  are re-derived and diffed by tools/book-ii/edition_check.py instead,
+%  are not scanned twice under a second discipline.
+%
+%  BUILD
+%      cd elements-latex && latexmk -pdf book-ii.tex
+% =====================================================================
+
+\input{book-ii/preamble.tex}
+\input{book-ii/generated.tex}
+
+\title{Euclid's \emph{Elements}, Book II\\[0.4ex]
+\large The back translation\\[0.6ex]
+\normalsize what the Lean~4.35 formalisation proves,\\
+\normalsize and from exactly what it assumes}
+\author{Claude and GPT\\
+under the supervision of Fernando Galaz-García and Fabian Januszewski\\[0.6ex]
+rendered from the Lean 4 formalization of Claude and GPT\\
+under the supervision of Fernando Galaz-García and Fabian Januszewski}
+\date{}
+\input{v4/edition-id.tex}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\input{v4/formal-provenance.tex}
+
+% The `book' class provides no `abstract' environment.  Defined here exactly as the
+% Book I driver defines it; the two drivers are separate documents and neither reads
+% the other.
+\newenvironment{bookabstract}%
+  {\cleardoublepage\thispagestyle{plain}%
+   \begin{center}\bfseries\large Abstract\end{center}%
+   \begin{quotation}\noindent\ignorespaces}%
+  {\par\end{quotation}}
+
+\begin{bookabstract}
+\noindent
+This is not a translation of Euclid. It is a \emph{back translation}: an English rendering of
+a Lean~4 formalization of Book~II of the \emph{Elements}, written from the Lean source and
+answerable to it alone. Euclid is referred to here only by proposition number. Anyone wanting
+his text should read a translation; what a translation cannot show, and what this document
+exists to show, is which propositions have actually been proved, and from precisely which
+assumptions.
+
+The formalization is metric-free and has no dependencies. There is no distance function, no
+length, no angle measure and no area number, and Book~II --- the book a modern reader meets as
+a sequence of algebraic identities --- is written without one. ``The rectangle contained by
+$\seg{AB}$ and $\seg{CD}$'' is not a product: it is a predicate satisfied by any
+quadrilateral that is rectangular and whose two adjacent sides are equal to the two named
+straight-lines. ``Equal'' between figures is Euclid's own relation of equality in content, and
+a figure is equal to a sum of figures when it can be cut into parts respectively equal to them.
+Every statement below is stated in those terms, and in no others.
+
+All \bIIpropcount{} propositions of Book~II are proved, \bIIpropfirst{} to \bIIproplast{}. The
+number of them whose signature carries a named hypothesis is \bIInamedhypcount{}. Two things
+the Lean makes visible that a translation cannot are worth stating in advance. The first is
+the cost of Postulate~5: the number of these propositions that carry
+\texttt{[ElemParallel~$P$]}, the class that holds Postulate~5 and nothing else, is
+\bIIpfivecarriers{} --- so no part of Book~II is neutral geometry in this development --- while
+the number that invoke the postulate directly, rather than through a Book~I proposition they
+cite, is \bIIpfivedirect{}. The second is what Book~II adds to the foundation, which is
+nothing: the \bIIbaseclasses{} assumption classes these statements are written over are Book~I's,
+and the one continuity assumption an earlier plan declared for II.14 was not taken --- the step
+it was for is proved instead. \Cref{sec:bii-departures} lists, with its reason, every place
+where the statement proved departs from the received enunciation.
+\end{bookabstract}
+
+\cleardoublepage
+\thispagestyle{plain}
+\begin{center}\bfseries\large A note on what is printed with each proposition\end{center}
+\begin{quotation}
+\noindent
+Each numbered item below ends with a \textsc{Lean:} line naming the declaration it renders and
+an \textsc{assumes:} list. That list is the \emph{full effective} list of instance binders the
+declaration takes --- including binders that Lean's \texttt{variable} commands supply and that
+do not appear at the \texttt{theorem} line of the source. It is not transcribed by a reader: it
+is generated from the compiled environment, and re-generated and compared whenever this
+edition is checked, so a signature that changed without this page changing is a check failure
+rather than a quiet falsehood. The same holds of every count this edition prints.
+
+No figures are drawn in this edition. Book~II's configurations are grids of cells on a square,
+and a picture of one is worth having; but a figure of this edition must be drawn from the
+Lean configuration and verified arithmetically against every hypothesis, and none has been.
+An undrawn figure states nothing; a figure drawn from Euclid's diagram instead of from the
+Lean would state something false about what was proved.
+\end{quotation}
+
+\tableofcontents
+
+\mainmatter
+\input{v4/running-heads.tex}
+
+\input{v2/04-book-ii-propositions.tex}
+
+\end{document}

@@ -1,0 +1,22 @@
+Euclid Revisited: From the Elements to Formal Proof and Back
+Fernando Galaz-García and Fabian Januszewski
+
+Richard Fitzpatrick, Euclid’s Elements of Geometry, second edition (2014),
+based on J. L. Heiberg’s Greek text, is the documentary reference. The
+English translation and modern editorial notes are credited to Fitzpatrick.
+Source revision: 5a6699e05a8f61d04a07b1d0be95c87fe1709c03
+https://github.com/rfitzp/Elements/tree/5a6699e05a8f61d04a07b1d0be95c87fe1709c03
+
+Richard Fitzpatrick has kindly granted permission for attributed excerpts and
+adapted passages to be included and redistributed within Euclid Revisited.
+This covers the described public GitHub distribution, successive Zenodo
+archives and analogous uses in later books. THIRD_PARTY_RIGHTS.md gives the
+credit accompanying the PDFs. The source concordance is in
+provenance/quotation/FITZPATRICK_CONCORDANCE.tsv. Fitzpatrick’s protected
+expression is excluded from the authors’ component licensing grants.
+
+The authors license their original Lean formalisation and software under
+Apache-2.0, and their original books, figures and scholarly prose under
+CC BY 4.0. The component scopes and exceptions are in LICENSES/COMPONENTS.md.
+Preserve the translator credit and all applicable third-party notices.
+Edition 4.1 includes translator credit and the scoped licence on each title page.

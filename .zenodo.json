@@ -1,0 +1,32 @@
+{
+  "title": "Euclid Revisited: From the Elements to Formal Proof and Back",
+  "creators": [
+    {
+      "name": "Galaz-García, Fernando",
+      "affiliation": "Durham University",
+      "orcid": "0000-0003-3428-5190"
+    },
+    {
+      "name": "Januszewski, Fabian",
+      "affiliation": "Paderborn University",
+      "orcid": "0000-0002-3184-237X"
+    }
+  ],
+  "description": "This research software contains Lean formalisations of Books I and II of Euclid’s Elements, the English back-translation (Edition 4.1), and the records needed to inspect the correspondence between propositions, formal proofs and reconstructed exposition. The principal proof library uses Lean 4.35.0. Historical Lean 4.31.0 developments and models accompany it. Attributed excerpts and adaptations from Richard Fitzpatrick’s translation are included with his permission.",
+  "upload_type": "software",
+  "keywords": [
+    "Euclid",
+    "Elements",
+    "Euclidean geometry",
+    "formal mathematics",
+    "Lean",
+    "interactive theorem proving",
+    "formal verification",
+    "axiomatic geometry",
+    "back-translation",
+    "AI-assisted mathematics",
+    "history of mathematics"
+  ],
+  "notes": "No single license covers this archive. The versioned LICENSE, LICENSES/COMPONENTS.md and THIRD_PARTY_RIGHTS.md identify the scope of Apache-2.0 for original software and CC BY 4.0 for designated original books, figures and scholarly prose. Existing third-party terms are preserved. These grants exclude Richard Fitzpatrick’s protected translation and editorial expression. Permission covers redistribution within the credited project, successive archives and analogous future book releases.",
+  "license": "notspecified"
+}

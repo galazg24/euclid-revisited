@@ -1,0 +1,15 @@
+name = "elements"
+version = "0.1.0"
+defaultTargets = ["Elements"]
+
+# ZERO EXTERNAL DEPENDENCIES.
+# There is deliberately no [[require]] section: no Mathlib, no Batteries, no aesop.
+# The reason is auditability: every assumption of this development is a field of a
+# typeclass in Elements/Axioms.lean, and an independent reader can check by
+# inspection that nothing else is ever consumed.  See DESIGN.md.
+
+[[lean_lib]]
+name = "Elements"
+# Generated package (palomar/generate, T2): build Books I and II by default.
+# The source `Elements.lean` does not import `Elements.BookII`.
+roots = ["Elements", "Elements.BookII"]

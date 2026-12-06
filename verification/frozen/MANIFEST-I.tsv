@@ -1,0 +1,215 @@
+[env]	key	value
+env	toolchain	4.31.0
+env	declarations	2274
+env	modules	94
+[canonical]	prop	lean_name	module	lean_file	kind	instance_classes	named_hypothesis_binders	postulate_5	designation
+canonical	I.1	Elements.prop_I_1	Elements.BookI	BookI.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.2	Elements.prop_I_2	Elements.BookI	BookI.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.3	Elements.prop_I_3	Elements.BookI	BookI.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.4	Elements.prop_I_4_figure	Elements.Area	Area.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemSAS,Elements.ElemArea	NONE	NO	STAGE-DESIGNATION.md:289
+canonical	I.5	Elements.prop_I_5_full	Elements.BookI	BookI.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm	NONE	NO	STAGE-DESIGNATION.md:575
+canonical	I.6	Elements.prop_I_6	Elements.BookI	BookI.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.7	Elements.prop_I_7	Elements.BookI_07	BookI_07.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngles,Elements.ElemAngleArm,Elements.ElemAngleCN5	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.8	Elements.prop_I_8	Elements.BookI_08_euclid_order	BookI_08_euclid_order.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	STAGE-DESIGNATION.md:357
+canonical	I.9	Elements.prop_I_9	Elements.BookI_09_12	BookI_09_12.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	STAGE-DESIGNATION.md:303
+canonical	I.10	Elements.prop_I_10	Elements.BookI_09_12	BookI_09_12.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.11	Elements.prop_I_11	Elements.BookI_09_12	BookI_09_12.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.12	Elements.prop_I_12	Elements.BookI_12_22_23	BookI_12_22_23.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.13	Elements.prop_I_13	Elements.BookI_13_15	BookI_13_15.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemCircleRay,Elements.ElemCircleCircle	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.14	Elements.prop_I_14	Elements.BookI_13_15	BookI_13_15.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemAngleArm,Elements.ElemAngleCN5	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.15	Elements.prop_I_15	Elements.BookI_13_15	BookI_13_15.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemCircleRay,Elements.ElemCircleCircle	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.16	Elements.prop_I_16	Elements.BookI_16_18	BookI_16_18.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.17	Elements.prop_I_17	Elements.BookI_16_18	BookI_16_18.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.18	Elements.prop_I_18	Elements.BookI_18_21	BookI_18_21.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.19	Elements.prop_I_19_unconditional	Elements.BookI_18_21	BookI_18_21.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	STAGE-DESIGNATION.md:291
+canonical	I.20	Elements.prop_I_20_unconditional	Elements.BookI_18_21	BookI_18_21.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	STAGE-DESIGNATION.md:292
+canonical	I.21	Elements.prop_I_21	Elements.BookI_39_40	BookI_39_40.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.22	Elements.prop_I_22	Elements.BookI_12_22_23	BookI_12_22_23.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.23	Elements.prop_I_23	Elements.BookI_12_22_23	BookI_12_22_23.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.24	Elements.prop_I_24	Elements.BookI_21_24_25	BookI_21_24_25.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.25	Elements.prop_I_25	Elements.BookI_21_24_25	BookI_21_24_25.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.26	Elements.prop_I_26	Elements.BookI_24_26	BookI_24_26.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.27	Elements.prop_I_27	Elements.BookI_27_29	BookI_27_29.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.28	Elements.prop_I_28	Elements.BookI_27_29	BookI_27_29.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.29	Elements.prop_I_29	Elements.BookI_27_29	BookI_27_29.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemParallel,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.30	Elements.prop_I_30'	Elements.BookI_30	BookI_30.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemParallel,Elements.ElemAngles,Elements.ElemAngleCN5	NONE	YES	STAGE-DESIGNATION.md:539
+canonical	I.31	Elements.prop_I_31	Elements.BookI_30_34	BookI_30_34.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles	NONE	NO	default (bare prop_I_N; no register row)
+canonical	I.32	Elements.prop_I_32	Elements.BookI_30_34	BookI_30_34.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.33	Elements.prop_I_33	Elements.BookI_30_34	BookI_30_34.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemParallel,Elements.ElemAngles	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.34	Elements.prop_I_34_full	Elements.BookI_35_38	BookI_35_38.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea	NONE	YES	STAGE-DESIGNATION.md:615
+canonical	I.35	Elements.prop_I_35	Elements.BookI_35_38	BookI_35_38.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.36	Elements.prop_I_36	Elements.BookI_36_40	BookI_36_40.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.37	Elements.prop_I_37	Elements.BookI_35_38	BookI_35_38.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaHalves	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.38	Elements.prop_I_38	Elements.BookI_36_40	BookI_36_40.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaHalves	NONE	YES	STAGE-DESIGNATION.md:304
+canonical	I.39	Elements.prop_I_39	Elements.BookI_39_40	BookI_39_40.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaCN5,Elements.ElemAreaHalves	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.40	Elements.prop_I_40	Elements.BookI_39_40	BookI_39_40.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaCN5,Elements.ElemAreaHalves	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.41	Elements.prop_I_41	Elements.BookI_39_41	BookI_39_41.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaHalves	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.42	Elements.prop_I_42_exists	Elements.BookI_42_exists	BookI_42_exists.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaHalves	NONE	YES	STAGE-DESIGNATION.md:413
+canonical	I.43	Elements.prop_I_43	Elements.BookI_38_median	BookI_38_median.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaHalves	NONE	YES	STAGE-DESIGNATION.md:385
+canonical	I.44	Elements.prop_I_44_exists	Elements.BookI_44_exists	BookI_44_exists.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaHalves	NONE	YES	STAGE-DESIGNATION.md:414
+canonical	I.45	Elements.prop_I_45_unconditional	Elements.BookI_45_final	BookI_45_final.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaHalves	NONE	YES	STAGE-DESIGNATION.md:476
+canonical	I.46	Elements.prop_I_46	Elements.BookI_43_46	BookI_43_46.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel	NONE	YES	default (bare prop_I_N; no register row)
+canonical	I.47	Elements.prop_I_47_full	Elements.BookI_47_assembly	BookI_47_assembly.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaHalves	NONE	YES	STAGE-DESIGNATION.md:293
+canonical	I.48	Elements.prop_I_48	Elements.BookI_48	BookI_48.lean	theorem	Elements.ElemPlane,Elements.ElemDim,Elements.ElemCircleRay,Elements.ElemCircleCircle,Elements.ElemSAS,Elements.ElemAngleArm,Elements.ElemAngleCN5,Elements.ElemAngles,Elements.ElemParallel,Elements.ElemArea,Elements.ElemAreaHalves,Elements.ElemAreaCN5	NONE	YES	default (bare prop_I_N; no register row)
+[hypothesis]	name	binder_sites	carrier_declarations	canonical_carriers	status
+hypothesis	CopiedCrossbar.AngDiffCongrHyp	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.AngRayUniqueHyp	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.AngSumCongrHyp	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.AngTotalityHyp	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.AngTrichotomyHyp	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.AngleTransferHyp	2	2	NONE	LIVE_BINDER
+hypothesis	Elements.ApexHyp	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.EquidistOffLineHyp	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.I18Hyp	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.AccessibleEndpointToSideS8B	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.AccessibleEquivalenceS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.AccessibleSideToEndpointsS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.BlockedDiagonalInside	3	3	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.BoundaryExteriorNudgeS8B	5	5	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.BoundaryPointReachableS8B	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.CertifiedTriangulationExists	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.CommonExteriorPointForSplitS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.CommonGenericRayForSplitS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.EmptyEarChordVisible	2	2	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.EmptyEarRadialClearance	3	3	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.EmptyExtremeEarInside	3	3	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.FarCapExistence	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.GenericRayOffLineExists	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.GeometricInternalDiagonalExists	6	6	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.LocalSegmentInsideTransport	9	9	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.MaximalLayerExists	10	10	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.MaximalLayerVisibility	12	12	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.NoncollinearGenericRayParity	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.NormalizedArcChildrenExists	3	3	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.NormalizedBoundaryIntersectionS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.NormalizedBoundaryUnionS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.NormalizedInternalSplitSourceSoundS8B	2	2	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.NormalizedSplitParityXorS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.OutsideAccessibilityS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.ParentOutsideChildrenOutsideS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.ProjectingSliceSeedPrinciple	4	4	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.ProjectingSliceSeedPrincipleStrict	4	4	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.ProjectingVertexDataExists	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.RayTruncationAtTwoCap	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.SameAspectAccessibilityS8B	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.I45Research.SegmentParityTransportS8B	7	7	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.SegmentTriangleCrossingParity	11	11	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.SimplePolygonRayParityCoherenceS8	6	6	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.TriangleBoundaryParityPrinciple	4	4	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.TwoGateAccessibilityExistsS8B	10	10	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.TwoRayFarCapExists	2	2	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.VertexArcSplitExists	2	2	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.VisibleChordInsideAtI45Interface	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.VisibleChordInsidePrinciple	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.VisibleVertexRayParityTransport	2	2	NONE	LIVE_BINDER
+hypothesis	Elements.I45Research.WayAspectTransportS8B	2	2	NONE	LIVE_BINDER
+hypothesis	Elements.SSSHyp	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.SegNondegHyp	1	1	NONE	LIVE_BINDER
+hypothesis	Elements.SquareLtHyp	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+hypothesis	Elements.TriIneqHyp	0	0	NONE	DISCHARGED_NO_BINDER_SITE
+[postulate5]	key	value
+postulate5	canonical_carriers	I.29,I.30,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48
+postulate5	canonical_carrier_count	19
+postulate5	first_canonical_carrier	I.29
+postulate5	declarations_carrying_class	124
+postulate5	declarations_carrying_class_i45research	50
+postulate5	declarations_carrying_class_machinery	1
+postulate5	declarations_carrying_class_rest	73
+postulate5	declarations_invoking_post_5	2
+postulate5	invokers	Elements.angleTransfer_side_controlled,Elements.prop_I_29
+[vocabulary]	name	kind	module	is_root	is_class	root_of
+vocabulary	Elements.AllDistinct	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.AngLt	def	Elements.Axioms	YES	NO	I.16,I.17,I.18,I.19,I.21,I.24,I.25
+vocabulary	Elements.AngSum	def	Elements.BookI_30_34	YES	NO	I.32,I.34
+vocabulary	Elements.ChordSides	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Circle	inductive	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Collinear	def	Elements.Axioms	YES	NO	I.1,I.13,I.15,I.16,I.17,I.18,I.19,I.20,I.22,I.23,I.24,I.25,I.26,I.32,I.4,I.42,I.44,I.45,I.47,I.48,I.5,I.6,I.8,I.9
+vocabulary	Elements.ConvexFig	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Cut	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.CutChain	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.CutWhole	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Dihedral	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Dissect	inductive	Elements.Axioms	YES	NO	I.47,I.48
+vocabulary	Elements.Dissect.cut	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Dissect.glue	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Dissect.refine	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Dissect.refl	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Dissect.triangulated	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Double	def	Elements.Axioms	YES	NO	I.34,I.41
+vocabulary	Elements.EdgeAdjacent	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.ElemAngleArm	inductive	Elements.Axioms	YES	YES	I.10,I.11,I.12,I.13,I.14,I.15,I.16,I.17,I.18,I.19,I.20,I.21,I.23,I.24,I.25,I.26,I.27,I.28,I.29,I.30,I.31,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48,I.5,I.6,I.7,I.8,I.9
+vocabulary	Elements.ElemAngleCN5	inductive	Elements.Axioms	YES	YES	I.10,I.11,I.12,I.14,I.16,I.17,I.18,I.19,I.20,I.21,I.23,I.24,I.25,I.26,I.27,I.28,I.29,I.30,I.31,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48,I.6,I.7,I.8,I.9
+vocabulary	Elements.ElemAngles	inductive	Elements.Axioms	YES	YES	I.10,I.11,I.12,I.16,I.17,I.18,I.19,I.20,I.21,I.23,I.24,I.25,I.26,I.27,I.28,I.29,I.30,I.31,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48,I.7,I.8,I.9
+vocabulary	Elements.ElemArea	inductive	Elements.Axioms	YES	YES	I.34,I.35,I.36,I.37,I.38,I.39,I.4,I.40,I.41,I.42,I.43,I.44,I.45,I.47,I.48
+vocabulary	Elements.ElemArea.FigEq	def	Elements.Axioms	YES	NO	I.35,I.36,I.37,I.38,I.39,I.4,I.40,I.42,I.43,I.44,I.45,I.47,I.48
+vocabulary	Elements.ElemAreaCN5	inductive	Elements.Axioms	YES	YES	I.39,I.40,I.48
+vocabulary	Elements.ElemAreaHalves	inductive	Elements.Axioms	YES	YES	I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.47,I.48
+vocabulary	Elements.ElemCircleCircle	inductive	Elements.Axioms	YES	YES	I.1,I.10,I.11,I.12,I.13,I.15,I.16,I.17,I.18,I.19,I.2,I.20,I.21,I.22,I.23,I.24,I.25,I.26,I.27,I.28,I.29,I.3,I.30,I.31,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48,I.5,I.6,I.7,I.8,I.9
+vocabulary	Elements.ElemCircleRay	inductive	Elements.Axioms	YES	YES	I.1,I.10,I.11,I.12,I.13,I.15,I.16,I.17,I.18,I.19,I.2,I.20,I.21,I.22,I.23,I.24,I.25,I.26,I.27,I.28,I.29,I.3,I.30,I.31,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48,I.5,I.6,I.7,I.8,I.9
+vocabulary	Elements.ElemDim	inductive	Elements.Axioms	YES	YES	I.1,I.10,I.11,I.12,I.13,I.14,I.15,I.16,I.17,I.18,I.19,I.2,I.20,I.21,I.22,I.23,I.24,I.25,I.26,I.27,I.28,I.29,I.3,I.30,I.31,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.4,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48,I.5,I.6,I.7,I.8,I.9
+vocabulary	Elements.ElemParallel	inductive	Elements.Axioms	YES	YES	I.29,I.30,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48
+vocabulary	Elements.ElemPlane	inductive	Elements.Axioms	YES	YES	I.1,I.10,I.11,I.12,I.13,I.14,I.15,I.16,I.17,I.18,I.19,I.2,I.20,I.21,I.22,I.23,I.24,I.25,I.26,I.27,I.28,I.29,I.3,I.30,I.31,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.4,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48,I.5,I.6,I.7,I.8,I.9
+vocabulary	Elements.ElemPlane.AngCong	def	Elements.Axioms	YES	NO	I.13,I.14,I.15,I.23,I.26,I.27,I.28,I.29,I.34,I.4,I.42,I.44,I.45,I.5,I.6,I.8,I.9
+vocabulary	Elements.ElemPlane.Btw	def	Elements.Axioms	YES	NO	I.10,I.13,I.14,I.15,I.16,I.17,I.20,I.21,I.28,I.29,I.3,I.32,I.43,I.47,I.5
+vocabulary	Elements.ElemPlane.Line	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.ElemPlane.On	def	Elements.Axioms	YES	NO	I.11,I.12,I.14,I.31,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.7
+vocabulary	Elements.ElemPlane.SegCong	def	Elements.Axioms	YES	NO	I.10,I.2,I.20,I.21,I.22,I.24,I.25,I.26,I.3,I.33,I.34,I.36,I.38,I.4,I.40,I.5,I.6,I.7,I.8
+vocabulary	Elements.ElemSAS	inductive	Elements.Axioms	YES	YES	I.10,I.11,I.12,I.13,I.15,I.16,I.17,I.18,I.19,I.20,I.21,I.23,I.24,I.25,I.26,I.27,I.28,I.29,I.30,I.31,I.32,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.4,I.40,I.41,I.42,I.43,I.44,I.45,I.46,I.47,I.48,I.5,I.6,I.7,I.8,I.9
+vocabulary	Elements.Equilateral	def	Elements.Axioms	YES	NO	I.1
+vocabulary	Elements.Fig	def	Elements.Axioms	YES	NO	I.34,I.35,I.36,I.37,I.38,I.39,I.4,I.40,I.41,I.42,I.43,I.44,I.45,I.47,I.48
+vocabulary	Elements.FigCong	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Forall2	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.ArcEndpointNormalize	inductive	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.ArcEndpointNormalize.dropBoth	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.ArcEndpointNormalize.dropEnd	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.ArcEndpointNormalize.dropStart	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.ArcEndpointNormalize.keep	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.ArcSplit	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.BoundaryEq	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.BoundaryVisible	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.CertifiedTriangulation	inductive	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.CertifiedTriangulation.split	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.CertifiedTriangulation.triangle	ctor	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.ChordInside	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.GeometricInternalDiagonal	inductive	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.Inside	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.NormalizedArcChild	inductive	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.OnBoundary	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.OnRayFwd	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.RayGeneric	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.RayMeetsEdge	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.VertAdj	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.arcFig	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.crossings	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.I45Research.triFig	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.InteriorAngle	def	Elements.Axioms	YES	NO	I.21,I.9
+vocabulary	Elements.IsRight	def	Elements.Axioms	YES	NO	I.11,I.12,I.13,I.47,I.48
+vocabulary	Elements.Line	def	Elements.Axioms	YES	NO	I.11,I.12,I.14,I.27,I.28,I.29,I.30,I.31,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45,I.7
+vocabulary	Elements.OnRay	def	Elements.Axioms	YES	NO	I.22,I.23
+vocabulary	Elements.OnSegment	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.Parallel	def	Elements.Axioms	YES	NO	I.27,I.28,I.29,I.30,I.31,I.33,I.34,I.35,I.36,I.37,I.38,I.39,I.40,I.41,I.42,I.43,I.44,I.45
+vocabulary	Elements.Rot	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.SameSide	def	Elements.Axioms	YES	NO	I.39,I.40,I.7
+vocabulary	Elements.SegCongAt	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.SegLt	def	Elements.Axioms	YES	NO	I.18,I.19,I.20,I.21,I.24,I.25,I.3
+vocabulary	Elements.Sep	def	Elements.Axioms	YES	NO	I.14,I.33
+vocabulary	Elements.SimpleRectilinearFig	def	Elements.Axioms	YES	NO	I.45
+vocabulary	Elements.Square	def	Elements.BookI_46_48	YES	NO	I.46,I.47,I.48
+vocabulary	Elements.SumSegGt	def	Elements.BookI_12_22_23	YES	NO	I.22
+vocabulary	Elements.SumThreeTwoRight	def	Elements.BookI_30_34	YES	NO	I.32
+vocabulary	Elements.SumTwoRight	def	Elements.BookI_13_15	YES	NO	I.13,I.28,I.29
+vocabulary	Elements.TransConfig	inductive	Elements.BookI_27_29	YES	NO	I.27,I.28,I.29
+vocabulary	Elements.figEdges	def	Elements.Axioms	NO	NO	-
+vocabulary	Elements.figEdgesAux	def	Elements.Axioms	NO	NO	-
+[counts]	key	value
+count	canonical_propositions	48
+count	canonical_declarations_with_named_hypothesis_binder	0
+count	named_hypotheses_detected	55
+count	named_hypotheses_i45research	42
+count	named_hypotheses_outside_i45research	13
+count	named_hypotheses_with_zero_binder_sites	22
+count	named_hypotheses_carried_by_a_canonical_proposition	0
+count	postulate_5_canonical_carriers	19
+count	base_classes	12
+count	vocabulary_universe	83
+count	vocabulary_roots	39

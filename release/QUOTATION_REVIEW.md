@@ -1,0 +1,15 @@
+# Historical quotation review before permission
+
+This sheet records the position on 23 November 2026. For the permission received subsequently and the outstanding approval decisions, use the [current disposition](../provenance/quotation/README.md) and [final decision sheet](FINAL_AUTHOR_DECISIONS.md).
+
+**Review scope.** The candidate adds scoped attribution, a concordance, a rights proposal and matching archive metadata to the accepted Books I–II distribution. The authors have agreed to approach Richard Fitzpatrick and intend to obtain written permission before public release. Written permission is pending. This publication choice is compatible with the assessment that the ordinary comparative quotations have a defensible scholarly basis. [Assessment](../provenance/quotation/SCHOLARLY_QUOTATION_ASSESSMENT.md)
+
+| Decision | What needs agreement |
+|---|---|
+| Edited wording | For ledger II.6 and II.10, approve the treatment as constrained mathematical paraphrase or justified editorial change, or record that specific permission covers the edits. The 81-token **direct quotation** of II.10 in the Lean files has a separate, justified comparative purpose. [Ledger classifications](../provenance/quotation/QUOTATION_ADJUDICATION.tsv) |
+| PDF attribution | Approve the companion credit for the three signed PDFs and decide how it will accompany separately shared copies. The edition retains all signed bytes. [Reader’s credit and page references](../THIRD_PARTY_RIGHTS.md) |
+| Hosting and written permission | Record the authors’ assessment of any response on GitHub hosting/forks, the applicable platform uses, Zenodo preservation/downloads and successive versions. Specify the scope actually agreed for future books. If no response or a narrower grant is received, decide its effect together. Only affirmative assent establishes a grant; silence supplies none. [Platform assessment](../verification/PLATFORM_COMPATIBILITY.md) |
+| Component grants | Confirm holder authority and approve Apache-2.0 and CC BY 4.0 only for the respective original components. Preserve existing upstream grants, notices, font rights and translator exclusions. Approve the neutral archive-level rights label and its explanation. [Component matrix](../LICENSES/COMPONENTS.md) |
+| Disclosure and exact commit | Fabian decides on the professional signing principal and attributed historical instructions. Both authors decide on the remaining reachable review records, including the private publication receipt, then approve the same final SHA. If any ancestor is unsuitable, keep this repository private and prepare a separately authorised clean distribution with no private parent. [Disclosure report](../verification/DISCLOSURE.md) |
+
+The direct quotation, reproduction and compilation findings continue to stand on their own evidence. Under the authors’ present plan, approaching the translator is a publication-governance action. It does not turn every independent statement, classical construction or ordinary quotation into material requiring a third-party license.

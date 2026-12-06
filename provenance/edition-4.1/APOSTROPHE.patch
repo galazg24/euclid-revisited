@@ -1,0 +1,22 @@
+--- a/v4/edition-id.tex
++++ b/v4/edition-id.tex
+@@ -4,7 +4,7 @@
+   \begin{minipage}{0.94\textwidth}
+   \normalfont\small\raggedright
+   \textbf{Acknowledgements}\par\smallskip
+-  We thank Richard Fitzpatrick for kindly granting permission to include quotations and adapted passages from his English translation of Euclid\textquotesingle{}s \emph{Elements} in our formalisation and accompanying documentation.\par\medskip
++  We thank Richard Fitzpatrick for kindly granting permission to include quotations and adapted passages from his English translation of Euclid's \emph{Elements} in our formalisation and accompanying documentation.\par\medskip
+   \textbf{Licence}\par\smallskip
+   Fernando Galaz-García and Fabian Januszewski license their original scholarly exposition and diagrams under
+   \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+--- a/verification/compare-editions.py
++++ b/verification/compare-editions.py
+@@ -7,7 +7,7 @@
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ ACK = ("We thank Richard Fitzpatrick for kindly granting permission to include quotations and "
+-       "adapted passages from his English translation of Euclid's Elements in our formalisation "
++       "adapted passages from his English translation of Euclid’s Elements in our formalisation "
+        "and accompanying documentation.")
+ LICENCE = ("Fernando Galaz-García and Fabian Januszewski license their original scholarly "
+            "exposition and diagrams under Creative Commons Attribution 4.0 International "

@@ -1,0 +1,247 @@
+% Edition 4.0 A0 driver derived from accepted 3e.5: book-i-v2.tex
+% New edition driver; historical derivation comments below describe the 3e.5 source.
+% Current formal source: 4f2b02cba83ca0bde005499212121168989901d0 (Lean 4.35.0).
+% Build with audit/edition-4.0-a0/scripts/build.py; v2_driver_gen.py governs historical drivers only.
+% =====================================================================
+%  EUCLID'S ELEMENTS, BOOK I --- THE BACK TRANSLATION
+%
+%  An English edition FAITHFUL TO THE LEAN 4 FORMALIZATION in
+%  ../elements/.  It is NOT a translation of Euclid.  Every statement
+%  here is written from the Lean source; Euclid is referred to only by
+%  proposition number (I.1, I.16, ...).  What this edition can show, and
+%  what no translation can show, is exactly what has been proved and
+%  from exactly which assumptions.
+%
+%  HISTORICAL 3e.5 SOURCE OF TRUTH: ../elements/Elements/*.lean.  Where this document and
+%  the Lean disagree, the Lean decides and the disagreement is a bug in
+%  this document.
+%
+%  STRUCTURE
+%      01-axioms.tex               the assumption base (stage B0)
+%      02-propositions-01-26.tex   Props. I.1--I.26   (later stage)
+%      03-propositions-27-48.tex   Props. I.27--I.48  (later stage)
+%
+%  CONVENTIONS: elements-latex/CONVENTIONS.md is BINDING on every later
+%  stage --- labelling, the mandatory provenance line, named hypotheses,
+%  and the marking of I.8.
+%
+%  FIGURES.  ../original/figures/ holds the German book's diagrams,
+%  which are not Euclid's and do not depict these statements; none of
+%  them is used, and no external graphic is loaded anywhere.  The
+%  figures this document does carry are drawn inline in TikZ, from the
+%  Lean configuration, with the shared styles of tikz-styles.tex.  They
+%  are illustrative: no proof cites one.  See STAGE-DIAGRAMS.md.
+% =====================================================================
+
+\documentclass[11pt,a4paper,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+% ---------------------------------------------------------------------
+%  TikZ, for the figures.  It is part of every TeX Live installation, it
+%  needs no shell escape, and it reads no external file: every figure of
+%  this edition is drawn inline from coordinates written into the .tex.
+%  (PGF pulls in `graphicx' as its own dependency; the document contains
+%  no \includegraphics and loads no image.)  Two libraries are used and
+%  no others: `calc' for arithmetic on coordinates, `angles' for the
+%  angle and right-angle marks.  See STAGE-DIAGRAMS.md for the argument
+%  CONVENTIONS.md 0.3 and 8 require before adding either.
+% ---------------------------------------------------------------------
+\usepackage{tikz}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}   % must be loaded after hyperref and amsthm
+
+% ---------------------------------------------------------------------
+%  Theorem environments.  ONE shared counter (`theorem'), stepped within
+%  chapters, so that no two numbered objects of this edition share a
+%  number and a citation "Axiom 1.12" is unambiguous.
+% ---------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{primitive}[theorem]{Primitive}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{hypothesis}[theorem]{Named hypothesis}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{axiom}{Axiom}{Axioms}
+\Crefname{axiom}{Axiom}{Axioms}
+\crefname{primitive}{Primitive}{Primitives}
+\Crefname{primitive}{Primitive}{Primitives}
+\crefname{definition}{Definition}{Definitions}
+\Crefname{definition}{Definition}{Definitions}
+\crefname{notation}{Notation}{Notations}
+\Crefname{notation}{Notation}{Notations}
+\crefname{hypothesis}{Named hypothesis}{Named hypotheses}
+\Crefname{hypothesis}{Named hypothesis}{Named hypotheses}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+\crefname{theorem}{Theorem}{Theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+
+% ---------------------------------------------------------------------
+%  Notation.  THERE IS NO LENGTH AND NO AREA in this development, so
+%  this edition has no \dist and no \sq: there is nothing for them to
+%  denote.  Segments and angles are named, never measured.
+% ---------------------------------------------------------------------
+\newcommand{\seg}[1]{\overline{#1}}                  % the segment AB
+\newcommand{\ang}[1]{\angle #1}                      % the angle ABC
+\newcommand{\scong}{\equiv}                          % "is equal to", segments
+\newcommand{\acong}{\equiv}                          % "is equal to", angles
+
+% ---------------------------------------------------------------------
+%  The MANDATORY provenance line.  See CONVENTIONS.md section 2.
+%    \lean{lean name}{instance binders / class}
+%  Set ragged so long binder lists break at the brackets.
+% ---------------------------------------------------------------------
+\newcommand{\lean}[2]{%
+  \par\smallskip{\footnotesize\raggedright\setlength{\parindent}{0pt}%
+  \textsc{Lean:} \texttt{#1}\quad\textsc{assumes:} #2\par}}
+% Used as the second argument of \lean when the item is not a class field.
+\newcommand{\noclass}[1]{\textnormal{\itshape #1}}
+
+% Block tags, printed at the head of every axiom body.
+\newcommand{\blockA}{\textbf{[BLOCK A --- Euclid's own]}\ }
+\newcommand{\blockB}{\textbf{[BLOCK B --- no Euclidean ancestor]}\ }
+\newcommand{\blockC}{\textbf{[BLOCK C --- ours]}\ }
+
+% A disclosure printed inside an item.  See CONVENTIONS.md section 3.
+\newcommand{\disclose}[1]{\par\smallskip\noindent\textbf{Disclosed:} #1}
+
+% ---------------------------------------------------------------------
+%  The figure system: line and point styles, and the `elemfigure'
+%  environment.  Loaded after cleveref, which it calls (\crefname).
+% ---------------------------------------------------------------------
+\input{tikz-styles.tex}
+
+% A figure is an unbreakable block several inches tall.  Under the book
+% class's default \flushbottom, a page that cannot fit one is stretched
+% to full height instead, opening gaps between paragraphs and provoking
+% "Underfull \vbox while \output is active".  \raggedbottom lets such a
+% page simply end short.  It also removes the one such warning the
+% document had before any figure existed.
+\raggedbottom
+
+\setlength{\emergencystretch}{2em}
+
+\title{Euclid's \emph{Elements}, Book I\\[0.4ex]
+\large The back translation\\[0.6ex]
+\normalsize what the Lean~4.35 formalisation proves,\\
+\normalsize and from exactly what it assumes}
+\author{Claude and GPT\\
+under the supervision of Fernando Galaz-García and Fabian Januszewski\\[0.6ex]
+rendered from the Lean 4 formalization of Claude and GPT\\
+under the supervision of Fernando Galaz-García and Fabian Januszewski}
+\date{}
+\input{v4/edition-id.tex}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\input{v4/formal-provenance.tex}
+
+% The `book' class provides no `abstract' environment.
+\newenvironment{bookabstract}%
+  {\cleardoublepage\thispagestyle{plain}%
+   \begin{center}\bfseries\large Abstract\end{center}%
+   \begin{quotation}\noindent\ignorespaces}%
+  {\par\end{quotation}}
+
+\begin{bookabstract}
+\noindent
+This is not a translation of Euclid. It is a \emph{back translation}: an English rendering of
+a Lean~4 formalization of Book~I of the \emph{Elements}, written from the Lean source and
+answerable to it alone. Euclid is referred to here only by proposition number. Anyone wanting
+his text should read a translation; what a translation cannot show, and what this document
+exists to show, is which propositions have actually been proved, and from precisely which
+assumptions.
+
+The formalization is metric-free and has no dependencies. There is no distance function, no
+length, no angle measure, no area number: segments are compared by a four-place relation
+``$\seg{AB}$ is equal to $\seg{CD}$'', angles by a six-place relation, and figures by a
+relation introduced with I.35 --- which is how Euclid himself writes. In consequence several
+things that a modern axiomatization assumes are theorems here: segment transfer, the
+constructibility of a circle on any centre through any point, and angle transfer are proved
+(I.2, I.3, I.23), not postulated.
+
+All forty-eight propositions of Book~I are proved. I.8, the side--side--side congruence
+criterion, is a theorem of the neutral base, with no parallel postulate and no hypothesis of
+any kind; and the canonical proposition is proved in Euclid order as well, its proof term
+citing no numbered proposition later than I.7. A second derivation, whose own proof reaches
+forward past I.8 in Euclid's order, is retained beside the canonical one; it is not itself
+canonical. \Cref{chap:axioms} has both routes, what each costs, and the independent-audit status
+of each --- the Euclid-order proof was audited independently before its integration into this
+repository, but the integration itself has not been independently re-audited, and this
+edition does not attribute Euclid-order-ness in publication until it has.
+Forty-eight propositions proved is not the same as forty-eight proved from nothing: several
+steps that the development isolates rather than assumes are stated as \emph{named
+hypotheses}, each with its exact status, proved or open --- side--side--side itself among
+them (\Cref{fhyp:sss}), and a hypothesis about points equidistant from two others, which is
+discharged \emph{and removed} from the development outright, so that it burdens no statement
+(\Cref{sec:named-hyps}). No canonical proposition of this edition carries a named hypothesis
+in its signature.
+Every assumption is a field of a Lean type class, so every theorem carries its own
+assumptions in its own signature; there is no \texttt{axiom} command anywhere in the
+development. Each item below prints the name of the Lean declaration it renders and the full
+list of assumptions that declaration takes. One consequence is worth stating in advance:
+Postulate~5 lives alone in a class of its own, so a theorem's signature says outright whether
+it belongs to neutral geometry.
+\end{bookabstract}
+
+\cleardoublepage
+\thispagestyle{plain}
+\begin{center}\bfseries\large A note on the figures\end{center}
+\begin{quotation}
+\noindent
+\textbf{The figures of this edition carry no logical weight, and no proof in it cites one.}
+Every statement here is answerable to a Lean declaration, and a Lean proof cannot look at a
+picture; the discipline that makes this edition worth reading is precisely that nothing is
+read off a diagram. Several propositions record, as explicit hypotheses, order facts that
+Euclid took from his figure --- I.47 is the extreme case, and \Cref{prop:I-47} prints them.
+Were a figure permitted to supply anything, that record would be worthless.
+
+What the figures are for is orientation: a configuration of a dozen named points, with its
+betweennesses and its same-side conditions, is hard to hold in the head, and the reader who
+wants to see one is better served by a picture than by rereading the incidence list.
+
+Each figure is drawn from the \emph{Lean} configuration --- the points, incidences,
+betweennesses and side conditions that the Lean declaration actually quantifies over --- and
+not from Euclid's diagram or any later editor's. Where the two differ, the figure follows the
+Lean and its caption says so. Solid lines are the configuration the statement supplies;
+dashed lines are drawn in the course of the proof; dotted grey lines are scaffolding. A
+filled point is one the statement names; an open point is one the proof or the conclusion
+produces.
+\end{quotation}
+
+\tableofcontents
+
+\mainmatter
+\input{v4/running-heads.tex}
+
+\input{v2/01-axioms.tex}
+\input{v2/02-propositions-01-26.tex}
+\input{v2/03-propositions-27-48.tex}
+
+\end{document}

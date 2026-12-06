@@ -1,0 +1,13 @@
+% A3 / A2R-001 (E2): shorten only running marks, retaining full titles and TOC.
+\let\aThreeOriginalSectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{%
+  \def\aThreeMark{#1}%
+  \def\aThreeMatch{The type classes, and what their boundaries mean}%
+  \ifx\aThreeMark\aThreeMatch\def\aThreeMark{The type classes and their boundaries}\fi%
+  \def\aThreeMatch{The area layer --- what ``equal'' means from I.35 on}%
+  \ifx\aThreeMark\aThreeMatch\def\aThreeMark{The area layer from I.35 on}\fi%
+  \def\aThreeMatch{What this chapter is, and the one claim it makes}%
+  \ifx\aThreeMark\aThreeMatch\def\aThreeMark{This chapter and its claim}\fi%
+  \def\aThreeMatch{The vocabulary these statements are written in}%
+  \ifx\aThreeMark\aThreeMatch\def\aThreeMark{The vocabulary of these statements}\fi%
+  \expandafter\aThreeOriginalSectionmark\expandafter{\aThreeMark}}

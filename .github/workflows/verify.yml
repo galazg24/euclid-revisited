@@ -1,0 +1,18 @@
+name: Verify research snapshot
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  proof-library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 verification/snapshot.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y elan
+      - working-directory: formalization/lean435
+        run: |
+          elan toolchain install "$(cat lean-toolchain)"
+          lake build Elements Elements.BookII

@@ -1,0 +1,63 @@
+# designation	lean_name	source (frozen acf1947)
+I.1	Elements.prop_I_1	tools/designation/book-i.tsv
+I.2	Elements.prop_I_2	tools/designation/book-i.tsv
+I.3	Elements.prop_I_3	tools/designation/book-i.tsv
+I.4	Elements.prop_I_4_figure	tools/designation/book-i.tsv
+I.5	Elements.prop_I_5_full	tools/designation/book-i.tsv
+I.6	Elements.prop_I_6	tools/designation/book-i.tsv
+I.7	Elements.prop_I_7	tools/designation/book-i.tsv
+I.8	Elements.prop_I_8	tools/designation/book-i.tsv
+I.9	Elements.prop_I_9	tools/designation/book-i.tsv
+I.10	Elements.prop_I_10	tools/designation/book-i.tsv
+I.11	Elements.prop_I_11	tools/designation/book-i.tsv
+I.12	Elements.prop_I_12	tools/designation/book-i.tsv
+I.13	Elements.prop_I_13	tools/designation/book-i.tsv
+I.14	Elements.prop_I_14	tools/designation/book-i.tsv
+I.15	Elements.prop_I_15	tools/designation/book-i.tsv
+I.16	Elements.prop_I_16	tools/designation/book-i.tsv
+I.17	Elements.prop_I_17	tools/designation/book-i.tsv
+I.18	Elements.prop_I_18	tools/designation/book-i.tsv
+I.19	Elements.prop_I_19_unconditional	tools/designation/book-i.tsv
+I.20	Elements.prop_I_20_unconditional	tools/designation/book-i.tsv
+I.21	Elements.prop_I_21	tools/designation/book-i.tsv
+I.22	Elements.prop_I_22	tools/designation/book-i.tsv
+I.23	Elements.prop_I_23	tools/designation/book-i.tsv
+I.24	Elements.prop_I_24	tools/designation/book-i.tsv
+I.25	Elements.prop_I_25	tools/designation/book-i.tsv
+I.26	Elements.prop_I_26	tools/designation/book-i.tsv
+I.27	Elements.prop_I_27	tools/designation/book-i.tsv
+I.28	Elements.prop_I_28	tools/designation/book-i.tsv
+I.29	Elements.prop_I_29	tools/designation/book-i.tsv
+I.30	Elements.prop_I_30'	tools/designation/book-i.tsv
+I.31	Elements.prop_I_31	tools/designation/book-i.tsv
+I.32	Elements.prop_I_32	tools/designation/book-i.tsv
+I.33	Elements.prop_I_33	tools/designation/book-i.tsv
+I.34	Elements.prop_I_34_full	tools/designation/book-i.tsv
+I.35	Elements.prop_I_35	tools/designation/book-i.tsv
+I.36	Elements.prop_I_36	tools/designation/book-i.tsv
+I.37	Elements.prop_I_37	tools/designation/book-i.tsv
+I.38	Elements.prop_I_38	tools/designation/book-i.tsv
+I.39	Elements.prop_I_39	tools/designation/book-i.tsv
+I.40	Elements.prop_I_40	tools/designation/book-i.tsv
+I.41	Elements.prop_I_41	tools/designation/book-i.tsv
+I.42	Elements.prop_I_42_exists	tools/designation/book-i.tsv
+I.43	Elements.prop_I_43	tools/designation/book-i.tsv
+I.44	Elements.prop_I_44_exists	tools/designation/book-i.tsv
+I.45	Elements.prop_I_45_unconditional	tools/designation/book-i.tsv
+I.46	Elements.prop_I_46	tools/designation/book-i.tsv
+I.47	Elements.prop_I_47_full	tools/designation/book-i.tsv
+I.48	Elements.prop_I_48	tools/designation/book-i.tsv
+II.1	Elements.prop_II_1	elements/Elements/BookII/PII_01.lean @[euclid_canonical]
+II.2	Elements.prop_II_2	elements/Elements/BookII/PII_02.lean @[euclid_canonical]
+II.3	Elements.prop_II_3	elements/Elements/BookII/PII_03.lean @[euclid_canonical]
+II.4	Elements.prop_II_4	elements/Elements/BookII/PII_04.lean @[euclid_canonical]
+II.5	Elements.prop_II_5	elements/Elements/BookII/PII_05.lean @[euclid_canonical]
+II.6	Elements.prop_II_6	elements/Elements/BookII/PII_06.lean @[euclid_canonical]
+II.7	Elements.prop_II_7	elements/Elements/BookII/PII_07.lean @[euclid_canonical]
+II.8	Elements.prop_II_8	elements/Elements/BookII/PII_08.lean @[euclid_canonical]
+II.9	Elements.prop_II_9	elements/Elements/BookII/PII_09.lean @[euclid_canonical]
+II.10	Elements.prop_II_10	elements/Elements/BookII/PII_10.lean @[euclid_canonical]
+II.11	Elements.prop_II_11	elements/Elements/BookII/PII_11.lean @[euclid_canonical]
+II.12	Elements.prop_II_12	elements/Elements/BookII/PII_12.lean @[euclid_canonical]
+II.13	Elements.prop_II_13	elements/Elements/BookII/PII_13.lean @[euclid_canonical]
+II.14	Elements.prop_II_14	elements/Elements/BookII/PII_14.lean @[euclid_canonical]

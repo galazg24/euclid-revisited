@@ -1,0 +1,63 @@
+name = "elements-model"
+version = "0.1.0"
+defaultTargets = ["ElementsModel"]
+
+# Mathlib is pinned by COMMIT, not by branch.  `fabf563a…` is the commit tagged
+# `v4.31.0`, whose own lean-toolchain is `leanprover/lean4:v4.31.0` — the same
+# toolchain this package pins in `lean-toolchain`.  The pin is what makes this
+# package resolvable on a machine other than the author's; do not replace `rev`
+# with a branch name, and do not reintroduce a `packagesDir` pointing at a local
+# Mathlib checkout.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+
+[[require]]
+name = "elements"
+path = "../elements"
+
+[[lean_lib]]
+name = "ElementsModel"
+
+# ---------------------------------------------------------------------------
+# Vendored, frozen snapshot of track 1's ℂ-plane model.
+#
+# There is deliberately NO `[[require]] name = "model", path = "../model"` here.
+# `ElementsModel.Plane` and `ElementsModel.Area` consume `EuclidModel.*`, which
+# consumes `Euclid.*`; requiring them across the tracks means track 2's model
+# cannot be copied, split off, or built without track 1 present.  Instead the
+# exact transitive closure of what is consumed — 8 `EuclidModel` modules and 5
+# `Euclid` modules — is vendored verbatim under `vendor-plane/`, with module
+# names preserved so that no `import` line in `ElementsModel/*.lean` changes.
+# See `VENDORED.md` for the closure, the provenance, and how to re-vendor.
+#
+# `roots` is written out module by module rather than glob'd, so that the
+# closure is stated in the build file and a module creeping in unnoticed is a
+# build error rather than a silent widening.
+# ---------------------------------------------------------------------------
+
+[[lean_lib]]
+name = "Euclid"
+srcDir = "vendor-plane"
+roots = [
+  "Euclid.Prelude",
+  "Euclid.Axioms",
+  "Euclid.Basic",
+  "Euclid.Order",
+  "Euclid.Area",
+]
+
+[[lean_lib]]
+name = "EuclidModel"
+srcDir = "vendor-plane"
+roots = [
+  "EuclidModel.Basic",
+  "EuclidModel.Neutral",
+  "EuclidModel.Angle",
+  "EuclidModel.Ordered",
+  "EuclidModel.Congruence",
+  "EuclidModel.EuclidInstance",
+  "EuclidModel.Continuity",
+  "EuclidModel.Area",
+]

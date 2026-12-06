@@ -1,0 +1,112 @@
+[
+  {
+    "case": "P1",
+    "mutation": "P1 project statement: drop instance binder kind (prop_I_1)",
+    "target": "Elements.prop_I_1",
+    "original_unresolved": [
+      "D0347"
+    ],
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "P2",
+    "mutation": "P2 project statement: And -> Or in conclusion of prop_I_47_full",
+    "target": "Elements.prop_I_47_full",
+    "original_unresolved": [
+      "D1221"
+    ],
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "P3",
+    "mutation": "P3 project class field: Not -> id-shaped swap inside ElemPlane.mk (Ne -> Eq)",
+    "target": "Elements.ElemPlane.mk",
+    "original_unresolved": [
+      "D0211"
+    ],
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "P4",
+    "mutation": "P4 project definition: parity of Inside flipped (literal 1 -> 0)",
+    "target": "Elements.I45Research.Inside",
+    "original_unresolved": [
+      "D0278"
+    ],
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "E1",
+    "mutation": "E1 CORE data: List.length successor step altered (Nat.add literal 1 -> 2)",
+    "target": "List.length._f",
+    "original_unresolved": [],
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "E2",
+    "mutation": "E2 CORE data: List.countP.go._f increment altered (literal 1 -> 2)",
+    "target": "List.countP.go._f",
+    "original_unresolved": [],
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "E3",
+    "mutation": "E3 CORE data: Nat.mod branch altered (Nat.decLe -> Nat.decEq swap in value)",
+    "target": "Nat.mod",
+    "original_unresolved": [],
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "E4",
+    "mutation": "E4 CORE vocabulary: Or -> And inside Iff.intro-free inductive type of List.Mem (cons type)",
+    "target": "List.Mem.tail",
+    "original_unresolved": [],
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "E5",
+    "mutation": "E5 CORE proposition vocabulary: Exists.intro type uses And",
+    "target": "Exists.intro",
+    "original_unresolved": [],
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "missing_equivalence_binding",
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "certificate_hash_mismatch",
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "missing_allowlist_entry",
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "missing_dependency",
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "unknown_declaration",
+    "new_status": "UNRESOLVED",
+    "detected": true
+  },
+  {
+    "case": "same_mutation_both_sides",
+    "new_status": "UNRESOLVED",
+    "detected": true
+  }
+]

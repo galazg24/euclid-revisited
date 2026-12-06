@@ -1,0 +1,14 @@
+Euclid Revisited — component licences
+
+Fernando Galaz-García and Fabian Januszewski license their original Lean
+formalisation and software under Apache-2.0. They license their original
+books, LaTeX exposition, diagrams, figures and scholarly documentation
+under Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+LICENSES/COMPONENTS.md defines the scope of each grant. The full licence
+texts are LICENSES/Apache-2.0.txt and LICENSES/CC-BY-4.0.txt.
+
+Both grants exclude Richard Fitzpatrick’s protected English translation
+and editorial expression, which accompany this project by permission.
+Other third-party material retains its own terms. See NOTICE and
+THIRD_PARTY_RIGHTS.md for attribution, including for PDFs shared separately.

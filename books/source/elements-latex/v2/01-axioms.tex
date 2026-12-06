@@ -1,0 +1,2742 @@
+% =====================================================================
+%  Chapter 1 --- THE ASSUMPTION BASE
+%
+%  Every statement in this chapter is read from
+%  ../elements/Elements/Axioms.lean, which is the ONLY file of the
+%  development that asserts anything.  Nothing here is taken from a
+%  translation of Euclid; Euclid is cited by number only.
+%
+%  Every axiom and primitive carries, besides its English statement, a
+%  DISPLAYED FORMAL STATEMENT derived from the verbatim Lean type of the
+%  field, with every binder and every premise present.  See the reading
+%  key at \Cref{sec:notation-key}.
+% =====================================================================
+
+% Subscript digits in Lean names (2026-10-16, v2 only).  Some declarations of the development
+% carry a subscript digit in their name (`ne₁₂_of_btw`).  Their provenance lines print the name
+% as Lean spells it, so that every tool that reads a \lean tag reads the Lean name itself; the
+% four subscript digits that occur are typeset here as subscripts (inputenc's own table, entered
+% directly, since \DeclareUnicodeCharacter is preamble-only and the driver is generated).
+\expandafter\def\csname u8:\detokenize{₁}\endcsname{\textsubscript{1}}%
+\expandafter\def\csname u8:\detokenize{₂}\endcsname{\textsubscript{2}}%
+\expandafter\def\csname u8:\detokenize{₃}\endcsname{\textsubscript{3}}%
+\expandafter\def\csname u8:\detokenize{₄}\endcsname{\textsubscript{4}}%
+
+\chapter{The assumption base}
+\label{chap:axioms}
+
+\section{What this chapter is}
+\label{sec:what-this-is}
+
+The Lean development \texttt{elements/} has a single file that asserts anything at all:
+\texttt{Elements/Axioms.lean}. Every other file of the development proves theorems from what
+that file declares. There is no \texttt{axiom} command anywhere: every assumption is a
+\emph{field of a type class}, so every theorem carries its assumptions in its own signature,
+and an instance of those classes certifies that the assumptions are satisfiable at all.
+
+This chapter is that file, in English. It gives, for each assumption, a statement faithful to
+the Lean, the name of the Lean field, and the type class the field belongs to. The assumptions
+are sorted into the three blocks the Lean itself uses.
+
+\begin{description}
+\item[Block A] Euclid's own: a Postulate, a Common Notion, or the content of a Definition.
+\item[Block B] Assumptions with \emph{no ancestor in Euclid's text at all} --- rendering no
+  Postulate, Common Notion or Definition, and rendering no step of his reasoning either.
+\item[Block C] Ours: what Lean needs at points where Euclid's prose or diagram carries the
+  step silently. An editor's \emph{observing} that a step is tacit does not move the step out
+  of Block~C; Block~B is for what has no such step behind it.
+\end{description}
+
+\begin{remark}[Block B is nearly empty, and that is a fact about Euclid]
+\label{frem:block-b-nearly-empty}
+Block~B has exactly \textbf{two} members in the whole development: \Cref{fax:seg-asymm} and
+\Cref{fax:ang-asymm}, the exclusivity of segment comparison and the exclusivity of angle
+comparison. Both are principles of magnitude comparison --- ``two things cannot each be less
+than the other'' --- used constantly and stated nowhere.
+
+The block is nearly empty for a reason that is not an accident of this formalization. Euclid
+\emph{states} his Common Notions. Where a modern textbook silently helps itself to an
+arithmetic of magnitudes and leaves a formalizer to reconstruct what was assumed, Book~I
+writes down its own principles of equality, addition, subtraction and part-versus-whole, and
+\ifdefined\EditionFourDocumentaryCorrections%
+this development takes them as it finds them: C.N.~1, 2 and 3 appear below as Block~A fields
+for segments, C.N.~1 for angles, and C.N.~1, 2, 3 and 5 for figures. What is left over --- what genuinely has no
+\else%
+this development takes them as it finds them: C.N.~1, 2, 3 and 5 appear below as Block~A
+fields for segments, for angles and for figures. What is left over --- what genuinely has no
+\fi%
+ancestor --- is the pair of exclusivity principles, and nothing else.
+\end{remark}
+
+\begin{remark}[What is deliberately absent]
+\label{frem:absent}
+\emph{No distance function}, no length, no angle measure, no area number, and no map of any
+kind from points to magnitudes. Segments are compared by the four-place relation of
+\Cref{fax:segcong}, angles by the six-place relation of \Cref{fax:angcong}, figures by the
+relation of \Cref{fax:figeq}.
+
+\emph{No segment-transfer axiom.} Hilbert's III.1 is not assumed. Euclid proves transfer at
+I.2 and I.3, and so does this development (\texttt{segment\_transfer}). What is assumed
+instead is its same-centre instance, \Cref{fax:circle-ray}: a circle meets every ray from its own
+centre. Over the rest of the base the two are equivalent (\Cref{frem:segment-transfer}).
+
+\emph{No angle-transfer axiom.} Hilbert's III.4 is not assumed either, for the same reason:
+Euclid proves it at I.23, and so does this development. Its uniqueness half turns out to be
+I.7 in disguise.
+
+\emph{No Postulate~3 as an axiom.} Postulate~3 is read as the \emph{collapsing} compass: the
+radius of a constructible circle is a segment emanating from that circle's own centre. Under
+this reading a circle is not an assumed object but a pair (centre, point passed through), so
+Postulate~3 asserts nothing that needs assuming; and I.2, which exists precisely to simulate
+transfer with a collapsing compass, is not made pointless.
+
+\emph{No ratio, no proportion.} That is Book~V's business.
+\end{remark}
+
+\subsection{How each assumption is printed}
+\label{sec:notation-key}
+
+Every axiom and every primitive below is stated twice: once in English, and once as a
+displayed formal statement read off the type of the Lean field. The English says what the
+assumption is; the display says what it is exactly. Where the two appear to differ, the
+display is right and the English is the defect, because the Lean type is the only source of
+truth this edition has.
+
+The display is not ornament. English prose absorbs side conditions --- a distinctness
+premise, a non-degeneracy clause, the stipulation that a point lies \emph{off} a line --- and
+those are precisely the premises that make an assumption \emph{weaker} than it would be
+without them. An edition that lets them go silent overstates what the development assumes.
+Every premise the Lean carries is in the display, in the order the Lean has it.
+
+The displays introduce nothing. They use the six primitives and the defined notions of the
+development, and no others: there is no length, no measure of an angle, no area, and no
+arithmetic in any of them.
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.60\textwidth}@{}}
+\hline
+\multicolumn{2}{@{}l}{\textbf{The primitives} (each stated in full below)}\\
+\hline
+$\mathrm{On}\,A\,l$ & the point $A$ lies on the line $l$ (\Cref{fax:on})\\
+$\mathrm{Btw}\,A\,B\,C$ & $B$ lies strictly between $A$ and $C$ (\Cref{fax:btw})\\
+$\seg{AB} \scong \seg{CD}$ & the straight-line $\seg{AB}$ is equal to $\seg{CD}$
+  (\Cref{fax:segcong})\\
+$\ang{ABC} \acong \ang{DEF}$ & the angle $\ang{ABC}$ is equal to $\ang{DEF}$
+  (\Cref{fax:angcong})\\
+$\mathrm{FigEq}\,F\,G$ & the figure $F$ is equal to the figure $G$ (\Cref{fax:figeq})\\
+\hline
+\multicolumn{2}{@{}l}{\textbf{The defined notions} (definitions, not assumptions: each adds
+  nothing)}\\
+\hline
+$\mathrm{Collinear}\,A\,B\,C$ & $\exists l.\ \mathrm{On}\,A\,l \land \mathrm{On}\,B\,l \land
+  \mathrm{On}\,C\,l$\\
+$\mathrm{OnRay}\,A\,B\,X$ & $X = A \lor X = B \lor \mathrm{Btw}\,A\,X\,B \lor
+  \mathrm{Btw}\,A\,B\,X$ --- $X$ on the ray from $A$ through $B$, both endpoints included\\
+$\mathrm{SameSide}\,l\,A\,B$ & $\lnot\,\mathrm{On}\,A\,l \land \lnot\,\mathrm{On}\,B\,l \land
+  \lnot\,\exists X.\,(\mathrm{On}\,X\,l \land \mathrm{Btw}\,A\,X\,B)$\\
+$\mathrm{SegLt}\,A\,B\,C\,D$ & $\exists E.\ \mathrm{Btw}\,C\,E\,D \land \seg{AB} \scong
+  \seg{CE}$ --- Euclid's ``the less is equal to a part of the greater''\\
+$\mathrm{InteriorAngle}\,A\,C\,B\,X$ & $X$ is on the same side of every line through $C$ and
+  $A$ as $B$ is, and on the same side of every line through $C$ and $B$ as $A$ is\\
+$\mathrm{AngLt}\,a\,b\,c\,d\,e\,f$ & $\exists X.\ \mathrm{InteriorAngle}\,d\,e\,f\,X \land
+  \ang{abc} \acong \ang{deX}$\\
+$\mathrm{IsRight}\,A\,B\,C$ & $\lnot\,\mathrm{Collinear}\,A\,B\,C \land \exists D.\,
+  (\mathrm{Btw}\,A\,B\,D \land \ang{ABC} \acong \ang{DBC})$\\
+$Y \in K$ & $\seg{OY} \scong \seg{OT}$, writing $O$ for the centre of the circle $K$ and $T$
+  for the point $K$ passes through\\
+$\mathrm{Inside}\,K\,X$ & $X = O \lor \mathrm{SegLt}\,O\,X\,O\,T$\\
+$\mathrm{Outside}\,K\,X$ & $\mathrm{SegLt}\,O\,T\,O\,X$\\
+$\mathrm{Dissect}\,F\,[p_1,\dots,p_n]$ & the figure $F$ has been divided into the figures
+  $p_1,\dots,p_n$ by finitely many chords\\
+$\mathrm{FigCong}\,F\,G$ & $G$ is $F$ relabelled by a symmetry of its boundary cycle, every
+  pair of corresponding distinct vertices spanning equal straight-lines\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent
+None of the defined notions is an assumption, and each is given as a numbered definition at
+the point in this edition where it is first needed: \Cref{fdef:collinear},
+\Cref{fdef:onray}, \Cref{fdef:sameside}, \Cref{fdef:seglt}, \Cref{fdef:interiorangle},
+\Cref{fdef:anglt} and \Cref{fdef:isright} in \Cref{chap:props-01-26}, the circle and its
+inside and outside in \Cref{fdef:circle}, and
+\Cref{fdef:fig} (figure congruence among them), \Cref{fdef:convex-fig},
+\Cref{fdef:fig-dissect} and \Cref{fdef:fig-double} in
+\Cref{chap:props-27-48}.
+
+Three conventions govern the displays. Lean's implicit binders are printed as explicit
+$\forall$, so that no quantifier is hidden. A chain of premises ending in a contradiction ---
+which is how the two exclusivity fields are stated, because ``less than'' is defined only
+after the class that carries them --- is printed as the negation of the conjunction of those
+premises, which is the same statement. And a list of figures is written
+$[p_1,\dots,p_n]$; where two such lists are compared entry by entry they have the same
+length, that being part of what the Lean's entrywise relation asserts.
+
+% =====================================================================
+\section{The type classes, and what their boundaries mean}
+\label{sec:typeclasses}
+
+The assumptions are not gathered into one class. They are distributed over twelve, and the
+distribution is mathematics, not bookkeeping: a Lean theorem lists in its own signature which
+classes it consumes, so the class boundaries are exactly the joints along which one can ask
+``what did this proof actually need?''\ and get a machine-checkable answer. Two further
+things ride on the boundaries. A class kept separate can be \emph{refuted} by a model that
+satisfies the rest, which is how the development certifies that a field is not idle; and a
+class kept separate can be shown \emph{never} to appear in a range of theorems, which is how
+the development certifies neutrality.
+
+\begin{description}
+
+\item[\texttt{ElemPlane}] The core. It carries the primitive notions --- lines, incidence,
+  betweenness, equality of segments, equality of angles --- together with every axiom
+  statable before any defined notion exists: Postulates 1 and 2, the incidence and order
+  axioms, plane separation, and the Common Notions for segments and for angles. Everything
+  else in the list assumes \texttt{ElemPlane}. It is one class because the primitives have to
+  live together in one class; its fields are individually block-tagged, and it mixes all three
+  blocks.
+
+\item[\texttt{ElemDim}] Three non-collinear points exist. Kept apart so that the
+  one-dimensional ruler model in \texttt{Elements/Model.lean} can satisfy everything else and
+  remain a genuine semantic guard for this one assumption.
+
+\item[\texttt{ElemAngles}] Postulate~4 (all right angles are equal) and the crossbar
+  principle. Separate from \texttt{ElemPlane} because both fields mention notions defined
+  \emph{after} \texttt{ElemPlane} --- being right, and being interior to an angle --- which a
+  class cannot refer to from inside itself.
+
+\item[\texttt{ElemAngleArm}] One field: moving a point along an arm of an angle, away from the
+  vertex, names the same angle. Euclid never remarks this, because for him $\ang{ABC}$ names
+  the angle between two straight-lines and which point of each he writes is beneath notice;
+  here angle equality is a relation on \emph{points}, so the step has to be asserted. It is
+  not derivable from the rest of the base, and the development gives the argument.
+
+\item[\texttt{ElemAngleCN5}] One field: no two angles are each less than the other. Its
+  diagonal instance is Euclid's C.N.~5 for angles (``the whole is greater than the part''),
+  which is therefore a \emph{theorem} here and not a separate assumption. The class is kept
+  apart from \texttt{ElemAngleArm} for a semantic reason: the degenerate one-point model
+  satisfies arm-invariance and refutes this field, and bundling the two would hide that
+  arm-invariance is satisfied there for wholly degenerate reasons.
+
+\item[\texttt{ElemSAS}] One field: the side--angle--side congruence criterion, I.4. It is an
+  assumption here, and it is the development's surrogate for C.N.~4 (``things coinciding are
+  equal''), which is not formalizable as stated because there are no motions in this language
+  and hence no way to apply one figure to another. Kept in its own class so that a theorem's
+  signature shows whether it consumed the superposition surrogate at all.
+
+\item[\texttt{ElemParallel}] \textbf{Postulate~5, and nothing else.} This is the most
+  consequential of the boundaries: because Postulate~5 is alone in its class, a theorem's
+  signature says outright whether it belongs to \emph{neutral} geometry. See
+  \Cref{sec:post5}.
+
+\item[\texttt{ElemCircleRay}] Elementary continuity, first half: a circle meets every ray from
+  its own centre. This is segment transfer (existence) restricted to the case where both segments
+  share an endpoint --- the same-centre instance of Hilbert III.1. With \texttt{ElemCircleCircle}
+  and the plane and dimension axioms it yields general transfer (\Cref{frem:segment-transfer}),
+  so over that base the two are equivalent; I.1--I.3 consume both circle classes.
+
+\item[\texttt{ElemCircleCircle}] Elementary continuity, second half: two circles that are
+  suitably interlocked meet, in two points on opposite sides of the line of centres. Kept
+  apart from \texttt{ElemCircleRay} for two reasons: whether the first is derivable from the
+  second is open, so consumers must record which they used; and the ruler model satisfies the
+  first genuinely while refuting the second, so a joint class would reduce the first's
+  semantic guard to nothing.
+
+\item[\texttt{ElemArea}] The equality of figures, and Common Notions 1, 2, 3 for figures,
+  together with a Block~C surrogate for C.N.~4. Equality of figures is a \emph{primitive
+  relation} governed by Common Notions, exactly as equality of segments and of angles is;
+  there is no area function, no magnitude, and no addition. Additivity is carried by a
+  dissection relation in the same way segment additivity is carried by betweenness: both
+  wholes are divided, the corresponding parts are equal, therefore the wholes are equal.
+
+\item[\texttt{ElemAreaCN5}] One field: C.N.~5 for figures, a proper part of a dissected figure
+  is not equal to the whole. Kept apart so that every consumer of it is visible in its own
+  signature. It is the field that refutes the reading in which all figures are equal.
+
+\item[\texttt{ElemAreaHalves}] One field: halves of equal figures are equal. Euclid performs
+  this step at I.37 and I.38, but it is not one of his five stated Common Notions --- the
+  transmitted text prints it in brackets. It is not derivable from the other Common Notions
+  for figures. Its dual, ``doubles of equal things are equal'', \emph{is} derivable, and the
+  asymmetry is not an accident: doubling is addition, halving is cancellation.
+
+\end{description}
+
+\subsection{Postulate 5, and where this development spends it}
+\label{sec:post5}
+
+Euclid cites Postulate~5 in the whole of Book~I at exactly two places: in the proof of I.29
+and in the proof of I.44. That is a claim about his text, it has been checked against the
+edition this development was checked against, and there is no third citation.
+
+The corresponding claim about \emph{this} development is checkable from signatures alone,
+with no proof-term analysis, because \texttt{ElemParallel} contains Postulate~5 and nothing
+else. It has to be stated carefully, because two different things can be meant by ``uses
+Postulate~5'', and the development does not do the same thing at both of Euclid's places.
+
+\begin{description}
+\item[Invoking] A declaration \emph{invokes} Postulate~5 if its own proof applies the field
+  \texttt{post\_5}.
+\item[Inheriting] A declaration \emph{carries} \texttt{[ElemParallel P]} if the class stands
+  in its signature --- which happens as soon as it uses anything that carries it, whether or
+  not its own proof mentions the field at all.
+\end{description}
+
+\noindent
+\textbf{Postulate~5 is invoked in exactly two declarations.} They are \texttt{prop\_I\_29},
+which applies it twice, once in each branch of an angle trichotomy; and
+\texttt{angleTransfer\_side\_controlled}, which applies it twice more, contrapositively, in
+the final case of its construction (\Cref{frem:i8-parallel}). Nothing else in the development
+applies the field. The second of the two is \emph{not} one of Euclid's citation points: it is
+a derivation of side-controlled angle transfer, and its consumption of the postulate is a
+disclosed extra.
+
+% RESOLVED (V4 / WS-C, marker 10, audit row TV-10, VERIFIED_CORRECT): both counts were
+% re-derived structurally against the compiled V4 environment, not by grep.  Exactly two
+% declarations apply the field `ElemParallel.post_5` (`prop_I_29`,
+% `angleTransfer_side_controlled`); exactly 129 declarations carry an `[ElemParallel P]`
+% binder, of which four are the class's own projections/recursors (casesOn, post_5, rec,
+% recOn), leaving 125 carriers.  Re-derived 2026-08-26 against the CURRENT compiled
+% environment via tools/lean/DumpEnv.lean's `binders` field; the previous figures (41/37)
+% were measured against the V4 environment and had gone stale.
+\textbf{One hundred and twenty-five declarations carry the class.} The gap between two and
+one hundred and twenty-five is
+inheritance, and inheritance is what the class boundary is for: the point is that no
+dependence can hide, not that every carrier is a fresh expenditure. \texttt{prop\_I\_44} is
+among the carriers and \emph{does not invoke} the field: it carries the class through
+I.43, and thence through I.35 and I.34 to I.29. So the development's spending of Postulate~5
+does not mirror Euclid's two citations. It matches him at I.29; at I.44 it inherits where he
+cites; and it adds one point of consumption that he has not got.
+
+\textbf{The neutrality of I.1--I.28, stated so that it is true.} The invariant is usually put
+as ``no declaration for Propositions I.1--I.28 carries \texttt{[ElemParallel P]}''. In this
+development, \emph{that form of it is false}, and this edition records the
+violation rather than adjusting the text around it. Two declarations for I.8 carry the class:
+\texttt{prop\_I\_8\_parallel} and \texttt{sssHyp\_parallel}, both in
+\texttt{BookI\_transfer.lean}, and I.8 is inside I.1--I.28. They are not oversights. They
+exist precisely to exhibit what Postulate~5 would buy, they are recorded as such at
+\Cref{frem:i8-parallel}, and the suffix \texttt{\_parallel} is the development's own marker
+for a declaration that breaks the invariant deliberately. What is true, and is what this
+edition asserts, is the following.
+
+\begin{quote}
+Among the \emph{selected primary} declarations for Propositions I.1--I.28 --- the unsuffixed
+\texttt{prop\_I\_n}, together with the lemmas and named hypotheses they consume --- none
+carries \texttt{[ElemParallel P]}. The only exceptions in the development are the
+deliberately suffixed \texttt{\_parallel} family for I.8.
+\end{quote}
+
+\noindent
+This is weaker than the invariant it replaces in exactly one respect, and it is worth being
+explicit about which. It is a statement about a \emph{named} set of declarations rather than
+about all of them, so checking it means checking the \texttt{\_parallel} naming convention as
+well as the class boundary. The class boundary still does the load-bearing work --- nothing
+in the development can consume Postulate~5 without writing \texttt{[ElemParallel P]}, so no
+dependence is invisible. What the boundary alone cannot decide is which of several
+declarations is the edition's statement of I.8.
+
+That last difficulty is small: there \emph{is} an unsuffixed
+\texttt{Elements.prop\_I\_8}, it is the selected primary, and it carries no
+\texttt{[ElemParallel P]} (\Cref{frem:i8-euclid-order}; the retained second route is
+\Cref{frem:i8-neutral}); the \texttt{\_parallel} family is
+a disclosed alternative kept for the equivalence it records. The census behind
+the two figures above was taken over the whole compiled environment: excluding
+\texttt{prop\_I\_8\_parallel} itself, the earliest proposition whose transitive closure reaches
+\texttt{ElemParallel} is \texttt{prop\_I\_29}.
+
+With that settled, the inheritance picture is as one would expect. In Euclid, I.30--I.43 use
+Postulate~5 only through I.29, and I.44 needs it again on its own account. In Lean an
+instance binder propagates: any theorem invoking I.29, however indirectly, must itself carry
+\texttt{[ElemParallel P]}. So in this development every one of I.29--I.47 that descends from
+I.29 carries the class --- I.30, I.32, I.33, I.34, I.35--I.43, I.44, I.46, I.47 among them.
+The class boundary certifies \emph{where Postulate~5 first enters}, which is I.29, and
+thereafter certifies only that it has not been discharged. The finer claim --- that I.44 is
+the one proposition after I.29 that would need Postulate~5 for its own sake even if I.29 were
+free --- is not readable off the signatures, and this edition does not assert it as though it
+were.
+
+% =====================================================================
+\section{The twelve classes, field by field}
+\label{sec:field-inventory}
+
+\Cref{sec:typeclasses} says what the class boundaries are for. This section says what is
+inside them. For each class it lists every field, in the order the Lean declares them, with
+the field's content in one line, its correspondence in Euclid or the explicit absence of one,
+and a cross-reference to the full statement below. A reader who wants to answer ``what
+exactly does \texttt{ElemPlane} assume?'' should be able to do it here, and here alone.
+
+Three things about the tables. \emph{No class extends another}: dependence between classes is
+expressed by instance parameters in the class header, so a class \emph{assumes} its parents
+and does not inherit their fields --- no field appears in two tables, and the thirty-nine
+rows below are thirty-nine distinct assumptions. Two of the twelve classes are not
+\texttt{Prop}-valued, \texttt{ElemPlane} and \texttt{ElemArea}, because each carries a
+primitive as a field: the type of lines in the one case, equality of figures in the other.
+And the field names are the Lean names, so every row is a grep.
+
+\subsection*{\texttt{ElemPlane} --- 23 fields (5 primitives, 18 axioms)}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{Line} & the type of straight-lines; not a set of points & Defs.~1.2--1.4, which do not
+  denote & \Cref{fax:line}\\
+\texttt{On} & a point lies on a line & none; he never defines incidence &
+  \Cref{fax:on}\\
+\texttt{Btw} & strict betweenness of three points & none; he has no order axioms &
+  \Cref{fax:btw}\\
+\texttt{SegCong} & equality of straight-lines & the Common Notions, as the primitive they
+  govern & \Cref{fax:segcong}\\
+\texttt{AngCong} & equality of angles, indexed by three points at each end & Def.~1.8 gives
+  the object; equality is primitive & \Cref{fax:angcong}\\
+\texttt{post\_1} & two distinct points lie on some line & Postulate~1 & \Cref{fax:post-1}\\
+\texttt{line\_unique} & and on at most one & none; used tacitly at I.4 &
+  \Cref{fax:line-unique}\\
+\texttt{line\_two\_points} & every line carries two distinct points & none; Def.~1.3 makes a
+  line extended & \Cref{fax:line-two-points}\\
+\texttt{btw\_symm} & betweenness is symmetric in its outer arguments & none; diagrammatic &
+  \Cref{fax:btw-symm}\\
+\texttt{btw\_ne} & the three points are pairwise distinct & none; diagrammatic &
+  \Cref{fax:btw-ne}\\
+\texttt{btw\_collinear} & and lie on a common line & none; diagrammatic &
+  \Cref{fax:btw-collinear}\\
+\texttt{btw\_extend} & every segment can be produced beyond its far end & Postulate~2, read
+  ordinally & \Cref{fax:post-2}\\
+\texttt{btw\_total} & of three distinct collinear points one lies between & none;
+  diagrammatic & \Cref{fax:btw-total}\\
+\texttt{btw\_asymm} & at most one of them does & none; diagrammatic &
+  \Cref{fax:btw-asymm}\\
+\texttt{pasch} & a line entering a triangle by one side leaves by another & none;
+  diagrammatic & \Cref{fax:pasch}\\
+\texttt{two\_sides} & a line has at most two sides & none; his ``on the same side'' &
+  \Cref{fax:two-sides}\\
+\texttt{segCong\_rev} & $\seg{AB}$ is equal to $\seg{BA}$ & none; a convention his notation
+  presupposes & \Cref{fax:segcong-rev}\\
+\texttt{segCong\_trans} & two segments equal to a third are equal & C.N.~1, for segments &
+  \Cref{fax:cn1-seg}\\
+\texttt{cn2\_seg} & equals added to equals give equal wholes & C.N.~2, for segments &
+  \Cref{fax:cn2-seg}\\
+\texttt{cn3\_seg} & equals taken from equals leave equal remainders & C.N.~3, for segments &
+  \Cref{fax:cn3-seg}\\
+\texttt{seg\_asymm} & no two segments are each less than the other & \textbf{none at all} &
+  \Cref{fax:seg-asymm}\\
+\texttt{angCong\_rev} & $\ang{ABC}$ is equal to $\ang{CBA}$ & none; a convention &
+  \Cref{fax:angcong-rev}\\
+\texttt{angCong\_trans} & two angles equal to a third are equal & C.N.~1, for angles &
+  \Cref{fax:cn1-ang}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemDim} --- 1 field}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{three\_noncollinear} & three pairwise distinct points not on one line exist & none;
+  the plane is presupposed & \Cref{fax:dim}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemAngles} --- 2 fields}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{post\_4} & any two right angles are equal & Postulate~4 --- but stated
+  \emph{stronger} & \Cref{fax:post-4}\\
+\texttt{crossbar} & a ray into an angle's interior meets the opposite side & none;
+  diagrammatic & \Cref{fax:crossbar}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemAngleArm} --- 1 field}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{arm} & moving a point along an arm, off the vertex, names the same angle & none; he
+  never remarks it and uses it constantly & \Cref{fax:arm}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemAngleCN5} --- 1 field}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{angLt\_asymm} & no two angles are each less than the other & \textbf{none at all};
+  its diagonal is C.N.~5 for angles & \Cref{fax:ang-asymm}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemSAS} --- 1 field}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{sas} & side--angle--side, with both remaining angles concluded & Prop.~I.4, taken as
+  an assumption; the surrogate for C.N.~4 & \Cref{fax:sas}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemParallel} --- 1 field}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{post\_5} & two lines cut by a transversal, with one internal angle less than the
+  supplement of the other, meet on that side & Postulate~5, in the supplement form &
+  \Cref{fax:post-5}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemCircleRay} --- 1 field}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{circle\_ray} & a circle meets every ray drawn from its own centre & none; read off the
+  diagram three times in I.2--I.3 & \Cref{fax:circle-ray}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemCircleCircle} --- 1 field}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{circle\_circle} & two interlocked circles cut one another in two points, on opposite
+  sides of the line of centres & none; his editor's ``additional postulate'' at I.1 &
+  \Cref{fax:circle-circle}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemArea} --- 5 fields (1 primitive, 4 axioms)}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{FigEq} & equality of figures, in the sense I.35 introduces & the Common Notions, as
+  the primitive they govern & \Cref{fax:figeq}\\
+\texttt{cn1\_fig} & two figures equal to a third are equal & C.N.~1, for figures &
+  \Cref{fax:cn1-fig}\\
+\texttt{cn2\_fig} & equal parts, dissected, give equal wholes ($n$-ary) & C.N.~2, for figures
+  & \Cref{fax:cn2-fig}\\
+\texttt{cn3\_fig} & equal wholes less equal parts leave equal remainders & C.N.~3, for
+  figures & \Cref{fax:cn3-fig}\\
+\texttt{cn4\_fig} & congruent figures are equal figures & C.N.~4, by a Block~C surrogate for
+  coincidence & \Cref{fax:cn4-fig}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemAreaCN5} --- 1 field}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{cn5\_fig} & a proper part of a dissected figure is not equal to the whole & C.N.~5,
+  for figures & \Cref{fax:cn5-fig}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{\texttt{ElemAreaHalves} --- 1 field}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.30\textwidth}p{0.20\textwidth}p{0.17\textwidth}@{}}
+\hline
+Field & Content & Euclid & Statement\\
+\hline
+\texttt{fig\_halves} & halves of equal figures are equal & none among the five stated Common
+  Notions; the transmitted text brackets it & \Cref{fax:fig-halves}\\
+\hline
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{Block A --- Euclid's own}
+\label{sec:block-a}
+
+Fifteen assumptions. Two primitives (equality of segments, equality of angles) and one further
+primitive relation in the area layer (equality of figures) are tagged Block~A because Euclid's
+``equal'' for each kind is a primitive of his own, governed by his Common Notions and derived
+from no measurement.
+
+\subsection{The primitive relations of equality}
+
+\begin{primitive}[Equality of straight-lines]
+\label{fax:segcong}
+\blockA
+For points $A,B,C,D$, a relation ``the straight-line $\seg{AB}$ is equal to the straight-line
+$\seg{CD}$''. It is a primitive, governed by the Common Notions below; it is not defined from
+any measurement, and no length exists for it to compare.
+\[
+\begin{gathered}
+  \mathrm{SegCong} : P \to P \to P \to P \to \mathrm{Prop},\\
+  \seg{AB} \scong \seg{CD} \ :=\ \mathrm{SegCong}\,A\,B\,C\,D .
+\end{gathered}
+\]
+Nothing constrains this relation except the fields that mention it: \Cref{fax:cn1-seg},
+\Cref{fax:cn2-seg}, \Cref{fax:cn3-seg}, \Cref{fax:segcong-rev}, \Cref{fax:seg-asymm} and
+\Cref{fax:sas}. In particular it is \emph{not} assumed reflexive or symmetric; both are
+derived.
+\lean{ElemPlane.SegCong}{\texttt{[ElemPlane P]}}
+\end{primitive}
+
+\begin{primitive}[Equality of angles]
+\label{fax:angcong}
+\blockA
+For points $A,B,C,D,E,F$, a relation ``the angle $\ang{ABC}$ at the vertex $B$ is equal to the
+angle $\ang{DEF}$ at the vertex $E$''. Indexed by three points at each end, as Euclid's own
+notation is. Def.~1.8 gives the \emph{object} --- the inclination of two lines meeting one
+another and not lying in a straight-line --- and equality of angles is again primitive.
+\[
+\begin{gathered}
+  \mathrm{AngCong} : P \to P \to P \to P \to P \to P \to \mathrm{Prop},\\
+  \ang{ABC} \acong \ang{DEF} \ :=\ \mathrm{AngCong}\,A\,B\,C\,D\,E\,F .
+\end{gathered}
+\]
+\disclose{This relation is \emph{total}: it is stated for collinear triples, and for triples
+in which points coincide, which are not angles under Def.~1.8. The non-degeneracy clause of
+Def.~1.8 is carried instead by non-collinearity side conditions on the consumers. The cost is
+that the two Common Notions for angles below are slightly more general than Euclid's.}
+\lean{ElemPlane.AngCong}{\texttt{[ElemPlane P]}}
+\end{primitive}
+
+\subsection{The Postulates}
+
+\begin{axiom}[Postulate 1]
+\label{fax:post-1}
+\blockA
+Any two distinct points lie on some line.
+\[
+  \forall A\,B.\ A \neq B \ \to\ \exists l.\ \mathrm{On}\,A\,l \land \mathrm{On}\,B\,l .
+\]
+\disclose{Uniqueness is not part of this statement --- it is not in the Greek. It is the
+separate Block~C \Cref{fax:line-unique}.}
+\lean{ElemPlane.post\_1}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Postulate 2]
+\label{fax:post-2}
+\blockA
+Every segment can be produced: if $A \neq B$ then there is a point $C$ with $B$ between $A$
+and $C$.
+\[
+  \forall A\,B.\ A \neq B \ \to\ \exists C.\ \mathrm{Btw}\,A\,B\,C .
+\]
+\disclose{Expressed through betweenness, this is \emph{stronger} than Postulate~2 as Euclid
+states it. On a sphere a great circle can always be ``produced'', so Postulate~2 holds there,
+while strict betweenness with the order axioms below fails. The strengthening is deliberate:
+it is what makes I.16 provable.}
+\lean{ElemPlane.btw\_extend}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Postulate 4]
+\label{fax:post-4}
+\blockA
+All right angles are equal to one another.
+\[
+  \forall A\,B\,C\,D\,E\,F.\
+  \mathrm{IsRight}\,A\,B\,C \ \to\ \mathrm{IsRight}\,D\,E\,F \ \to\
+  \ang{ABC} \acong \ang{DEF} .
+\]
+\disclose{``Right'' is defined here as: $\ang{ABC}$ is right if $A$, $B$, $C$ are not
+collinear and $\seg{AB}$ can be produced beyond $B$ to \emph{some} point $D$ with $\ang{ABC}$
+equal to $\ang{DBC}$. Euclid's Def.~1.10 speaks of \emph{the} adjacent angles, i.e.
+universally. An existential definiens is easier to satisfy, and being right occurs in
+\emph{hypothesis} position here, so this axiom is \emph{stronger} than Euclid's Postulate~4.
+The two readings coincide given arm-invariance (\Cref{fax:arm}), which is why the existential
+form was chosen: it does not presuppose that field.}
+\lean{ElemAngles.post\_4}{\texttt{[ElemPlane P] [ElemAngles P]}}
+\end{axiom}
+
+\begin{axiom}[Postulate 5]
+\label{fax:post-5}
+\blockA
+Let a transversal $i$ meet the line $g$ at $P$ and the line $h$ at $Q$, with $g \neq h$,
+$P \neq Q$, $Q$ not on $g$ and $P$ not on $h$. Let $A$ on $g$ and $B$ on $h$ lie on the same
+side of $i$, and let $D$ on $g$ satisfy $\mathrm{Btw}\,A\,P\,D$, so that $\ang{DPQ}$ is the
+supplement of the internal angle $\ang{APQ}$. If $\ang{BQP}$ is less than $\ang{DPQ}$, then
+$g$ and $h$ meet at a point on the same side of $i$ as $A$ (\Cref{ffig:post-5}).
+\[
+\begin{aligned}
+  &\forall g\,h\,i \ \forall P\,Q\,A\,B\,D. \\
+  &\quad g \neq h \ \to\ {}\\
+  &\quad \mathrm{On}\,P\,g \to \mathrm{On}\,P\,i \to \mathrm{On}\,Q\,h \to \mathrm{On}\,Q\,i
+    \to P \neq Q \ \to\ {}\\
+  &\quad \lnot\,\mathrm{On}\,Q\,g \ \to\ \lnot\,\mathrm{On}\,P\,h \ \to\ {}\\
+  &\quad \mathrm{On}\,A\,g \ \to\ \mathrm{On}\,B\,h \ \to\ \mathrm{SameSide}\,i\,A\,B \ \to\ {}\\
+  &\quad \mathrm{On}\,D\,g \ \to\ \mathrm{Btw}\,A\,P\,D \ \to\ {}\\
+  &\quad \mathrm{AngLt}\,B\,Q\,P\,D\,P\,Q \ \to\ {}\\
+  &\quad \exists X.\ \mathrm{On}\,X\,g \land \mathrm{On}\,X\,h \land \mathrm{SameSide}\,i\,X\,A .
+\end{aligned}
+\]
+The four premises $g \neq h$, $P \neq Q$, $\lnot\,\mathrm{On}\,Q\,g$ and
+$\lnot\,\mathrm{On}\,P\,h$ are what make the two lines and the two internal angles genuine.
+Euclid's ``two other straight-lines'' carries them implicitly; carrying them explicitly makes
+the axiom \emph{weaker}, which is the direction an assumption should be pushed.
+\disclose{Euclid's ``the two internal angles are together less than two right angles'' is
+rendered as ``the one is less than the supplement of the other''. Sums of angles are magnitude
+apparatus this base does not possess at the point where Postulate~5 is stated. The two are
+equivalent by Euclid's own I.13, and the supplement form is the form in which he \emph{uses}
+the postulate at I.29. The ``meet on that side'' clause is kept in full: the conclusion
+asserts $\mathrm{SameSide}\,i\,X\,A$, not merely that a meeting point exists.}
+\disclose{Honest semantic status: this field \textbf{holds in the coordinate model},
+\texttt{elements-model/}, which instantiates it at the complex plane $\mathbb{C}$. The two
+instances inside \texttt{elements/} satisfy it only emptily --- the one-dimensional ruler, on
+which the hypotheses cannot be met, and the one-point interpretation, which has no lines at
+all.}
+% RT-REPAIR I-D10 A1 (REPAIR_ITEMS RI-I-D10.1): 'no non-vacuous model anywhere in the
+% development' replaced by the coordinate-model fact, as the satisfiability paragraph of this
+% chapter already states it; the ruler and one-point probes stay described as what they are.
+% Re-read at bb07ac6 (model = 3b81a993's elements-model/): ElementsModel/Parallel.lean:85
+% instance instElemParallel : Elements.ElemParallel C; kernel #check / #print axioms in
+% evidence/lean/model_checks.txt.  The two elements/ instances: Elements/Model.lean:209
+% (ElemParallel Int, the ruler) and :447 (dotParallel, Unit).
+\lean{ElemParallel.post\_5}{\texttt{[ElemPlane P] [ElemParallel P]}}
+\end{axiom}
+
+\begin{elemfigure}{ffig:post-5}{The configuration of \Cref{fax:post-5}, \textbf{in the
+supplement form the Lean field states}. The traditional diagram marks the two internal angles
+$\ang{APQ}$ and $\ang{BQP}$ and asserts something about their \emph{sum}; this base has no
+sums of angles at the point where Postulate~5 is stated, so the figure marks instead the two
+angles the Lean actually compares --- the heavy arc $\ang{DPQ}$, which is the supplement of
+the internal angle $\ang{APQ}$ and is obtained by the point $D$ on $g$ with
+$\mathrm{Btw}\,A\,P\,D$, and the arc $\ang{BQP}$, which the hypothesis places strictly inside
+it. The internal angle $\ang{APQ}$ itself is dotted, and is marked only so that the
+supplement can be seen to be one. $A$ and $B$ lie on the same side of $i$; $D$ does not, and
+that is the whole geometric content of ``supplement'' here. The conclusion is the open point
+$X$, on $g$, on $h$, and on the same side of $i$ as $A$.}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (P)   at (0,1.6);
+  \coordinate (Q)   at (0,-1.6);
+  \coordinate (A)   at (2.5,0.8);
+  \coordinate (B)   at (2.5,-0.8);
+  \coordinate (D)   at (-1.6,2.112);
+  \coordinate (X)   at (5,0);
+  \coordinate (g1)  at (-2.25,2.32);
+  \coordinate (g2)  at (5.45,-0.144);
+  \coordinate (h1)  at (-2.25,-2.32);
+  \coordinate (h2)  at (5.45,0.144);
+  \coordinate (i1)  at (0,-2.75);
+  \coordinate (i2)  at (0,3.0);
+  \draw[given] (g1) -- (g2);
+  \draw[given] (h1) -- (h2);
+  \draw[given] (i1) -- (i2);
+  \node[linelabel, below right] at (g2) {$g$};
+  \node[linelabel, above right] at (h2) {$h$};
+  \node[linelabel, above]       at (i2) {$i$};
+  \pic[angmkstrong=1.05cm] {angle = D--P--Q};
+  \pic[angmkfaint=0.62cm]  {angle = Q--P--A};
+  \pic[angmk=1.05cm]       {angle = B--Q--P};
+  \albl{-1.25,0.62}{$\ang{DPQ}$}
+  \albl{0.78,0.74}{$\ang{APQ}$}
+  \albl{1.05,-0.45}{$\ang{BQP}$}
+  \gpt{P}{P}{above right}
+  \gpt{Q}{Q}{below right}
+  \gpt{A}{A}{above}
+  \gpt{B}{B}{below}
+  \gpt{D}{D}{above}
+  \cpt{X}{X}{above}
+\end{tikzpicture}
+\end{elemfigure}
+
+\subsection{The Common Notions for segments}
+
+\begin{axiom}[C.N. 1, for segments]
+\label{fax:cn1-seg}
+\blockA
+Things equal to the same thing are equal to one another: if $\seg{AB}$ is equal to $\seg{CD}$
+and $\seg{AB}$ is equal to $\seg{EF}$, then $\seg{CD}$ is equal to $\seg{EF}$.
+\[
+  \forall A\,B\,C\,D\,E\,F.\
+  \seg{AB} \scong \seg{CD} \ \to\ \seg{AB} \scong \seg{EF} \ \to\ \seg{CD} \scong \seg{EF} .
+\]
+\disclose{Stated in Euclid's own shape --- both premises share the \emph{same} left-hand
+segment, which is what makes it C.N.~1 and not modern transitivity. Reflexivity, symmetry and
+transitivity of segment equality are \emph{derived} from this together with
+\Cref{fax:segcong-rev}, not assumed.}
+\lean{ElemPlane.segCong\_trans}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[C.N. 2, for segments]
+\label{fax:cn2-seg}
+\blockA
+If equal things are added to equal things, the wholes are equal: if $B$ lies between $A$ and
+$C$, and $B'$ between $A'$ and $C'$, and $\seg{AB}$ is equal to $\seg{A'B'}$ and $\seg{BC}$ to
+$\seg{B'C'}$, then $\seg{AC}$ is equal to $\seg{A'C'}$.
+\[
+\begin{aligned}
+  &\forall A\,B\,C\,A'\,B'\,C'. \\
+  &\quad \mathrm{Btw}\,A\,B\,C \ \to\ \mathrm{Btw}\,A'\,B'\,C' \ \to\ {}\\
+  &\quad \seg{AB} \scong \seg{A'B'} \ \to\ \seg{BC} \scong \seg{B'C'} \ \to\
+    \seg{AC} \scong \seg{A'C'} .
+\end{aligned}
+\]
+\disclose{Addition of magnitudes does not occur: the ``sum'' is carried by the two betweenness
+premises, which are what makes the parts \emph{parts} of the wholes. This is strictly weaker
+than a metric additivity law.}
+\lean{ElemPlane.cn2\_seg}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[C.N. 3, for segments]
+\label{fax:cn3-seg}
+\blockA
+If equal things are subtracted from equal things, the remainders are equal: with $B$ between
+$A$ and $C$ and $B'$ between $A'$ and $C'$, if $\seg{AB}$ is equal to $\seg{A'B'}$ and
+$\seg{AC}$ to $\seg{A'C'}$, then $\seg{BC}$ is equal to $\seg{B'C'}$.
+\[
+\begin{aligned}
+  &\forall A\,B\,C\,A'\,B'\,C'. \\
+  &\quad \mathrm{Btw}\,A\,B\,C \ \to\ \mathrm{Btw}\,A'\,B'\,C' \ \to\ {}\\
+  &\quad \seg{AB} \scong \seg{A'B'} \ \to\ \seg{AC} \scong \seg{A'C'} \ \to\
+    \seg{BC} \scong \seg{B'C'} .
+\end{aligned}
+\]
+\disclose{Not derivable from \Cref{fax:cn2-seg} before segment transfer exists --- and segment
+transfer is what I.2 is proving --- hence a separate field, as it is a separate Common Notion.
+It is exactly the subtraction step of I.2.}
+\lean{ElemPlane.cn3\_seg}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{remark}[C.N. 5 for segments is not assumed]
+\label{frem:cn5-seg}
+``The whole is greater than the part'' for segments --- no segment is equal to a proper part of
+itself --- is the \emph{diagonal instance} of \Cref{fax:seg-asymm} and is a theorem
+(\texttt{Basic.cn5\_not\_segLt\_self}). It costs no field.
+\end{remark}
+
+\subsection{The Common Notion for angles}
+
+\begin{axiom}[C.N. 1, for angles]
+\label{fax:cn1-ang}
+\blockA
+Things equal to the same thing are equal to one another, for angles: if $\ang{ABC}$ is equal
+to $\ang{DEF}$ and $\ang{ABC}$ is equal to $\ang{GHI}$, then $\ang{DEF}$ is equal to
+$\ang{GHI}$. Reflexivity, symmetry and transitivity are derived.
+\[
+\begin{aligned}
+  &\forall A\,B\,C\,D\,E\,F\,G\,H\,I. \\
+  &\quad \ang{ABC} \acong \ang{DEF} \ \to\ \ang{ABC} \acong \ang{GHI} \ \to\
+    \ang{DEF} \acong \ang{GHI} .
+\end{aligned}
+\]
+\disclose{There is no non-degeneracy premise, because \Cref{fax:angcong} is total. The field
+is therefore slightly more general than Euclid's Common Notion, which speaks of angles.}
+\lean{ElemPlane.angCong\_trans}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{remark}[C.N. 5 for angles is not assumed either]
+\label{frem:cn5-ang}
+``No angle is less than itself'' is the diagonal instance of \Cref{fax:ang-asymm} and is a
+theorem, \texttt{ElemAngleCN5.cn5\_ang} (\Cref{fthm:cn5-ang}). It is kept under its own name so that every proof
+written against the Common Notion cites the Common Notion and not the Block~B principle. Two
+further facts that one might expect to be assumed are consequences of the mere \emph{definition}
+of ``less than'' for angles: that a ray interior to an angle makes the part less than the
+whole, and that a point of a triangle's base makes, at the opposite vertex, an angle less than
+the whole.
+
+% R7.9 (2026-10-16, v2 only): the sentence used to end "where additivity of adjacent angles is
+% needed it appears as a named hypothesis on the propositions that need it".  Both Common Notions
+% for angles are theorems in dissection form (EuclidOrderI8/AngleCN.lean, used by canonical
+% prop_I_8), and the named hypothesis carries no binder anywhere (its own item says so).
+Common Notions 2 and 3 \emph{for angles} are likewise not fields of any class of
+\texttt{Axioms.lean}. Both are theorems, for angles cut in two by an interior ray
+(\Cref{flem:i8-angle-cn}); the named hypothesis \Cref{fhyp:cn2-ang} states the first of them
+for I.47, and is discharged.
+\end{remark}
+
+\subsection{The Common Notions for figures}
+
+Equality of figures is the sense of ``equal'' that enters Book~I at I.35, where the word stops
+meaning congruent and starts meaning equal in content. This layer is the whole content of the
+word on this development.
+
+\begin{primitive}[Equality of figures]
+\label{fax:figeq}
+\blockA
+A relation ``the figure $F$ is equal to the figure $G$'', on figures represented as their
+cyclic lists of vertices. Primitive, governed by the Common Notions below, derived from no
+measurement. There is no area function, no area type, no magnitude and no sum.
+\[
+  \mathrm{FigEq} : \mathrm{Fig} \to \mathrm{Fig} \to \mathrm{Prop} ,
+\]
+where a figure \emph{is} its list of vertices, read cyclically.
+\disclose{Junk lists --- with repeated vertices, with collinear triples, of length below three
+--- inhabit the type of figures and are constrained by nothing. What excludes them is the
+\emph{defined} notion of a convex rectilinear figure, and no field of this layer says anything
+about a list that is not one.}
+\lean{ElemArea.FigEq}{\texttt{[ElemPlane P] [ElemArea P]}}
+\end{primitive}
+
+\begin{axiom}[C.N. 1, for figures]
+\label{fax:cn1-fig}
+\blockA
+Figures equal to the same figure are equal to one another. Euclid's own shape, exactly as
+\Cref{fax:cn1-seg}.
+\[
+  \forall F\,G\,H.\
+  \mathrm{FigEq}\,F\,G \ \to\ \mathrm{FigEq}\,F\,H \ \to\ \mathrm{FigEq}\,G\,H .
+\]
+\lean{ElemArea.cn1\_fig}{\texttt{[ElemPlane P] [ElemArea P]}}
+\end{axiom}
+
+\begin{axiom}[C.N. 2, for figures]
+\label{fax:cn2-fig}
+\blockA
+If equal things are added to equal things, the wholes are equal: if $F$ is dissected into
+parts $p_1,\dots,p_n$ and $G$ into $q_1,\dots,q_n$, and each $p_i$ is equal to the
+corresponding $q_i$, then $F$ is equal to $G$.
+\[
+\begin{aligned}
+  &\forall F\,G\ \forall p_1,\dots,p_n\ \forall q_1,\dots,q_n. \\
+  &\quad \mathrm{Dissect}\,F\,[p_1,\dots,p_n] \ \to\
+    \mathrm{Dissect}\,G\,[q_1,\dots,q_n] \ \to\ {}\\
+  &\quad \bigl(\forall i \le n.\ \mathrm{FigEq}\,p_i\,q_i\bigr) \ \to\ \mathrm{FigEq}\,F\,G .
+\end{aligned}
+\]
+\disclose{No addition operator occurs. ``Dissected'' means: divided by finitely many chords,
+where a chord of a convex figure is a \emph{defined} notion --- it unfolds to betweenness and
+same-side facts about points --- so that a dissection has to be exhibited and cannot be read as
+vacuous. The equality of the two lists' lengths is part of what the entrywise comparison
+asserts, not an extra premise. The $n$-ary form is what I.43 needs.}
+\lean{ElemArea.cn2\_fig}{\texttt{[ElemPlane P] [ElemArea P]}}
+\end{axiom}
+
+\begin{axiom}[C.N. 3, for figures]
+\label{fax:cn3-fig}
+\blockA
+If equal things are subtracted from equal things, the remainders are equal: if $F$ is
+dissected into a distinguished part $p$ together with a remainder, $G$ into a distinguished
+part $q$ together with a remainder, the two remainders agree part by part, and $F$ is equal to
+$G$, then $p$ is equal to $q$.
+\[
+\begin{aligned}
+  &\forall F\,G\,p\,q\ \forall p_1,\dots,p_n\ \forall q_1,\dots,q_n. \\
+  &\quad \mathrm{Dissect}\,F\,[p,p_1,\dots,p_n] \ \to\
+    \mathrm{Dissect}\,G\,[q,q_1,\dots,q_n] \ \to\ {}\\
+  &\quad \mathrm{FigEq}\,F\,G \ \to\ \bigl(\forall i \le n.\ \mathrm{FigEq}\,p_i\,q_i\bigr)
+    \ \to\ \mathrm{FigEq}\,p\,q .
+\end{aligned}
+\]
+\disclose{The distinguished part is the \emph{first} entry of each dissection, and the
+remainders are compared entry by entry in order. That is a stronger premise than ``some part
+of $F$ matches some part of $G$'', hence a weaker axiom; the ordering is supplied by the
+proposition that consumes it.}
+\lean{ElemArea.cn3\_fig}{\texttt{[ElemPlane P] [ElemArea P]}}
+\end{axiom}
+
+\begin{axiom}[C.N. 5, for figures]
+\label{fax:cn5-fig}
+\blockA
+The whole is greater than the part: if a figure $F$ is dissected into at least two parts, then
+$F$ is not equal to any one of them.
+\[
+\begin{aligned}
+  &\forall F\ \forall p_1,\dots,p_n\ \forall Q. \\
+  &\quad \mathrm{Dissect}\,F\,[p_1,\dots,p_n] \ \to\ n \geq 2 \ \to\
+    Q \in \{p_1,\dots,p_n\} \ \to\ \lnot\,\mathrm{FigEq}\,F\,Q .
+\end{aligned}
+\]
+\disclose{This is the field that refutes the collapse of the layer. With no numeric area, the
+reading ``all areas are zero'' is not even expressible; its analogue here is ``all figures are
+equal'', and this field refutes that outright --- given one derivable positive dissection,
+which the definedness of dissection supplies. It is simultaneously the diagonal instance of
+exclusivity for figure comparison; no proposition of Book~I needs the general form, so
+Block~B is empty for this layer.}
+\lean{ElemAreaCN5.cn5\_fig}{\texttt{[ElemPlane P] [ElemArea P] [ElemAreaCN5 P]}}
+\end{axiom}
+
+% =====================================================================
+\section{Block B --- no Euclidean ancestor}
+\label{sec:block-b}
+
+Two assumptions. See \Cref{frem:block-b-nearly-empty} for why there are so few.
+
+\begin{axiom}[Exclusivity of segment comparison]
+\label{fax:seg-asymm}
+\blockB
+Of two straight-lines, not each can be less than the other. Writing ``$\seg{AB}$ is less than
+$\seg{CD}$'' in Euclid's sense --- there is a point $E$ strictly between $C$ and $D$ with
+$\seg{AB}$ equal to $\seg{CE}$, i.e.\ the less is equal to a part of the greater --- the field
+says that $\seg{AB}$ less than $\seg{CD}$ and $\seg{CD}$ less than $\seg{AB}$ is impossible.
+It is stated inline in the Lean, because ``less than'' is defined only after the class is:
+\[
+  \forall A\,B\,C\,D\,E\,F.\ \lnot\bigl(
+    \mathrm{Btw}\,C\,E\,D \land \seg{AB} \scong \seg{CE} \land
+    \mathrm{Btw}\,A\,F\,B \land \seg{CD} \scong \seg{AF} \bigr) ,
+\]
+which unfolds the definition of ``less than'' on both sides of
+\[
+  \forall A\,B\,C\,D.\ \lnot\bigl(
+    \mathrm{SegLt}\,A\,B\,C\,D \land \mathrm{SegLt}\,C\,D\,A\,B \bigr) .
+\]
+The two witnesses $E$ and $F$ are quantified with the rest, so the field is the general
+statement and not a statement about a particular pair of cut points.
+
+\emph{Why it has no ancestor.} It is the exclusivity half of trichotomy for magnitudes, which
+Euclid uses constantly and states nowhere. Its diagonal instance is his C.N.~5 for segments
+(\Cref{frem:cn5-seg}), so C.N.~5 costs no separate field; but the general form is not C.N.~5,
+and no Common Notion covers it. It is needed at I.2 --- to see that a certain point falls
+\emph{between} two others, which Euclid reads off his diagram, and which is underivable before
+segment transfer exists, transfer being what I.2 is proving.
+\disclose{The field is stated more generally than any current consumer needs. All three
+consumers instantiate it at a common origin, and a restricted common-origin form was verified
+to suffice for I.1--I.5. It is deliberately \emph{not} narrowed: the derivation that would
+justify a narrower form runs through full trichotomy, which becomes available only after
+I.2/I.3, and I.2 is the proof this field exists to unblock. Generality here avoids a
+circularity; it is not a stand-in for something narrower.}
+\lean{ElemPlane.seg\_asymm}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Exclusivity of angle comparison]
+\label{fax:ang-asymm}
+\blockB
+Of two angles, not each can be less than the other. ``$\ang{abc}$ is less than $\ang{def}$''
+means: a copy of $\ang{abc}$ sits inside $\ang{def}$ on the arm $ed$ --- there is a point $X$
+interior to $\ang{def}$ with $\ang{abc}$ equal to $\ang{deX}$.
+\[
+  \forall a\,b\,c\,d\,e\,f.\ \lnot\bigl(
+    \mathrm{AngLt}\,a\,b\,c\,d\,e\,f \land \mathrm{AngLt}\,d\,e\,f\,a\,b\,c \bigr) .
+\]
+Unlike \Cref{fax:seg-asymm} this one is stated with the defined relation itself, because
+``less than'' for angles is defined before the class that carries the field. There is no
+non-degeneracy premise on the six points: none is needed, since an inhabited
+$\mathrm{AngLt}$ already carries an interior witness.
+
+\emph{Why it has no ancestor.} Its \emph{diagonal} is Euclid's own C.N.~5 for angles, which he
+cites by number at exactly the places it is consumed here (I.6, and twice at I.7); the
+diagonal is a theorem, not a field. The general form is what I.7 needs: I.7's reductio
+produces two angle inequalities at \emph{different vertices}, each the converse of the other,
+and nothing but exclusivity kills that pair. Euclid gets there with C.N.~5 together with an
+unstated transitivity of ``greater than''; this development trades his two silent principles
+for one. Full exclusivity has no Euclidean ancestor, so it is Block~B, and Block~B goes from
+one member to two.
+% 3e acceptance correction (Codex A-ANGLEORDER = our X29/S-I-03, 657acf8), all three sentences
+% on the owner's decision of 2026-10-24.  (O1) "remains unassumed and underivable" was false:
+% angLt_congr_right (BookI_AngTri0.lean:125) and angLt_trans (BookI_21_24_25.lean:202) are
+% theorems of Plane+Dim+CircleRay+CircleCircle+SAS+AngleArm+Angles, without ElemAngleCN5
+% (#check at 54f977d, after lake build Elements Elements.BookII).  (O2) "would be strictly
+% stronger, and it demands transporting an interior ray ... that is angle transfer" shared the
+% refuted premise: the transitive dependency closures of both theorems contain neither
+% prop_I_23 nor ElemAngleCN5.angLt_asymm nor angRayUniqueHyp, and prop_I_7's closure contains
+% neither theorem (closure walk at 54f977d, positive controls angLt_trans -> angLt_congr_right
+% and prop_I_7 -> angLt_asymm read true).  (O3) "the base relates an interior ray at one vertex
+% to one at another only through a congruence of the whole angles, which is angle transfer
+% again" is refuted by the same proof; what was measured instead: every constant of Elements
+% whose conclusion has the diagonal or asymmetry shape carries [ElemAngleCN5] (3 constants:
+% angLt_asymm, cn5_ang, not_angLt_of_angCong), and cn5_ang is angLt_asymm h h.  Whether
+% asymmetry is derivable by another route stays open (Axioms.lean:636-645), so the text claims
+% neither way.  books/editions/3e-acceptance-correction/B1_ANGLE_ORDER_FINDING.md and
+% CHANGE_REGISTER.md; the scripts are under evidence/ there.
+\disclose{Asymmetry, not transitivity. Transitivity of ``less than'' for angles is not
+assumed, and it need not be: it is derivable, and its proof uses neither this axiom nor angle
+transfer, which Euclid proves at I.23 and this development does not assume. Asymmetry
+transports nothing. The right-hand substitution rule (replacing the \emph{greater} angle by a
+congruent one) is not assumed either, but it is derivable: when the replacing angle's three
+points are not collinear it is a theorem, proved by \emph{rebuilding} the interior witness with
+segment transfer, side--angle--side and \Cref{fax:crossbar} rather than by transporting it
+(\Cref{flem:ang-trans}(a)), and transitivity follows from it (\Cref{flem:ang-trans}(c)). I.7's
+inequalities are chosen so that neither is ever wanted.}
+\disclose{Honest necessity status: no derivation, and no counter-model. This development gives
+no derivation of asymmetry from its other assumptions: the evident route, transitivity
+(\Cref{flem:ang-trans}(c)) together with the diagonal, is not open to it, because its diagonal
+(\Cref{fthm:cn5-ang}) is itself obtained from asymmetry.
+Semantically, coarsening angle equality in a Cartesian plane so as to refute asymmetry
+immediately refutes the diagonal too, so any separating model would need a
+non-measure-determined angle equality, which is out of reach here.}
+\lean{ElemAngleCN5.angLt\_asymm}{\texttt{[ElemPlane P] [ElemAngleCN5 P]}}
+\end{axiom}
+
+\begin{theorem}[C.N.~5 for angles, diagonal form]
+\label{fthm:cn5-ang}
+No angle is less than itself: for all points $X$, $Y$, $Z$, $\ang{XYZ}$ is not less than
+$\ang{XYZ}$.
+\begin{proof}
+A witness of $\ang{XYZ}$ less than $\ang{XYZ}$, taken twice, is a pair of angles each less than
+the other, which \Cref{fax:ang-asymm} forbids.
+\end{proof}
+% Axioms.lean:708
+\normalfont\lean{ElemAngleCN5.cn5\_ang}{\texttt{[ElemPlane P]}, \texttt{[ElemAngleCN5 P]}}
+\end{theorem}
+
+% =====================================================================
+\section{Block C --- ours}
+\label{sec:block-c}
+
+Twenty-two assumptions. Each is stated with the reason it is needed --- what Euclid does
+instead --- and its first consumer.
+
+\subsection{The primitive notions}
+
+Euclid's Defs.~1.1--1.7 (``a point is that of which there is no part'', ``a line is a length
+without breadth'', and the rest) do not denote and cannot be formalized as definitions. Points,
+lines, incidence, betweenness and the two equality relations are therefore primitive. This is
+a deliberate \emph{anti}-correspondence with Euclid, not an oversight. Def.~1.4 (straight-line)
+is absorbed into the notion of line itself: every line of this development is a straight-line,
+and Euclid's curved lines --- other than circles, which are defined objects here --- do not
+occur in Book~I.
+
+\begin{primitive}[Lines]
+\label{fax:line}
+\blockC
+A type of lines.
+\[
+  \mathrm{Line} : \mathrm{Type} .
+\]
+A line is \emph{not} represented as a set of points, and no axiom below identifies a line with
+% RESOLVED (V4 / WS-C, marker 1, audit row TV-01, VERIFIED_CORRECT): the claim is now
+% machine-checked -- `tools/provenance_guard.py` resolves the \Cref and reports PASS.
+anything; a line is related to points only through \Cref{fax:on}. \emph{What Euclid does
+instead}: Defs.~1.2--1.4, which do not denote. First consumer: \Cref{fax:on}, whose very type
+mentions it, and thence every incidence statement from \Cref{fax:post-1} onwards.
+\disclose{The representation choice is load-bearing and not a convenience. Because a line is
+not a set of points, a later development can instantiate this type by the lines of a plane
+sitting inside a solid, which is what Book~XI would need.}
+The development writes this type as $\mathrm{Line}\,P$, an abbreviation for the type of lines
+of the plane $P$ and nothing more.
+\lean{ElemPlane.Line}{\texttt{[ElemPlane P]}}
+% Axioms.lean:311
+\normalfont\lean{Line}{\noclass{an abbreviation, not a class field; declared under \texttt{[ElemPlane P]}}}
+\end{primitive}
+
+\begin{primitive}[Incidence]
+\label{fax:on}
+\blockC
+``The point $A$ lies on the line $l$.''
+\[
+  \mathrm{On} : P \to \mathrm{Line} \to \mathrm{Prop} .
+\]
+% RESOLVED (V4 / WS-C, marker 2, audit row TV-02, VERIFIED_CORRECT): machine-checked --
+% `tools/provenance_guard.py` resolves the \Cref and reports PASS.
+\emph{What Euclid does instead}: he never defines incidence; Postulate~1 and the diagrams
+carry it. First consumer: \Cref{fax:post-1}.
+\lean{ElemPlane.On}{\texttt{[ElemPlane P]}}
+\end{primitive}
+
+\begin{primitive}[Betweenness]
+\label{fax:btw}
+\blockC
+``$B$ lies between $A$ and $C$'', strictly, so that the three points are distinct and
+collinear.
+\[
+  \mathrm{Btw} : P \to P \to P \to \mathrm{Prop} .
+\]
+Strictness is not part of the primitive: it is asserted separately, by \Cref{fax:btw-ne} and
+\Cref{fax:btw-collinear}, which is why those are fields and not remarks. \emph{What Euclid
+does instead}: \textbf{he has no order axioms at all}; he reads betweenness off the diagram.
+% RESOLVED (V4 / WS-C, marker 3, audit row TV-03, REQUIRES_CHANGE): the printed claim used
+% to read "First consumer: \Cref{fax:post-2}", which is false under any uniform reading of
+% "consumer": three sibling fields of the same class -- btw_symm (Axioms.lean:153), btw_ne
+% (:156), btw_collinear (:159) -- mention Btw in their own types and are declared before
+% btw_extend (:169), which is Postulate 2.  Corrected below, and the Postulate-2 claim is
+% now explicitly scoped to the Euclidean postulates.  Machine-checked by
+% `tools/provenance_guard.py`; the accepted-failure entry in
+% `tools/provenance-baseline.json` was removed with this repair.
+The order axioms below are Hilbert's. First consumer: \Cref{fax:btw-symm}, the next field of
+\texttt{ElemPlane} whose own statement mentions the primitive, immediately followed by
+\Cref{fax:btw-ne} and \Cref{fax:btw-collinear} --- all three of them fixing what betweenness
+\emph{is}, before anything uses it. The first \emph{Euclidean postulate} to consume it is
+\Cref{fax:post-2}.
+\lean{ElemPlane.Btw}{\texttt{[ElemPlane P]}}
+\end{primitive}
+
+\subsection{Incidence}
+
+\begin{axiom}[Uniqueness of the joining line]
+\label{fax:line-unique}
+\blockC
+Two distinct points lie on at most one line.
+\[
+  \forall A\,B\ \forall l\,m.\ A \neq B \ \to\
+  \mathrm{On}\,A\,l \to \mathrm{On}\,B\,l \to \mathrm{On}\,A\,m \to \mathrm{On}\,B\,m
+  \ \to\ l = m .
+\]
+\emph{What Euclid does instead}: he does not state it and he uses it --- tacitly at I.4, in
+the step that two straight-lines cannot contain an area. Hilbert I.2. First consumer: the order
+toolkit of \texttt{Elements/Order.lean}, at the lemma putting three points of a betweenness on
+one line; the first proposition to consume it is I.1, in the step that the apex of the
+equilateral triangle lies off the base.
+\lean{ElemPlane.line\_unique}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Every line carries two points]
+\label{fax:line-two-points}
+\blockC
+Every line carries at least two distinct points.
+\[
+  \forall l.\ \exists A\,B.\ A \neq B \land \mathrm{On}\,A\,l \land \mathrm{On}\,B\,l .
+\]
+\emph{What Euclid does instead}: for him a line \emph{is} an extended object (Def.~1.3, ``the
+extremities of a line are points''). Hilbert I.3a. First consumer: the plane-separation
+toolkit, which needs a point of a given line away from a given crossing point.
+\lean{ElemPlane.line\_two\_points}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Three non-collinear points exist]
+\label{fax:dim}
+\blockC
+There are three distinct points not on one line.
+\[
+  \exists A\,B\,C.\ A \neq B \land B \neq C \land A \neq C \land
+  \lnot\,\mathrm{Collinear}\,A\,B\,C .
+\]
+\emph{What Euclid does instead}: he states no such axiom --- his propositions are conditional
+on given data and the plane is presupposed. What forces the field is not any statement of
+Book~I but the order toolkit: the compound betweenness laws are derived through Pasch with an
+auxiliary line, which needs a point off a given line. Hilbert I.3b. First consumer:
+\texttt{Elements/Order.lean}, and thence I.4 onwards.
+\lean{ElemDim.three\_noncollinear}{\texttt{[ElemPlane P] [ElemDim P]}}
+\end{axiom}
+
+\subsection{Order (Hilbert's group II)}
+
+For all five of the following, what Euclid does instead is the same: he reads it off the
+% RESOLVED (V4 / WS-C, marker 4, audit row TV-04, VERIFIED_WITH_QUALIFICATION): the layer
+% allocation was re-derived against the compiled V4 environment.  It was correct but was a
+% synopsis rather than a per-field ledger -- it left btw_symm unallocated, which is the
+% audit's qualification.  Per-field first consumers, machine-read: btw_ne -> ne_{12}_of_btw
+% (Basic.lean:85); btw_symm and btw_asymm -> not_btw_acb (Basic.lean:94);
+% btw_collinear -> on_3_of_btw (Order.lean:36); btw_total -> onRay_of_btw_of_btw
+% (Order.lean:317).  The sentence below now names symmetry, so all five are allocated.
+diagram. Their first consumers fall in the two derived layers in turn: strictness, symmetry
+and the uniqueness face of Hilbert~II.3 are drawn in \texttt{Elements/Basic.lean} --- the
+first in its distinctness corollaries, the other two together in the lemma refuting the
+reversed betweenness --- and collinearity, totality and the compound betweenness laws in the
+order toolkit of \texttt{Elements/Order.lean}, from which every later configuration argument
+draws.
+
+\begin{axiom}[Symmetry of betweenness]
+\label{fax:btw-symm}
+\blockC
+If $B$ is between $A$ and $C$, then $B$ is between $C$ and $A$.
+\[
+  \forall A\,B\,C.\ \mathrm{Btw}\,A\,B\,C \ \to\ \mathrm{Btw}\,C\,B\,A .
+\]
+\lean{ElemPlane.btw\_symm}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Strictness of betweenness]
+\label{fax:btw-ne}
+\blockC
+If $B$ is between $A$ and $C$, the three points are pairwise distinct.
+\[
+  \forall A\,B\,C.\ \mathrm{Btw}\,A\,B\,C \ \to\ A \neq B \land B \neq C \land A \neq C .
+\]
+\lean{ElemPlane.btw\_ne}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Betweenness implies collinearity]
+\label{fax:btw-collinear}
+\blockC
+If $B$ is between $A$ and $C$, the three points lie on a common line.
+\[
+  \forall A\,B\,C.\ \mathrm{Btw}\,A\,B\,C \ \to\ \mathrm{Collinear}\,A\,B\,C ,
+\]
+where the conclusion unfolds to $\exists l.\ \mathrm{On}\,A\,l \land \mathrm{On}\,B\,l \land
+\mathrm{On}\,C\,l$, which is how the Lean states it.
+\lean{ElemPlane.btw\_collinear}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Linear order, existence half]
+\label{fax:btw-total}
+\blockC
+Of three distinct points on a line, at least one lies between the other two. Hilbert II.3,
+existence half.
+\[
+\begin{aligned}
+  &\forall A\,B\,C\ \forall l. \\
+  &\quad \mathrm{On}\,A\,l \to \mathrm{On}\,B\,l \to \mathrm{On}\,C\,l \ \to\ {}\\
+  &\quad A \neq B \to B \neq C \to A \neq C \ \to\ {}\\
+  &\quad \mathrm{Btw}\,A\,B\,C \lor \mathrm{Btw}\,B\,A\,C \lor \mathrm{Btw}\,A\,C\,B .
+\end{aligned}
+\]
+The collinearity is a premise given by an \emph{explicit} line $l$ carrying all three points,
+not by the derived notion; and all three distinctness premises are separate.
+\lean{ElemPlane.btw\_total}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Linear order, uniqueness half]
+\label{fax:btw-asymm}
+\blockC
+At most one of three points lies between the other two: if $B$ is between $A$ and $C$, then
+$A$ is not between $B$ and $C$. Hilbert II.3, uniqueness half.
+\[
+  \forall A\,B\,C.\ \mathrm{Btw}\,A\,B\,C \ \to\ \lnot\,\mathrm{Btw}\,B\,A\,C .
+\]
+\lean{ElemPlane.btw\_asymm}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\subsection{Plane separation}
+
+\begin{axiom}[Pasch]
+\label{fax:pasch}
+\blockC
+A line meeting one side of a triangle, and passing through none of its vertices, meets one of
+the other two sides (\Cref{ffig:pasch}).
+\[
+\begin{aligned}
+  &\forall A\,B\,C\ \forall l. \\
+  &\quad \lnot\,\mathrm{Collinear}\,A\,B\,C \ \to\ {}\\
+  &\quad \lnot\,\mathrm{On}\,A\,l \ \to\ \lnot\,\mathrm{On}\,B\,l \ \to\
+    \lnot\,\mathrm{On}\,C\,l \ \to\ {}\\
+  &\quad \bigl(\exists X.\ \mathrm{On}\,X\,l \land \mathrm{Btw}\,A\,X\,B\bigr) \ \to\ {}\\
+  &\quad \bigl(\exists Y.\ \mathrm{On}\,Y\,l \land \mathrm{Btw}\,A\,Y\,C\bigr) \lor
+    \bigl(\exists Z.\ \mathrm{On}\,Z\,l \land \mathrm{Btw}\,B\,Z\,C\bigr) .
+\end{aligned}
+\]
+``Triangle'' is the first premise and ``through none of its vertices'' is the next three;
+neither is scenery. The conclusion is a \emph{disjunction} and asserts nothing about which
+of the two sides is met. \emph{What Euclid does instead}: diagrammatic --- it is what he means
+whenever he says that a line or a circle ``must'' cut something. Hilbert II.4. First consumer:
+the plane-separation toolkit in \texttt{Elements/Order.lean}.
+\lean{ElemPlane.pasch}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{elemfigure}{ffig:pasch}{The configuration of \Cref{fax:pasch}. $A$, $B$, $C$ are
+non-collinear and none of them lies on $\ell$; the hypothesis supplies the crossing $X$ with
+$\mathrm{Btw}\,A\,X\,B$. The conclusion is a \emph{disjunction}, and the figure can only draw
+one of its two cases: here $\ell$ leaves the triangle through $\seg{AC}$, at $Y$. Drawn on
+the other side of $A$ it would leave through $\seg{BC}$ instead. The Lean field asserts that
+one of the two happens, and says nothing about which --- which is exactly what a diagram
+cannot express, and why nothing here may be read off this one.}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A)  at (0,3.2);
+  \coordinate (B)  at (-2.2,0);
+  \coordinate (C)  at (3,0);
+  \coordinate (X)  at (-0.99,1.76);
+  \coordinate (Y)  at (1.86,1.216);
+  \coordinate (L1) at (-2.073,1.967);
+  \coordinate (L2) at (3.057,0.988);
+  \draw[given] (A) -- (B) -- (C) -- cycle;
+  \draw[given] (L1) -- (L2);
+  \node[linelabel, right] at (L2) {$\ell$};
+  \gpt{A}{A}{above}
+  \gpt{B}{B}{below left}
+  \gpt{C}{C}{below right}
+  \gpt{X}{X}{above left}
+  \cpt{Y}{Y}{above right}
+\end{tikzpicture}
+\end{elemfigure}
+
+\begin{axiom}[A line has at most two sides]
+\label{fax:two-sides}
+\blockC
+If a line separates $A$ from $B$ and separates $A$ from $C$, it does not separate $B$ from
+$C$, all three points being off the line.
+\[
+\begin{aligned}
+  &\forall l\ \forall A\,B\,C. \\
+  &\quad \lnot\,\mathrm{On}\,A\,l \ \to\ \lnot\,\mathrm{On}\,B\,l \ \to\
+    \lnot\,\mathrm{On}\,C\,l \ \to\ {}\\
+  &\quad \bigl(\exists X.\ \mathrm{On}\,X\,l \land \mathrm{Btw}\,A\,X\,B\bigr) \ \to\
+    \bigl(\exists Y.\ \mathrm{On}\,Y\,l \land \mathrm{Btw}\,A\,Y\,C\bigr) \ \to\ {}\\
+  &\quad \lnot\,\exists Z.\ \mathrm{On}\,Z\,l \land \mathrm{Btw}\,B\,Z\,C .
+\end{aligned}
+\]
+Note that separation is spelt out as a crossing point together with the two off-line premises,
+rather than by the defined relation; the effect is the same, and it keeps the field statable
+inside \texttt{ElemPlane}. \emph{What Euclid does instead}: diagrammatic; his ``on the same
+side''. First consumer: the order toolkit, through the under-the-base clause of I.5.
+\lean{ElemPlane.two\_sides}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Crossbar]
+\label{fax:crossbar}
+\blockC
+A ray from the vertex of an angle into its interior meets the opposite side: if $D$ is interior
+to $\ang{ACB}$, then some point $X$ with $\mathrm{Btw}\,A\,X\,B$ lies on the ray from $C$
+through $D$ (\Cref{ffig:crossbar}).
+\[
+  \forall A\,B\,C\,D.\ \mathrm{InteriorAngle}\,A\,C\,B\,D \ \to\
+  \exists X.\ \mathrm{Btw}\,A\,X\,B \land \mathrm{OnRay}\,C\,D\,X .
+\]
+There is no premise that $A$, $C$, $B$ are non-collinear: interiority already forces it, since
+$\mathrm{InteriorAngle}$ demands strict side conditions that a collinear triple cannot meet.
+The conclusion places $X$ on the ray, which by the definition of ``on the ray'' admits $X$
+between $C$ and $D$ as readily as beyond $D$. \emph{What Euclid does instead}: diagrammatic,
+first at the configuration of I.5.
+% RT-REPAIR NFC-01 (REPAIR_ITEMS RI-NFC-01.1, route 1, local correction): only the clause
+% ', as were I.9 and I.10, to which the expectation was then moved' is changed.  It said I.9
+% and I.10 were completed without crossbar; of the frozen Lean that is false.  Measured at
+% bb07ac6 (Book I Lean = 3b81a993) by evidence/lean/walks.lean: prop_I_9, prop_I_9_apex and
+% prop_I_10 use ElemAngles.crossbar, and with prop_I_8 cut from the walk they do not, so every
+% route runs through I.8 (sssHyp_neutral -> prop_I_8); controls prop_I_5 false, prop_I_18 true
+% (also true with prop_I_8 cut).  The moved expectation is retained evidence, not inference:
+% Elements/BookI_09_12.lean:546-547 and Axioms.lean:486-487 at 3b81a993.  The I.5 clause and
+% the I.7 / I.18 claims that follow are unchanged.
+\disclose{Liveness, disclosed. The field's designated first consumer was ``I.5 and after'',
+and \textbf{I.5 was completed without it} --- neither route to I.5 takes a ray into an angle's
+interior. I.9 and I.10, to which the expectation was then moved, do use it, but only
+transitively, through I.8 and its side--side--side argument. Its actual first
+consumer is \textbf{I.7}, in the auxiliary dichotomy lemmas by which that proposition separates
+its two configurations; the Lean records three uses of the field there. The first \emph{numbered
+proposition} whose own argument wants the field essentially is \textbf{I.18}, where a ray interior
+to an angle is run down to the opposite side so that side--angle--side can reach it, and the
+development's source comments name I.18 as the first consumer for that reason. The distinction
+matters: between I.5 and I.7 the field is carried unconsumed, and the development records that
+if a redesignated stage had also finished without it, deletion would have been tabled.}
+\lean{ElemAngles.crossbar}{\texttt{[ElemPlane P] [ElemAngles P]}}
+\end{axiom}
+
+\begin{elemfigure}{ffig:crossbar}{The configuration of \Cref{fax:crossbar}. $D$ is interior to
+$\ang{ACB}$ --- on the same side of the line $CA$ as $B$, and on the same side of the line
+$CB$ as $A$, which is what the Lean definition says and all it says. The conclusion is the
+open point $X$: it lies on $\seg{AB}$, with $\mathrm{Btw}\,A\,X\,B$, and on the ray from $C$
+through $D$. Note that the Lean's ``on the ray'' admits $X$ between $C$ and $D$ as readily as
+beyond $D$; the figure happens to draw the second, and the axiom does not choose.}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (C)  at (0,0);
+  \coordinate (A)  at (4,1.4);
+  \coordinate (B)  at (2.6,3.4);
+  \coordinate (D)  at (1.6,1.1);
+  \coordinate (X)  at (3.362,2.311);
+  \coordinate (Ae) at (4.52,1.582);
+  \coordinate (Be) at (2.938,3.842);
+  \draw[given] (C) -- (Ae);
+  \draw[given] (C) -- (Be);
+  \draw[given] (A) -- (B);
+  \draw[constructed] (C) -- ($(C)!1.16!(X)$);
+  \pic[angmk=9mm] {angle = A--C--B};
+  \gpt{C}{C}{left}
+  \gpt{A}{A}{below right}
+  \gpt{B}{B}{above left}
+  \gpt{D}{D}{below right}
+  \draw[elem,fill=white] (X) circle (1.5pt);
+  % X sits exactly on the crossing of AB (given) and the dashed ray CD-extended,
+  % at a fairly acute angle; a zero-gap "above" anchor puts the glyph's own
+  % serifs back on both strokes, which is the V4-SRC-010 defect. The explicit
+  % 3.2mm lift clears both lines with the same "above" anchor.
+  \node[ptlabel, above] at ($(X)+(0,3.2mm)$) {$X$};
+\end{tikzpicture}
+\end{elemfigure}
+
+\subsection{Naming conventions forced by the notation}
+
+\begin{axiom}[A segment does not depend on the order of its endpoints]
+\label{fax:segcong-rev}
+\blockC
+$\seg{AB}$ is equal to $\seg{BA}$.
+\[
+  \forall A\,B.\ \seg{AB} \scong \seg{BA} .
+\]
+There is no premise $A \neq B$: the field is stated for the degenerate pair as well, which is
+harmless because it says only that a thing is equal to itself under a renaming.
+\emph{What Euclid does instead}: he never remarks it and
+uses it from I.1 onwards. The informal warrant is C.N.~4 --- $\seg{AB}$ and $\seg{BA}$
+coincide --- but C.N.~4 is not formalizable here (see \Cref{fax:sas}), so this is asserted.
+First consumer: reflexivity of segment equality in \texttt{Elements/Basic.lean}, which is derived
+from this field together with transitivity; the first proposition to consume it is I.1.
+\lean{ElemPlane.segCong\_rev}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[An angle does not depend on the order of its arms]
+\label{fax:angcong-rev}
+\blockC
+$\ang{ABC}$ is equal to $\ang{CBA}$.
+\[
+  \forall A\,B\,C.\ \ang{ABC} \acong \ang{CBA} .
+\]
+Again with no non-degeneracy premise, for the same reason and with the same effect: the field
+is total because \Cref{fax:angcong} is. \emph{What Euclid does instead}: his notation
+% RESOLVED (V4 / WS-C, marker 5, audit row TV-05, VERIFIED_CORRECT): re-derived against the
+% compiled V4 environment -- `Elements.angCong_refl` (`Elements/Basic.lean`) is the first
+% declaration whose proof term mentions `ElemPlane.angCong_rev`.
+presupposes it. The angle analogue of \Cref{fax:segcong-rev}. First consumer: reflexivity of
+angle equality in \texttt{Elements/Basic.lean}, derived from this field and transitivity exactly
+as its segment analogue is; thereafter it is used wherever an angle is named from the other arm.
+\lean{ElemPlane.angCong\_rev}{\texttt{[ElemPlane P]}}
+\end{axiom}
+
+\begin{axiom}[Arm-invariance]
+\label{fax:arm}
+\blockC
+Moving a defining point along an arm, away from the vertex, names the same angle: if $X'$ lies
+on the ray from $V$ through $X$ and $X' \neq V$, then $\ang{XVY}$ is equal to $\ang{X'VY}$.
+\[
+  \forall V\,X\,Y\,X'.\ \mathrm{OnRay}\,V\,X\,X' \ \to\ X' \neq V \ \to\
+  \ang{XVY} \acong \ang{X'VY} .
+\]
+The premise $X' \neq V$ is the only non-degeneracy clause, and it is exactly what stops the
+moved point from collapsing onto the vertex. Only the \emph{first} arm moves; the second is
+untouched, and moving it follows by \Cref{fax:angcong-rev} applied twice.
+
+\emph{What Euclid does instead}: he does not remark it at all. His $\ang{ABC}$ names the angle
+between two straight-\emph{lines}, and which point of each he writes is beneath notice; he uses
+the step constantly (at I.5 a point is taken anywhere on an arm and the resulting angle
+treated as shared; at I.16 an exterior angle is silently renamed). Here angle equality is a
+relation on points, so the step must be asserted.
+\disclose{Necessity, with an argument. Read ``the angles are equal'' in the Cartesian plane as
+``the angles are equal \emph{and} the two unordered pairs of leg-lengths agree''. That reading
+is an equivalence relation, invariant under naming order, and satisfies side--angle--side ---
+congruent triangles do have matching legs at corresponding vertices --- and touches no other
+field. But arm-invariance fails outright under it. So no derivation from the rest of the base
+exists, and the field is necessary rather than convenient.}
+First consumer: I.5, in its under-the-base clause. Further consumers: I.6, I.13, I.16.
+\lean{ElemAngleArm.arm}{\texttt{[ElemPlane P] [ElemAngleArm P]}}
+\end{axiom}
+
+\subsection{The surrogate for C.N. 4 --- superposition}
+
+\begin{axiom}[Side--angle--side, I.4]
+\label{fax:sas}
+\blockC
+If $A,B,C$ are not collinear and $D,E,F$ are not collinear, and $\seg{AB}$ is equal to
+$\seg{DE}$, and $\seg{AC}$ to $\seg{DF}$, and $\ang{BAC}$ to $\ang{EDF}$, then $\seg{BC}$ is
+equal to $\seg{EF}$, and $\ang{ABC}$ to $\ang{DEF}$, and $\ang{ACB}$ to $\ang{DFE}$.
+\[
+\begin{aligned}
+  &\forall A\,B\,C\,D\,E\,F. \\
+  &\quad \lnot\,\mathrm{Collinear}\,A\,B\,C \ \to\ \lnot\,\mathrm{Collinear}\,D\,E\,F \ \to\ {}\\
+  &\quad \seg{AB} \scong \seg{DE} \ \to\ \seg{AC} \scong \seg{DF} \ \to\
+    \ang{BAC} \acong \ang{EDF} \ \to\ {}\\
+  &\quad \seg{BC} \scong \seg{EF} \ \land\ \ang{ABC} \acong \ang{DEF} \ \land\
+    \ang{ACB} \acong \ang{DFE} .
+\end{aligned}
+\]
+Both non-collinearity premises are Def.~1.19's ``triangle'', and both are premises: they make
+the axiom weaker, and Euclid's ``two triangles'' carries them.
+
+\emph{What Euclid does instead}: he \emph{proves} I.4 by superposition, from C.N.~4 (``things
+coinciding with one another are equal''). C.N.~4 is stated by Euclid but is not formalizable as
+stated: it quantifies over things which coincide, and coincidence of a \emph{moved} figure with
+another is exactly what this language lacks. There is no group of motions here, and no way to
+apply one triangle to another. So this development takes I.4 as an assumption ---
+Hilbert's III.5 --- and it is the Block~C surrogate for C.N.~4. The alternatives were weighed
+and rejected: a motion layer assumes strictly more than this, re-derives it as its first
+% RESOLVED (V4 / WS-C, marker 6, audit row TV-06, VERIFIED_CORRECT): "First consumer: I.4
+% itself" for ElemSAS.sas -- re-derived against the compiled V4 environment and correct as
+% printed; no lower-numbered proposition applies the field.  This line restates the claim in
+% the form `tools/provenance_guard.py` can bind to a subject (the \lean{...} macro of this
+% environment is further away than the tool's lookahead window), and the guard reports PASS.
+corollary, and has no ancestor in the text. First consumer: I.4 itself.
+\disclose{A narrowing. Euclid's I.4 concludes in addition that the two triangles are equal
+\emph{as figures}. That clause is omitted here. The figure-equality layer arrives only with
+I.35, and stating it early, with no consumer, is against the development's discipline. Euclid
+\emph{uses} the omitted clause at I.6; this development therefore proves I.6 by angles instead.}
+\disclose{Non-collinearity of the \emph{image} triple is a premise, not a conclusion. Deriving
+it would need an angle non-degeneracy axiom this base does not have.}
+\disclose{This field narrows the interpretation in which angle equality holds of everything,
+but does \emph{not} close it. It refutes that reading in any interpretation already containing
+two genuine triangles with pairwise equal legs and unequal included angles --- the integer
+grid supplies such a pair --- but not in the base alone: the one-point interpretation is a
+machine-checked model of this field in which both equality relations hold universally. That is
+why the propositions about angles carry \Cref{fax:dim}, and why no theorem about angles may be
+stated from \Cref{fax:sas} and the plane class alone.}
+\lean{ElemSAS.sas}{\texttt{[ElemPlane P] [ElemSAS P]}}
+\end{axiom}
+
+\begin{axiom}[Coincidence, for figures]
+\label{fax:cn4-fig}
+\blockC
+Congruent figures are equal: if $G$ arises from $F$ by a symmetry of the boundary cycle --- a
+rotation, or a reversal followed by a rotation --- under which every pair of corresponding
+distinct vertices spans equal straight-lines, then $F$ is equal to $G$.
+\[
+  \forall F\,G.\ \mathrm{FigCong}\,F\,G \ \to\ \mathrm{FigEq}\,F\,G .
+\]
+The relation on the left compares only pairs of \emph{distinct} vertices: a pair of coincident
+vertices would name a null straight-line, about which this base deliberately says nothing.
+\emph{What Euclid does instead}: he superposes, which this language cannot express --- the
+identical situation as \Cref{fax:sas}. Every use of C.N.~4 in I.34--I.48 reaches its
+% RESOLVED (V4 / WS-C, marker 7, audit row TV-07, REQUIRES_CHANGE): the printed claim used
+% to name I.35 as the first proposition-family consumer.  Re-derived from an elaborated
+% field-use ledger over the compiled V4 environment, the consumers of `ElemArea.cn4_fig`
+% are, in module and line order: figEq_refl (Area.lean:69), figEq_rot (:80),
+% figEq_reverse (:87), prop_I_34_diagonal_halves (BookI_35_38.lean:37),
+% prop_I_35 (BookI_35_38.lean:199), figEq_triangle, figEq_quad, para_halves.  So the field
+% is first cashed at reflexivity, and the first proposition-family consumer is the I.34
+% diagonal sibling, not I.35.
+hypothesis through I.4 or I.8, never through a motion. First consumer: reflexivity of figure
+equality in the area layer, \texttt{Elements/Area.lean}, which is where the field is first cashed;
+counting direct applications of the field, the first declaration of the proposition families
+to apply it is
+\texttt{prop\_I\_34\_diagonal\_halves}, the sibling of \Cref{prop:I-34} that halves a
+parallelogram along its diagonal, and the first \emph{numbered} proposition after it is I.35.
+% RT-REPAIR I-D10 A4 (REPAIR_ITEMS RI-I-D10.3, U8): the first-consumer sentence now states its
+% convention -- first DIRECT application -- under which it is true.  (Counted transitively the
+% first proposition-family consumer would be prop_I_4_figure, Area.lean:194-201, through
+% figEq_triangle.)  Re-measured at bb07ac6 (Book I Lean = 3b81a993) by evidence/lean/walks.lean
+% CONSUMERS ElemArea.cn4_fig: direct consumers figEq_refl, figEq_rot, figEq_reverse,
+% figEq_triangle (Area), prop_I_34_diagonal_halves (BookI_35_38.lean:63), prop_I_35_core
+% (BookI_35_38.lean:322), para_halves (BookI_43_44), figEq_quad (BookI_46_48); Area is the
+% unique prec-minimal consumer module; prop_I_4_figure applies figEq_triangle, not the field.
+% The %-comment above (RESOLVED V4 / WS-C) is kept as the record of that stage.
+\lean{ElemArea.cn4\_fig}{\texttt{[ElemPlane P] [ElemArea P]}}
+\end{axiom}
+
+\subsection{Elementary continuity}
+
+% Coverage (2026-10-16, v2 only): the circle, as Axioms.lean:371-407 defines it.
+\begin{definition}[circle, Defs.~1.15--1.16]
+\label{fdef:circle}
+A \textbf{circle} $K$ is given by two points: its centre $O$ and a point $T$ it passes through,
+with $T \neq O$. It is not given by a centre and a radius, because there is no magnitude for a
+radius to be: the radius is the straight-line $\seg{OT}$ itself, emanating from the circle's own
+centre --- the collapsing compass of Postulate~3. The condition $T \neq O$ is Def.~1.15's
+requirement that the radiating lines are genuine straight-lines.
+
+A point $X$ is \textbf{on} $K$, $X \in K$, when $\seg{OX}$ is equal to $\seg{OT}$; it is
+\textbf{inside} $K$ when $X = O$ or $\seg{OX}$ is less than $\seg{OT}$; and it is \textbf{outside}
+$K$ when $\seg{OT}$ is less than $\seg{OX}$ --- ``less than'' being that of \Cref{fdef:seglt}.
+These are definitions and add no assumption.
+% Axioms.lean:386
+\normalfont\lean{Circle}{\noclass{a structure of three fields, not a class; declared under \texttt{[ElemPlane P]}}}
+% Axioms.lean:396
+\normalfont\lean{Circle.Mem}{\noclass{a definition, not a class field; declared under \texttt{[ElemPlane P]}}}
+% Axioms.lean:402
+\normalfont\lean{Circle.Inside}{\noclass{a definition, not a class field; declared under \texttt{[ElemPlane P]}}}
+% Axioms.lean:406
+\normalfont\lean{Circle.Outside}{\noclass{a definition, not a class field; declared under \texttt{[ElemPlane P]}}}
+\end{definition}
+
+\begin{axiom}[A circle meets every ray from its own centre]
+\label{fax:circle-ray}
+\blockC
+Let $K$ be a circle --- a centre together with a point it passes through, that point distinct
+from the centre --- and let $X \neq \mathrm{centre}(K)$. Then some point $Y$ on the ray from
+the centre through $X$, distinct from the centre, lies on $K$. Writing $O$ for the centre
+of $K$:
+\[
+\begin{aligned}
+  &\forall K\ \forall X. \\
+  &\quad X \neq O \ \to\
+    \exists Y.\ \mathrm{OnRay}\,O\,X\,Y \ \land\ Y \neq O \ \land\ Y \in K .
+\end{aligned}
+\]
+\emph{What Euclid does instead}: he reads it off the diagram, three times in I.2--I.3. This is
+precisely segment transfer restricted to segments emanating from the ray's own origin --- the
+same-endpoint instance of Hilbert III.1 --- and it is the statement to which this
+development reduces the usual transfer axiom: over the plane axioms, \Cref{fax:dim} and
+\Cref{fax:circle-circle} the two are equivalent (\Cref{frem:segment-transfer}), so the reduction
+is one of primitive, not of deductive strength. I.2 is exactly the bootstrap from this
+% RESOLVED (V4 / WS-C, marker 8, audit row TV-08, REQUIRES_CHANGE): the printed claim used
+% to say "First consumer: I.2", and the sentence below used to say that I.1 meets a circle
+% on a produced ray *twice*.  Both re-derived by direct application count over the compiled
+% V4 sources: `prop_I_1` (`Elements/BookI.lean:57`) contains exactly ONE application of
+% `ElemCircleRay.circle_ray` (at :44 of the proof), `prop_I_2` (:111) contains exactly TWO
+% (at :122 and :127).  I.1 is therefore the first proposition consumer, and the doubled
+% invocation belongs to I.2.
+special case to general transfer, and the development carries that bootstrap out. First
+consumer: I.1, which meets a circle on a produced ray once, before any transfer is available;
+I.2, which invokes the axiom twice, is where the bootstrap to general transfer is performed.
+\disclose{The clause $Y \neq O$ is Def.~1.15's requirement that the radiating
+lines are genuine straight-lines. Without it a ``circle point at the centre'' would make a
+degenerate equality of a null straight-line with another inhabited, about which no axiom here
+says anything. That hole is exactly what \Cref{fhyp:seg-nondeg} later isolates.}
+\disclose{Whether this is derivable from \Cref{fax:circle-circle} is \textbf{open}. The
+classical equivalence of the two continuity principles consumes Hilbert III.1, which is exactly
+what is not assumed here. Assumed, and disclosed.}
+\lean{ElemCircleRay.circle\_ray}{\texttt{[ElemPlane P] [ElemCircleRay P]}}
+\end{axiom}
+
+\begin{axiom}[Circle--circle continuity]
+\label{fax:circle-circle}
+\blockC
+Let $K$ and $K'$ have distinct centres, both on a line $l$. If $K'$ carries a point inside $K$
+and a point outside $K$, then $K$ and $K'$ have two common points $C$ and $D$, both off $l$,
+with some point of $l$ between them.
+Writing $O$ and $O'$ for the two centres:
+\[
+\begin{aligned}
+  &\forall K\,K'\ \forall l. \\
+  &\quad O \neq O' \ \to\ \mathrm{On}\,O\,l \ \to\ \mathrm{On}\,O'\,l \ \to\ {}\\
+  &\quad \bigl(\exists X.\ X \in K' \land \mathrm{Inside}\,K\,X\bigr) \ \to\
+    \bigl(\exists Y.\ Y \in K' \land \mathrm{Outside}\,K\,Y\bigr) \ \to\ {}\\
+  &\quad \exists C\,D\,M.\ C \in K \land C \in K' \land D \in K \land D \in K' \land {}\\
+  &\quad \phantom{\exists C\,D\,M.\ }
+    \lnot\,\mathrm{On}\,C\,l \land \lnot\,\mathrm{On}\,D\,l \land \mathrm{On}\,M\,l
+    \land \mathrm{Btw}\,C\,M\,D .
+\end{aligned}
+\]
+That $C$ and $D$ are two and not one is not a separate clause: it follows from
+$\mathrm{Btw}\,C\,M\,D$, betweenness being strict. Inside and outside are the witnessed
+``less than'' of \Cref{fax:seg-asymm}'s reading, not a comparison of magnitudes. The premise
+of distinct centres excludes concentric circles outright rather than by an argument about
+degenerate equalities, which again makes the axiom weaker.
+
+\emph{What Euclid does instead}: at I.1 he takes a point common to the two circles with no
+justification. It is his editor, not this formalization, who first demanded
+the postulate. First consumer: I.1 (one intersection point); the second point and the
+opposite-sides clause are consumed by the bisection constructions I.9--I.12.
+\disclose{This field is \textbf{false} on the one-dimensional ruler model, which is how the
+development certifies that it is not idle and why it is kept apart from
+\Cref{fax:circle-ray}. Inside \texttt{elements/} its only instances are degenerate --- the
+empty type, and the one-point interpretation --- and the coordinate model,
+\texttt{elements-model/}, instantiates it at the complex plane $\mathbb{C}$.}
+% RT-REPAIR I-D10 A2 (REPAIR_ITEMS RI-I-D10.2): 'Its only instances in the repository are
+% degenerate ... no non-degenerate model here' replaced by the coordinate-model fact; the
+% ruler-model falsity sentence is unchanged.  Re-read at bb07ac6 (model = 3b81a993's
+% elements-model/): ElementsModel/Continuity.lean:108 instance instElemCircleCircle :
+% Elements.ElemCircleCircle C; kernel #check / #print axioms in evidence/lean/model_checks.txt.
+% The two elements/ instances: Elements/Model.lean:279 (Empty) and :443 (dotCircleCircle, Unit).
+\lean{ElemCircleCircle.circle\_circle}{\texttt{[ElemPlane P] [ElemCircleCircle P]}}
+\end{axiom}
+
+\subsection{The unstated Common Notion of the area layer}
+
+\begin{axiom}[Halves of equal figures are equal]
+\label{fax:fig-halves}
+\blockC
+If $F$ is dissected into two equal parts $F_1, F_2$, and $G$ into two equal parts $G_1, G_2$,
+and $F$ is equal to $G$, then $F_1$ is equal to $G_1$.
+\[
+\begin{aligned}
+  &\forall F\,F_1\,F_2\,G\,G_1\,G_2. \\
+  &\quad \mathrm{Dissect}\,F\,[F_1,F_2] \ \to\ \mathrm{Dissect}\,G\,[G_1,G_2] \ \to\ {}\\
+  &\quad \mathrm{FigEq}\,F_1\,F_2 \ \to\ \mathrm{FigEq}\,G_1\,G_2 \ \to\ \mathrm{FigEq}\,F\,G
+    \ \to\ \mathrm{FigEq}\,F_1\,G_1 .
+\end{aligned}
+\]
+The two dissections are into exactly two parts each, and the conclusion pairs the two
+\emph{first} parts; the other pairing follows from this one and C.N.~1.
+
+\emph{What Euclid does instead}: he performs the step at I.37 and I.38, where the transmitted
+text prints it \emph{in brackets} --- the step is made, but it is not among the five Common
+% RESOLVED (V4 / WS-C, marker 9, audit row TV-09, VERIFIED_CORRECT): "First consumer: I.37"
+% for fig_halves -- re-derived against the compiled V4 environment and correct as printed:
+% the field has exactly two consumers, `prop_I_37` (BookI_35_38.lean:337) and `prop_I_38`
+% (BookI_36_40.lean:136).  This line restates the claim in the form
+% `tools/provenance_guard.py` can bind to a subject, and the guard reports PASS.
+Notions he states. First consumer: I.37.
+\disclose{Not derivable from the other Common Notions for figures: C.N.~3 would deliver the
+conclusion only from the equality of the other halves, which is the conclusion. Its dual,
+``doubles of equal things are equal'', \emph{is} derivable, and the asymmetry is not an
+accident: doubling is addition, halving is cancellation. Once I.45 is available every
+rectilinear figure has a normal form as a parallelogram on a given base and this field may
+become re-derivable; deriving it now would be circular, since I.45 depends on I.37.}
+\lean{ElemAreaHalves.fig\_halves}{\texttt{[ElemPlane P] [ElemArea P] [ElemAreaHalves P]}}
+\end{axiom}
+
+% =====================================================================
+\section{The inventory, counted}
+\label{sec:inventory}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Class & Block A & Block B & Block C & total\\
+\hline
+\texttt{ElemPlane}        & 8 & 1 & 14 & 23\\
+\texttt{ElemDim}          & 0 & 0 & 1  & 1\\
+\texttt{ElemAngles}       & 1 & 0 & 1  & 2\\
+\texttt{ElemAngleArm}     & 0 & 0 & 1  & 1\\
+\texttt{ElemAngleCN5}     & 0 & 1 & 0  & 1\\
+\texttt{ElemSAS}          & 0 & 0 & 1  & 1\\
+\texttt{ElemParallel}     & 1 & 0 & 0  & 1\\
+\texttt{ElemCircleRay}    & 0 & 0 & 1  & 1\\
+\texttt{ElemCircleCircle} & 0 & 0 & 1  & 1\\
+\texttt{ElemArea}         & 4 & 0 & 1  & 5\\
+\texttt{ElemAreaCN5}      & 1 & 0 & 0  & 1\\
+\texttt{ElemAreaHalves}   & 0 & 0 & 1  & 1\\
+\hline
+total                     & 15 & 2 & 22 & 39\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent
+The counts include the six primitive fields (the type of lines, incidence, betweenness, and
+the three equality relations), since a primitive is an assumption about what exists. Of the
+\texttt{ElemPlane} total of 23, five are primitives; the sixth primitive, equality of figures,
+is in \texttt{ElemArea}. The same thirty-nine fields are listed class by class at
+\Cref{sec:field-inventory}.
+
+% =====================================================================
+\section{I.8, and its named hypothesis}
+\label{sec:i8}
+
+\textbf{All forty-eight propositions of Book~I are proved in the development.}
+\texttt{Elements.prop\_I\_8} --- unqualified name, hence the full
+proposition under the development's own naming rule --- is a theorem of the eight neutral
+classes
+\begin{center}\footnotesize\ttfamily
+[ElemPlane] [ElemDim] [ElemCircleRay] [ElemCircleCircle]\\
+{}[ElemSAS] [ElemAngleArm] [ElemAngleCN5] [ElemAngles]
+\end{center}
+\noindent
+with no \texttt{[ElemParallel~$P$]} anywhere in its elaborated type and no named hypothesis of
+any kind. \textbf{It is proved in Euclid order as well}: its proof term cites no
+numbered proposition later than I.7, and it lives in
+\texttt{Elements/BookI\_08\_euclid\_order.lean}, immediately after I.7 in the Book~I import
+graph rather than above I.26. A second proof
+--- unconditional and Postulate-5-free, but reaching forward to I.10--I.26 --- is retained
+verbatim under the name \texttt{prop\_I\_8\_neutral\_v4}
+(\texttt{Elements/BookI\_08\_neutral.lean}). The two
+routes, what each proves and what each costs, are set out at \Cref{frem:i8-euclid-order} and
+\Cref{frem:i8-neutral}; the form a reader of the propositions needs is at
+\Cref{frem:i8-absent}.
+
+What follows is therefore in three parts: the hypothesis the development isolates
+(\Cref{fhyp:sss}); the reason Euclid's own proof is unavailable, together with the analysis
+of why a neutral route is delicate and the place the apparent obstruction breaks;
+and the remarks that record the routes, including Euclid-order fidelity.
+
+\begin{hypothesis}[side--side--side, \textnormal{DISCHARGED NEUTRALLY; NO SIGNATURE CARRIES
+  IT}]
+\label{fhyp:sss}
+If $A,B,C$ are not collinear and $D,E,F$ are not collinear, and $\seg{AB}$ is equal to
+$\seg{DE}$, and $\seg{AC}$ to $\seg{DF}$, and $\seg{BC}$ to $\seg{EF}$, then $\ang{BAC}$ is
+equal to $\ang{EDF}$.
+\[
+\begin{aligned}
+  &\forall A\,B\,C\,D\,E\,F. \\
+  &\quad \lnot\,\mathrm{Collinear}\,A\,B\,C \ \to\ \lnot\,\mathrm{Collinear}\,D\,E\,F \ \to\ {}\\
+  &\quad \seg{AB} \scong \seg{DE} \ \to\ \seg{AC} \scong \seg{DF} \ \to\
+    \seg{BC} \scong \seg{EF} \ \to\ \ang{BAC} \acong \ang{EDF} .
+\end{aligned}
+\]
+It is stated in the shape its consumers take: the angle at the \emph{first} vertex of each
+triple. Both non-collinearity premises are Def.~1.19's ``triangle'', exactly as in
+\Cref{fax:sas}.
+
+\textbf{This is a hypothesis in form and a theorem in fact, and no signature carries it.} It
+was never a field of any class of \texttt{Axioms.lean}, and no canonical
+Book~I signature, I.1--I.48, carries \Cref{fhyp:sss} as a binder: every consumer applies the
+discharge witness directly.
+
+% Layout only (integration review m-08, overfull box): a local tolerance for this paragraph.
+{\tolerance=9999 \emergencystretch=3em\relax \textbf{Status: discharged, neutrally.} \texttt{sssHyp\_neutral}
+(\texttt{Elements/BookI\_08\_sss.lean}) proves \texttt{SSSHyp}~$P$ outright from the eight
+neutral classes, with no
+\texttt{[ElemParallel]} and no other named hypothesis: its witness is the Euclid-order
+\texttt{prop\_I\_8} itself, whose statement is syntactically this hypothesis's defining
+quantifier, and its module sits in the import graph \emph{below} every consumer in
+I.9--I.48, so each applies it directly rather than carrying a binder. Two
+further discharges are kept because the equivalences they record are facts about
+the base: from side-controlled angle transfer (\Cref{fhyp:angle-transfer}), with which it is
+equivalent over this base; and outright at the price of Postulate~5, by
+\texttt{sssHyp\_parallel} (\Cref{frem:i8-parallel}).\par}
+
+\textbf{Why the position in the import graph is the whole trick.} A neutral discharge
+witness that itself consumes later propositions --- as the retained
+\texttt{I8Derivation.sssHyp\_neutral} does, genuinely consuming I.12, I.14, I.15, I.19, I.20
+and I.26 --- must sit at the \emph{top} of the Book~I dependency graph, so a
+proposition below it could only receive the hypothesis as a parameter, never apply the
+witness: deleting such a binder from, say, I.12 would make the module
+proving I.12 import the module that imports it. The Euclid-order proof
+(\Cref{frem:i8-euclid-order}) needs only I.1, I.2, I.3, I.5 and I.7, all below every consumer
+already, which is what lets the witness at \texttt{BookI\_08\_sss.lean} --- that proof under
+the abbreviation's name, no new mathematics --- be applied everywhere directly. The
+\texttt{I8Derivation}-based witness is retained, not deleted; it is the record of the second
+route (\Cref{frem:i8-neutral}), and it is what \texttt{prop\_I\_8\_neutral\_v4}
+and that route's own consumers rely on where they are called.
+\lean{SSSHyp}{\noclass{a named hypothesis, not a class field}}
+\end{hypothesis}
+
+\noindent
+\textbf{Why Euclid's own proof is not available.} Euclid's I.8 is superposition: apply one base to the other, and
+the apex must land on the apex, because otherwise two lines equal to the given two would stand
+on the base at a second point on the same side, which I.7 refutes. I.7 supplies only the
+\emph{uniqueness}; the application supplies both the existence of the moved figure and the fact
+that moving preserves the angle at the apex --- that is C.N.~4. This base has no motions, by
+design, and side--angle--side is already its surrogate for C.N.~4.
+
+The question is therefore whether the moved figure can be constructed, and its apex angle
+identified, by other means. \textbf{It can, and the enumeration that follows says why that is
+delicate --- and where the apparent obstruction breaks.} The setting is this: the two
+triangles
+sit in unrelated positions in the plane, so what is wanted is an equality between angles at
+\emph{different vertices}; and at first sight every principle of the base that can
+produce one is either intra-figure or unreachable:
+
+\begin{itemize}
+\item side--angle--side requires an angle equality as \emph{input}, so it is never a seed;
+\item supplementary-angle transfer likewise requires one as input;
+\item I.5 and its variants are seeds, but only within a single figure --- both angles are at
+  vertices of one isosceles triangle;
+\item reversing the arms of an angle stays within one angle;
+\item Postulate~4 (all right angles are equal) \emph{is} a genuine cross-figure seed, but
+  reaching it needs perpendicular feet, and dropping a perpendicular is available here only
+  conditionally on this very hypothesis. Even granted feet, identifying their positions is
+  hypotenuse--leg, which is of side--side--side strength.\footnote{This last item is where
+  the enumeration is too pessimistic, twice over, and the correction is instructive.
+  Postulate~4 looks unreachable because a perpendicular \emph{foot} is needed. But an
+  \emph{erected} perpendicular suffices (\Cref{frem:i8-parallel}), and it
+  is reachable unconditionally: the circle--circle axiom's conclusion delivers both
+  intersection points, separated by the line of centres, so the side is chosen rather than
+  found, and \texttt{exists\_perp} constructs the perpendicular neutrally, without
+  \Cref{fhyp:sss}. Postulate~4 then does transfer angles across figures. What that route
+  cannot do neutrally is force the erected perpendicular to \emph{meet} the other arm; there,
+  and at that one step only, it invokes Postulate~5 contrapositively. The second, decisive
+  breach --- a perpendicular \emph{dropped}, neutrally --- is set out below.}
+\end{itemize}
+
+\noindent
+Two supporting observations go with it. The circle route alone does not rescue it: the
+circle--circle axiom can construct the copy of the second triangle on the first triangle's base
+(this is I.22), but its inside/outside premises are the strict triangle inequality, and even
+granted the copy, I.7 identifies the two apexes and says nothing whatever about the angle ---
+knowing that the constructed triangle is angle-congruent to the given one is side--side--side
+again. And Hilbert's own route constructs the copy by \emph{angle transfer} and then consumes
+angle addition and subtraction; angle transfer is exactly what this development must not
+\emph{assume}, because Euclid proves it --- at I.23, \emph{from I.8} --- so ``do not assume what
+Euclid proves'' cannot be invoked to make it available for I.8 without circularity. Both
+observations are true as far as they go. What neither of them shows is that angle transfer
+cannot be \emph{derived} some other way.
+
+\textbf{Where the obstruction breaks: the fifth bullet, twice over.} The bullet holds that
+Postulate~4 is a
+genuine cross-figure seed but is out of reach, because reaching it needs a perpendicular and
+dropping one appears to be available here only conditionally on \Cref{fhyp:sss}. The footnote
+records the first breach --- an \emph{erected} perpendicular is reachable unconditionally, and
+Postulate~4 then does transfer angles across figures --- though that route cannot
+be closed neutrally, because nothing neutral forces the erected perpendicular to \emph{meet} the
+other arm. The neutral derivation does not erect a perpendicular and hope. It \emph{drops}
+one, and
+drops it neutrally: \texttt{I8Derivation.prop\_I\_12'} produces the foot from the
+circle--circle axiom, whose three premises are certified by a triangle inequality that is itself
+proved neutrally --- \texttt{TriIneqNeutral.triIneqHyp\_neutral}, resting on a neutral
+bisection of a segment (\texttt{NeutralMidpoint.prop\_I\_10\_neutral}) that uses neither
+\Cref{fhyp:sss} nor \Cref{fhyp:equidist}. A dropped perpendicular always meets the line it is
+dropped to; the case that needs Postulate~5 does not arise. At the two remaining points where
+the Postulate-5 route reaches for \Cref{fhyp:sss}, the angle common notions of the
+\texttt{NeutralAngleCN} layer supply the equality instead.
+
+% UPDATE (V4, WS-H / PLAN-V4 D3(ii)): the forward-edge census below moved 24/51/26/2 ->
+% 22/49/24/0 when the two S-class refactors landed (split prop_I_13's conjunct, factor
+% prop_I_40's body). The figures are `tools/forward-edges.ledger`'s and are checked by
+% `python3 tools/forward_edges.py --check`; do not hand-edit them, regenerate and copy.
+\begin{remark}[I.8, proved in Euclid order]
+\label{frem:i8-euclid-order}
+\textbf{The canonical theorem.} \texttt{Elements.prop\_I\_8}
+(\texttt{Elements/BookI\_08\_euclid\_order.lean}) states side--side--side exactly as
+\Cref{fhyp:sss} does, and proves it from the eight neutral classes alone, with no
+\texttt{[ElemParallel~$P$]} and no named hypothesis in its elaborated type --- exactly as the
+retained theorem below does. What distinguishes it is that its \emph{proof term} cites no
+numbered proposition
+later than I.7: its complete Book~I dependency set is exactly $\{$I.1, I.2, I.3, I.5, I.7$\}$,
+no I.4, no I.6, no I.\emph{n} with $n \geq 9$. The route copies $\ang{EDF}$ onto the ray
+$A\to B$ on $C$'s side --- a derived, side-controlled angle transfer, built by dropping a
+perpendicular, never assumed --- cuts off a segment congruent to $\seg{DF}$ along the copied
+arm, applies side--angle--side, and lets \textbf{I.7} identify the two candidate apexes: that
+last step is Euclid's own superposition step, and I.7 is the proposition he cites there. Trust
+and signature are guarded exactly as for the retained theorem; the closure claim is guarded by
+\texttt{tools/lean/I8DependencyAudit.lean}.
+
+\textbf{How it was obtained.} A twelve-module proof, developed and independently audited
+outside this repository against a pinned commit of it, ported \emph{byte-for-byte} --- not one
+character of the ported files changed, imports included --- and re-bound to the canonical
+name by a thirteenth, integration layer. The two bases are identical
+over \texttt{elements/}, so the port carried no adaptation risk: what compiled here is exactly
+what was audited there.
+
+\textbf{What this does and does not settle, precisely.} It settles proof order for
+the \emph{canonical declaration}: unlike the retained route below, canonical
+\texttt{prop\_I\_8}
+does not appear in the forward-edge ledger's I.8 rows, because none of its own dependency
+closure reaches a later-numbered proposition. It does \textbf{not} retire the second route:
+\texttt{prop\_I\_8\_neutral\_v4} (\Cref{frem:i8-neutral}) and its chain remain in the
+development, and the ledger records its forward pairs.
+Two further qualifications travel with the claim. First, the internal angle copy this
+proof uses is \emph{definitionally} the generic \Cref{fhyp:angle-transfer}, derived from the
+same early dependencies rather than assumed, but never spelled by that name in the closure ---
+and it must not be described as ``strictly weaker'' than side--side--side: over this base the
+two remain \emph{mutually derivable}, exactly as \Cref{frem:i8-status} records; what is new is
+proof \emph{order}, not relative strength. Second, ``Euclid order'' here means proposition-order
+purity in the audited sense, not historical identity with Euclid's own superposition argument,
+which this kind of development still cannot formalize; citing I.7 at the identification step is
+what the formal proof does instead, and it is what Euclid himself cites there too.
+
+\textbf{And it is not yet independently re-audited, as an integrated tree.} The proof was
+independently audited and resolution-checked \emph{before} this integration; the integration
+itself --- this port, this re-binding, this repository --- has not been
+independently re-audited. Until such an audit and a qualified human
+acceptance say otherwise, Euclid-order-ness is stated here as the development's own claim about
+itself and is not attributed to this repository in publication.
+\end{remark}
+
+% UPDATE (V4, WS-H / PLAN-V4 D3(ii)): the forward-edge census below moved 24/51/26/2 ->
+% 22/49/24/0 when the two S-class refactors landed (split prop_I_13's conjunct, factor
+% prop_I_40's body). The figures are `tools/forward-edges.ledger`'s and are checked by
+% `python3 tools/forward_edges.py --check`; do not hand-edit them, regenerate and copy.
+\begin{remark}[the second route --- \texttt{prop\_I\_8\_neutral\_v4}, and what it costs]
+\label{frem:i8-neutral}
+\textbf{The development retains a second, non-canonical proof of I.8}, under the name
+\texttt{prop\_I\_8\_neutral\_v4}, and this remark is its record. It is not a curiosity: the
+chain of neutral discharges it belongs to --- \texttt{angleTransferNeutral},
+\texttt{triIneqHyp\_neutral} and the angle common notions of \texttt{NeutralAngleCN} among
+them --- is load-bearing elsewhere in the development, and the forward-edge ledger's I.8
+rows are this chain's (below).
+
+\textbf{The theorem.} \texttt{prop\_I\_8\_neutral\_v4} states side--side--side exactly as
+\Cref{fhyp:sss} does, and proves it from the eight neutral classes alone. Its elaborated type
+contains no \texttt{[ElemParallel~$P$]} and no named hypothesis; both facts are guarded in the
+sources by a \texttt{\#print axioms} check and by a \texttt{\#check} of the fully elaborated
+type, so a regression breaks the build rather than the prose. The axiom closure is exactly
+\texttt{[propext, Classical.choice, Quot.sound]}. Alongside it,
+\texttt{sssHyp\_neutral}, \texttt{angleTransferNeutral}, \texttt{triIneqHyp\_neutral},
+\texttt{i18Hyp\_neutral} and \texttt{angSumCongrHyp\_neutral} discharge five of the
+development's named hypotheses outright.
+
+\textbf{How it was obtained.} The proof is Hilbert's, with \Cref{prop:I-7} supplying the
+uniqueness that Euclid takes by superposition, and with side-controlled angle transfer
+\emph{derived} rather than assumed --- by the dropped perpendicular described above. It was
+developed and audited independently of this repository, against a pinned commit of it,
+and integrated; the integration is byte-identical to the audited proof apart from six
+import prefixes and three checking commands, and the dependency closure it produces is the same
+size as the one the independent audit recorded.
+
+\begin{sloppypar}
+\textbf{The cost, stated in full.} The transitive closure of \texttt{prop\_I\_8\_neutral\_v4}
+contains \texttt{prop\_I\_14}, \texttt{prop\_I\_15}, \texttt{prop\_I\_19}, \texttt{prop\_I\_20},
+\texttt{prop\_I\_20\_exists} and \texttt{prop\_I\_26\_asa} --- six propositions later than I.8
+in Euclid's order. This is machine-checked and it is \emph{not} circular: none of the six
+reaches any I.8 declaration, none of them assumes \Cref{fhyp:sss}, and the dependency graph is
+acyclic. What it violates is Euclidean proof order, and nothing else. The development has a
+defect class for exactly that, and it has a \emph{measurement} of it: the ledger
+\texttt{tools/forward-edges.ledger}, generated from the compiled environment by
+\texttt{tools/forward\_edges.py}, records every forward proposition pair, of which \emph{none}
+is one
+proposition directly calling a later one. Its I.8 pairs are \textbf{realised
+only by this route's chain, never by canonical \texttt{prop\_I\_8}}: the ledger is name-keyed
+and namespace-blind, so any
+declaration named for I.8 lying in the closure of a later-named declaration keeps a
+pair alive, and \texttt{prop\_I\_8\_neutral\_v4} is such a declaration while canonical
+\texttt{prop\_I\_8} (\Cref{frem:i8-euclid-order}) is not. Quoting the ledger's
+pairs as a statement about Book~I's \emph{canonical} propositions would be quoting
+the wrong instrument; order purity is a claim about the canonical declaration alone, evidenced
+by \texttt{tools/lean/I8DependencyAudit.lean}. The \Cref{fhyp:equidist} discharge, taken
+the same way, contributes no pair at all: the ledger records none at I.9. This edition does not present \texttt{prop\_I\_8\_neutral\_v4} as
+proved in Euclid's order, because it is not; canonical \texttt{prop\_I\_8} is
+(\Cref{frem:i8-euclid-order}).
+\end{sloppypar}
+
+\textbf{And it is not yet independently re-audited.} The neutral proof was audited before
+integration; the integrated result has not been. Until an independent audit and a human
+acceptance say otherwise, the result is stated here as the development's own claim about
+itself, and this edition does not attribute it in publication.
+\end{remark}
+
+\begin{remark}[What is claimed, and what is not]
+\label{frem:i8-status}
+No non-derivability claim is made for I.8: the proposition is proved, twice over. What is
+worth stating is the structural fact about the \emph{size} of what the hypothesis stands
+for. Side-controlled angle transfer
+(\Cref{fhyp:angle-transfer}) is the existence half of Hilbert's III.4, taken without his
+uniqueness clause. Over this base,
+\Cref{fhyp:sss} \textbf{and \Cref{fhyp:angle-transfer} are equivalent}. In one direction
+\texttt{prop\_I\_8\_of\_angle\_transfer} derives side--side--side from transfer and consumes
+nothing else --- not \Cref{fhyp:equidist}, not Postulate~5 --- with \Cref{prop:I-7} supplying
+exactly the step Euclid takes by superposition; in the other,
+\texttt{angleTransfer\_of\_sss} recovers transfer from \Cref{fhyp:sss} alone, by Euclid's own
+I.22 and I.23. So the whole of side--side--side amounts to exactly one
+principle, and it is one that Hilbert assumes and Euclid proves --- at I.23, from I.8. It is
+that principle, and not I.8 directly, that the neutral chain supplies:
+\texttt{angleTransferNeutral} proves it
+from the neutral base, and \texttt{prop\_I\_8\_neutral\_v4} follows through the equivalence.
+\textbf{The canonical \texttt{prop\_I\_8} (\Cref{frem:i8-euclid-order}) does not go through
+this equivalence}: its own angle copy is definitionally the same generic
+\Cref{fhyp:angle-transfer}, derived by the same dropped-perpendicular route, but inlined
+directly rather than obtained by applying the named abbreviation --- precisely so that
+\Cref{fhyp:angle-transfer} never appears in its closure. The equivalence itself is unaffected,
+and must not be read as a strength comparison either way: \Cref{fhyp:sss} and
+\Cref{fhyp:angle-transfer} remain \emph{mutually derivable} over this base.
+
+% R7.9 (2026-10-16, v2 only): this paragraph used to say that no restricted form of I.8 is
+% proved on the shared-base configuration and that the restricted form is not claimed.  False
+% against EuclidOrderI8.angCB_ADB / angCAB_DAB (EuclidOrderI8/SameBase.lean), which canonical
+% prop_I_8 reaches (books/editions/i45-incident/closure_check.out).  Re-read at ea8488c.
+Also: a \emph{restricted} form of I.8 \emph{is} proved on the shared-base configuration, and
+the canonical proof uses it. That configuration --- $A \neq B$ on a line $\ell$, with $C$ and
+$D$ off $\ell$, $\seg{AC}$ equal to $\seg{AD}$ and $\seg{BC}$ to $\seg{BD}$ --- is the subject
+of \Cref{prop:I-7}, which concludes that $C$ and $D$ coincide when they lie on one side of
+$\ell$ and says nothing about angles; and of \Cref{flem:i8-same-base}, which concludes, on
+either side, that the apex angles $\ang{ACB}$, $\ang{ADB}$ are equal and so are the base angles
+$\ang{CAB}$, $\ang{DAB}$. Its proof uses \Cref{prop:I-5}, \Cref{prop:I-7} and Common Notions~2
+and~3 for angles, themselves proved there (\Cref{flem:i8-angle-cn}); the midpoint, the dropped
+perpendicular and with them the angle copy of the canonical I.8 rest on it.
+\end{remark}
+
+\begin{remark}[The Postulate-5 route --- a disclosed alternative, and kept]
+\label{frem:i8-parallel}
+\textbf{Read this after \Cref{frem:i8-neutral} and \Cref{frem:i8-euclid-order}.} It records
+the weakest of the development's derivations of side--side--side, retained because the
+\emph{equivalence} it exhibits is a fact about the
+base worth keeping, and because the neutrality accounting elsewhere in this edition refers to
+the declarations it names.
+
+The equivalence of \Cref{frem:i8-status} turns the whole of side--side--side into one
+principle, and this route pays it at a stated price: from the base together with Postulate~5,
+side-controlled angle transfer is \textbf{proved} --- \texttt{angleTransfer\_side\_controlled}
+consumes \Cref{fax:post-5} and the incidence, circle, side--angle--side and angle classes, and
+no named hypothesis whatever --- not \Cref{fhyp:sss}, not \Cref{fhyp:equidist}. Through the
+equivalence it yields \texttt{prop\_I\_8\_parallel}, side--side--side in full, and
+\texttt{sssHyp\_parallel}, a proof of \Cref{fhyp:sss} itself. All three are in
+\texttt{BookI\_transfer.lean} and are free of \texttt{sorry}.
+
+Postulate~5 is consumed at exactly one step. Erect the perpendicular at a point of one arm of
+the given angle; if it meets the other arm, or the opposite ray, the right triangle so formed
+transfers the angle by side--angle--side and Postulate~4, both unconditionally. If it meets
+neither, Postulate~5 applied contrapositively forces the given angle to be right. Neutrally
+that meet can genuinely fail --- it is what an acute angle wider than the angle of parallelism
+does in the hyperbolic plane --- so \emph{this} construction cannot close without the
+postulate.
+
+\textbf{What the suffix means, and what it does not.} \texttt{\_parallel} records a fidelity
+deviation of this development, not a fact about I.8. I.8 is a theorem of neutral geometry:
+Hilbert proves it as his third congruence theorem from the congruence axioms alone, and it is
+a theorem of Tarski's neutral system as well. Euclid's placement of it before Postulate~5 is
+correct, and nothing here impugns it, or the translation this edition was checked against.
+The Postulate-5 dependence is an artifact of \emph{this route}, which erects a perpendicular
+and needs it to meet. It is not an artifact of the base: the base \emph{can} drop a
+perpendicular, unconditionally
+(\Cref{frem:i8-neutral}), and once it does, the route in the literature goes through and the
+postulate is not needed. Richer bases buy angle transfer with that perpendicular; Hilbert
+simply assumes it; this base buys it with the perpendicular too.
+
+\textbf{These are the two declarations that break the neutrality invariant, and they are the
+only ones.} \texttt{prop\_I\_8\_parallel} and \texttt{sssHyp\_parallel} carry
+\texttt{[ElemParallel P]} and are declarations for a proposition inside I.1--I.28. That is
+recorded at \Cref{sec:post5} as a violation of the invariant as usually stated, and it is not
+adjusted away here: the suffix is the marker, and the marker is the reason the violation is
+findable at all.
+
+\textbf{The consumers were deliberately kept away from this family.} Discharging
+\Cref{fhyp:sss} through
+\texttt{sssHyp\_parallel} would stamp \texttt{[ElemParallel~$P$]} onto I.9--I.28
+among others, which are neutral in Euclid and in every standard system. That would trade an
+honest hypothesis for an invisible and historically false
+dependence, and it would destroy the one property of this development that is checkable from
+signatures alone: that Postulate~5 first appears at I.29, where Euclid first uses it. So
+nothing consumes this family, and the discharge every consumer applies is the neutral one
+(\Cref{fhyp:sss} --- applying \texttt{sssHyp\_neutral} to a
+consumer stamps nothing on it).
+\end{remark}
+
+% =====================================================================
+\section{The named hypotheses, in full}
+\label{sec:named-hyps}
+
+\Cref{fhyp:sss} is not the only step the development isolates rather than assuming. There are
+\textbf{thirteen} such steps in all, and this edition states every one of them: the eight of
+general reach are stated in this section, and the four introduced at a single proposition are
+stated there --- \Cref{fhyp:equidist} in \Cref{chap:props-01-26}, carried by no
+proposition but stated there still, and
+\Cref{fhyp:apex}, \Cref{fhyp:cn2-ang} and \Cref{fhyp:square-lt} in \Cref{chap:props-27-48}.
+The thirteenth, \texttt{AngDiffCongrHyp} --- Common Notion~3 for angles, ``if equals be
+subtracted from equals the remainders are equal'' --- belongs to the neutral I.8 chain
+(\Cref{frem:i8-neutral}). It has no consumers anywhere in the development and it is discharged
+where it is stated, so it adds no assumption; it is listed in the table below for completeness
+and is not given an item of its own. Its content is nevertheless used: the canonical I.8 proves
+Common Notion~3 for angles, stated without the named hypothesis, as
+\Cref{flem:i8-angle-cn}(c).
+They are found
+% RESOLVED (V4 / WS-C, marker 12, audit row TV-12, VERIFIED_WITH_QUALIFICATION): the count
+% was re-derived structurally -- by enumerating the ambient Prop-valued assumption constants
+% of the compiled environment, independent of naming -- and not by the grep this note used to
+% cite.  The structural enumeration and the grep agree; the count is now THIRTEEN, the change
+% being `CopiedCrossbar.AngDiffCongrHyp`, added at V4.  The grep returns 14 hits, one of
+% which (BookI_Equidist.lean:9) is a quotation inside a doc-comment.  The generated inventory
+% is `tools/named-hypotheses.baseline`; `tools/provenance_guard.py` fails the build if it
+% changes without disclosure.
+by a criterion that does not depend on how the declarations are named: an
+ambient \texttt{Prop}-valued assumption constant of the compiled environment. Thirteen of
+them are the named hypotheses of the Book~I development that this edition states, every one
+of them a declaration in \texttt{Elements/} of the form
+\texttt{abbrev \dots Hyp}; the internal research layer behind I.45's triangulation theorem
+names its own steps the same way, and none of its notions occurs in any statement of this
+edition (\Cref{prop:I-45-unconditional}'s disclosure).
+
+The protocol they follow is uniform, and it is the point of the exercise. A step that is
+needed and not available is isolated as a named proposition, threaded explicitly through the
+signature of every consumer, and \textbf{never} added to \texttt{Elements/Axioms.lean} and
+never made an \texttt{axiom}. The debt is then visible in the type of every theorem that
+carries it, and discharging it later is a pure substitution that changes no statement. None of
+the thirteen is an assumption of this development in the sense that the thirty-nine fields
+above are: not one of them appears in \Cref{sec:inventory}'s count, and not one of them may be
+cited as though it were a proved proposition.
+
+\textbf{Two of the thirteen are not proved; eleven are discharged} and are recorded here
+so that the ledger is complete and so that nothing is later mistaken for an open assumption.
+The status line on each item below says which, and \emph{status is
+not optional reading}: a hypothesis marked discharged is a theorem of the development, and must
+not be presented as a debt, while a hypothesis marked open must never be presented as proved.
+Neither of the two open statements --- \Cref{fhyp:seg-nondeg}, and \Cref{fhyp:equidist},
+which is equivalent to it --- is carried by any proposition of this edition.
+
+\textbf{Discharged is not the same as deleted.} A discharged hypothesis remains stated, and
+remains cited by name where a proof uses it, so that the reader can see exactly which
+isolated step a proof leans on; what no proposition does is carry one as a binder in its
+signature (\Cref{fhyp:sss}, and \Cref{frem:i8-absent} for what a reader of a proposition
+should take from this).
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.29\textwidth}p{0.13\textwidth}p{0.24\textwidth}@{}}
+\hline
+% RESOLVED (V4 / WS-C, marker 11, audit row TV-11, REQUIRES_CHANGE): the counts are no
+% longer a grep sweep.  Every figure in the Consumers column below is the number of
+% declarations of the compiled V4 environment that take a binder whose head constant is the
+% named hypothesis -- read off the environment dump `tools/lean/DumpEnv.lean` produces,
+% counting every elaborated declaration including private helpers.  Two were stale:
+% SSSHyp printed 82 and is 86 (7 of the 86 are private helpers); EquidistOffLineHyp printed
+% 74 and is 76 (likewise 7 private).  The other ten agreed exactly.  The V4 integration
+% modules add NO consumer of either -- they discharge, they do not thread -- so 86/76 are
+% also the pre-integration figures, and the V3 audit's independent counts agree.
+% UPDATE (V4, WS-E2 / V4-P1-07): EquidistOffLineHyp was discharged IN PLACE and its binder
+% removed from the development after this table's SSSHyp/EquidistOffLineHyp counts were
+% taken.  Re-measured against the compiled environment at the same granularity: binder sites
+% 84 immediately before the change (the 76 above had already gone stale), 1 immediately
+% after -- the sole remaining site is the new theorem `segNondegHyp_of_equidistOffLineHyp`,
+% which takes it as an antecedent rather than assumes it.  Numbered propositions carrying it:
+% 33 before, 0 after.  SSSHyp is untouched by this change (still a separate, later count).
+% UPDATE (V4, WS-H): the figure is now 95, and it is no longer kept by hand.
+% `tools/consumer-counts.baseline` records the binder sites and numbered-proposition
+% carriers of ALL THIRTEEN named hypotheses, generated by `tools/consumer_counts.py`
+% (tools/README.md sec 9); `python3 tools/consumer_counts.py --check` goes red when any
+% figure below moves.  Do not hand-edit these numerals -- regenerate and copy.  The 94 -> 95
+% step is WS-H's own `apex_on_parallel_of_figEq`, the unnumbered theorem I.39 and I.40 now
+% share; ApexHyp's sites go 2 -> 3 the same way, and NO proposition-level figure moves.
+% UPDATE (V4, WS-G / freeze re-measurement): SSSHyp's own figure had since drifted 86 -> 94.
+% The eight new carriers are WS-D's two (`exists_equidist_between`, `prop_I_9_apex`; 86 -> 88,
+% WS-D-REPORT sec 5.4) and WS-E1's six median-form declarations (88 -> 94, WS-E1-REPORT sec
+% 5.3); none is a new numbered proposition, and the proposition-level figure is unchanged
+% at 35.  Re-measured at the freeze against the same dump at the same
+% granularity (private helpers included).  This is the TV-11 defect class recurring, which is
+% why V4-P2-13 is recorded as fixed-but-recurring in docs/v4-audit-prep/V3_REMEDIATION.tsv:
+% the six sites were corrected, the *mechanism* that lets them go stale was not.
+Lean name & What it says & Consumers & Status\\
+\hline
+\texttt{SSSHyp} & side--side--side (\Cref{fhyp:sss}) & 0 & \textbf{discharged} neutrally
+  (\texttt{sssHyp\_neutral}); no signature carries it\\
+\texttt{EquidistOffLineHyp} & two points equidistant from $X$ and $Y$ are not in line with $X$
+  (\Cref{fhyp:equidist}) & 1 & \textbf{discharged from the development}
+  (\texttt{equidist\_off\_line}); zero propositions carry it; equivalent to
+  \texttt{SegNondegHyp}, which remains \textbf{open}\\
+\texttt{SegNondegHyp} & a circle does not pass through its own centre
+  (\Cref{fhyp:seg-nondeg}) & 1 & \textbf{open} as a question; Block~A candidacy
+  \textbf{declined} by author decision\\
+\texttt{AngSumCongrHyp} & C.N.~2 for angles (\Cref{fhyp:cn2-ang}) & 0 & \textbf{discharged}
+  neutrally\\
+\texttt{ApexHyp} & equal triangles on equal bases between parallels (\Cref{fhyp:apex}) & 0 &
+  \textbf{discharged} (\texttt{apexHyp\_neutral})\\
+\texttt{SquareLtHyp} & the square on the lesser is less than the square on the greater
+  (\Cref{fhyp:square-lt}) & 0 & \textbf{discharged} (\texttt{squareLtHyp\_neutral})\\
+\texttt{AngleTransferHyp} & side-controlled angle transfer (\Cref{fhyp:angle-transfer}) & 2 &
+  \textbf{discharged} neutrally; equivalent to \texttt{SSSHyp}\\
+\texttt{I18Hyp} & the greater side subtends the greater angle (\Cref{fhyp:i18}) & 0 &
+  \textbf{discharged}\\
+\texttt{TriIneqHyp} & the triangle inequality (\Cref{fhyp:tri-ineq}) & 0 &
+  \textbf{discharged}\\
+\texttt{AngTrichotomyHyp} & trichotomy for angles (\Cref{fhyp:ang-trichotomy}) & 1 &
+  \textbf{discharged}\\
+\texttt{AngTotalityHyp} & the same statement, re-associated (\Cref{fhyp:ang-totality}) & 1 &
+  \textbf{discharged}\\
+\texttt{AngRayUniqueHyp} & one ray per angle on one side of a line
+  (\Cref{fhyp:ang-ray-unique}) & 0 & \textbf{discharged}; now a theorem\\
+\texttt{AngDiffCongrHyp} & C.N.~3 for angles & 0 & \textbf{discharged}
+  where stated; no consumer\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent
+\textbf{The \emph{Consumers} column is generated, not counted by hand.} Every figure in it is
+a binder-site count in \texttt{tools/consumer-counts.baseline}, produced by
+\texttt{tools/consumer\_counts.py} (\texttt{tools/README.md}~\S9) from the compiled
+environment; the same artefact records, per hypothesis, how many \emph{numbered propositions}
+carry it. \texttt{python3 tools/consumer\_counts.py -{}-check} fails when any
+of them moves.
+
+\noindent
+The net open debt is \textbf{two} statements --- \Cref{fhyp:seg-nondeg} and
+\Cref{fhyp:equidist}, proved \textbf{equivalent} in both directions ---
+and less than two in substance: \Cref{fhyp:seg-nondeg} is a non-degeneracy convention
+rather than a geometric assumption, and neither statement is carried by any proposition of
+this edition, so nothing in the development depends on the answer.
+\Cref{fhyp:equidist} is discharged \emph{from the
+development} by applying \texttt{equidist\_off\_line} directly at its
+two call sites rather than by settling \Cref{fhyp:seg-nondeg} first; it remains open
+\emph{as a statement}, and it burdens nothing --- its own item below has the detail.
+
+\paragraph{All thirteen are satisfiable, and that is machine-checked.}
+The coordinate model of this development's axiom base ---
+\texttt{elements-model/}, which instantiates all twelve classes of \Cref{sec:inventory} at the
+complex plane $\mathbb{C}$ --- carries a theorem \texttt{\dots Hyp\ }$\mathbb{C}$ for
+\textbf{every one} of the thirteen (\texttt{elements-model/ElementsModel/Hypotheses.lean}).
+Nine of them are general-carrier discharges above, instantiated at $\mathbb{C}$ as
+one-liners; the other four are proved there in coordinates. Two of the four are
+\Cref{fhyp:seg-nondeg} and, derived from it, \Cref{fhyp:equidist} --- which is to say
+exactly the two with no proof for a general carrier, so coordinates are the only
+evidence available for them. The other two, \Cref{fhyp:apex} and \Cref{fhyp:square-lt},
+were proved in coordinates before they were discharged for a general carrier, and their
+coordinate proofs are kept unchanged as independent evidence at $\mathbb{C}$.
+
+\emph{Read the consequence narrowly.} A theorem \texttt{\dots Hyp\ }$\mathbb{C}$ establishes
+\textbf{satisfiability} and nothing else: the statement holds in a model of the whole base, so
+it is consistent with the base and cannot be refuted from it. It does \textbf{not} discharge
+the hypothesis for a general carrier, it does \textbf{not} remove a binder, and it does
+\textbf{not} settle derivability --- so the \textbf{open} statuses in the table above
+stand exactly as printed. What it does settle is that the debt is a debt of \emph{proof} and
+not of
+\emph{truth}: each open statement says something true of the Euclidean plane, and adjoining
+it to the base cannot make it inconsistent. For \Cref{fhyp:seg-nondeg} in particular ---
+whose non-derivability is asserted in \texttt{Elements/BookI\_Equidist.lean} and marked
+\textsc{disputed} there --- this settles the one half of the question a model can settle, and
+is offered as settling no more than that.
+
+\subsection{The hypotheses stated elsewhere in this edition}
+
+Four hypotheses are stated in full at the point in this edition where they were first
+introduced, and are not repeated as separate items here. Their formal content
+is as follows, so that the assumption base can be read off one place. Three of the four
+(\Cref{fhyp:apex}, \Cref{fhyp:square-lt}, \Cref{fhyp:cn2-ang}) are discharged; the fourth,
+\Cref{fhyp:equidist}, burdens no
+proposition, though it is not, in the sense its own item explains, proved.
+
+\begin{description}
+
+\item[\Cref{fhyp:equidist}, equidistance off the line] \ \
+\[
+\begin{aligned}
+  &\forall U\,V\,X\,Y. \\
+  &\quad U \neq V \ \to\ X \neq Y \ \to\
+    \seg{UX} \scong \seg{UY} \ \to\ \seg{VX} \scong \seg{VY} \ \to\ {}\\
+  &\quad \lnot\,\mathrm{Collinear}\,U\,V\,X .
+\end{aligned}
+% Layout only (integration review m-08, overfull box): a local tolerance for this paragraph.
+\]
+{\tolerance=1000 \emergencystretch=3em\relax \textbf{Carried by no proposition.} The hypothesis is applied nowhere: the two auxiliary
+lemmas at which it would be applied
+(\texttt{exists\_equidist\_between} and \texttt{prop\_I\_9\_aux}, both in
+\texttt{Elements/BookI\_09\_12.lean}) call \texttt{equidist\_off\_line} directly
+--- the theorem below --- rather than assume this statement, and no binder for it stands
+anywhere above those two sites. The price of the direct route is a class rather than a
+binder: \texttt{equidist\_off\_line} needs \texttt{[ElemAngleCN5~$P$]} for its own proof and
+lists it in its own signature, so every declaration that calls it lists it too ---
+\texttt{exists\_equidist\_between} and \texttt{prop\_I\_9\_aux}, and above them
+\Cref{prop:I-9} and \Cref{prop:I-9-apex} (\Cref{chap:props-01-26} records this). Assuming
+the hypothesis instead would have put the hypothesis into those signatures in place of the
+class. The trade is a cheap one, because the class is carried very widely in any case:
+\textbf{319} declarations of the development list \texttt{[ElemAngleCN5~$P$]}, forty-five of
+them named for propositions at or below I.26. No forward-declaration edge comes with the
+route: the forward-edge ledger records no pair at I.9 at all
+(\Cref{frem:i8-neutral}).\par}
+
+Its geometric content \emph{is} proved, as
+\texttt{equidist\_off\_line}, but with four further non-degeneracy side conditions
+$U \neq X$, $V \neq X$, $U \neq Y$, $V \neq Y$; the residue is exactly
+\Cref{fhyp:seg-nondeg}. \textbf{The discharge does not wait on that residue.} At the
+two sites where the hypothesis would be applied, those four side conditions are immediate
+from the
+local configuration --- the two points at issue are already known distinct from the two
+centres --- so the discharge does not wait on \Cref{fhyp:seg-nondeg} being settled; it needs
+only the stronger, unconditional theorem. \Cref{fhyp:seg-nondeg} remains open, and
+this hypothesis is proved \textbf{equivalent} to it in both directions
+(\Cref{fhyp:seg-nondeg}); the equivalence has nothing riding on it.
+
+\item[\Cref{fhyp:cn2-ang}, C.N.~2 for angles] \ \
+\[
+\begin{aligned}
+  &\forall a\,b\,c\,d\,e\,f\,g\,h\,i\ \forall a'\,b'\,c'\,d'\,e'\,f'\,g'\,h'\,i'. \\
+  &\quad \mathrm{AngSum}\,a\,b\,c\,d\,e\,f\,g\,h\,i \ \to\ {}\\
+  &\quad \mathrm{AngSum}\,a'\,b'\,c'\,d'\,e'\,f'\,g'\,h'\,i' \ \to\ {}\\
+  &\quad \ang{abc} \acong \ang{a'b'c'} \ \to\ \ang{def} \acong \ang{d'e'f'} \ \to\
+    \ang{ghi} \acong \ang{g'h'i'} ,
+\end{aligned}
+\]
+where $\mathrm{AngSum}\,a\,b\,c\,d\,e\,f\,g\,h\,i$ (\Cref{fdef:angsum}) is the
+arithmetic-free rendering of
+``$\ang{ghi}$ is $\ang{abc}$ and $\ang{def}$ together'': there is a ray interior to
+$\ang{ghi}$ splitting it into a part equal to $\ang{abc}$ and a part equal to $\ang{def}$. It
+is Common Notion 2 for angles, which this base has for straight-lines (\Cref{fax:cn2-seg}) and
+for figures (\Cref{fax:cn2-fig}) and \emph{not} for angles; Euclid applies it to angles at
+I.47, and this is that step, discharged and applied directly there (\Cref{fhyp:cn2-ang}).
+
+\item[\Cref{fhyp:apex}, equal triangles on equal bases] \ \
+\[
+\begin{aligned}
+  &\forall g\,m\ \forall X\,Y\,B\,C\,E\,F. \\
+  &\quad \mathrm{Parallel}\,g\,m \ \to\ \mathrm{On}\,X\,g \to \mathrm{On}\,Y\,g \ \to\ {}\\
+  &\quad \mathrm{On}\,B\,m \to \mathrm{On}\,C\,m \to \mathrm{On}\,E\,m \to \mathrm{On}\,F\,m
+    \ \to\ {}\\
+  &\quad B \neq C \ \to\ E \neq F \ \to\ \seg{BC} \scong \seg{EF} \ \to\
+    \mathrm{FigEq}\,[X,B,C]\,[Y,E,F] .
+\end{aligned}
+\]
+Here $\mathrm{Parallel}\,g\,m$ is Def.~1.23 as this development renders it: the two lines are
+\emph{distinct} and have no common point. It is I.38 with no completing
+parallelograms in hand. The converses I.39 and
+I.40 cannot carry completions as hypotheses, because the second apex is produced by the
+proof, in the branch being refuted; \Cref{prop:I-38}, being positionally general, discharges
+this hypothesis outright (\Cref{fhyp:apex}). Declared over
+\texttt{[ElemPlane P] [ElemArea P]}.
+
+\item[\Cref{fhyp:square-lt}, the square on the lesser] \ \
+\[
+\begin{aligned}
+  &\forall A\,B\,C\,D\,E\,F\,G\,H. \\
+  &\quad \mathrm{Square}\,A\,B\,C\,D \ \to\ \mathrm{Square}\,E\,F\,G\,H \ \to\ {}\\
+  &\quad \mathrm{SegLt}\,A\,B\,E\,F \ \to\ \mathrm{FigLt}\,[A,B,C,D]\,[E,F,G,H] .
+\end{aligned}
+\]
+Here $\mathrm{Square}$ is Def.~1.22 (\Cref{fdef:square}), which asks for the three equalities
+of adjacent sides and the four right angles and measures nothing; and ``less than'' for
+figures (\Cref{fdef:fig-double}) is Euclid's ``the lesser is equal to a part of the greater'':
+the greater divides into at least two parts, one of which is equal to the lesser. The proof
+cuts off on the greater a part equal to the lesser and draws two parallels through the cut
+point; it is carried out in full at \Cref{fhyp:square-lt}'s own item, which discharges the
+hypothesis outright. Declared over \texttt{[ElemPlane P] [ElemArea P]}.
+
+\end{description}
+
+\subsection{The remaining open hypotheses}
+
+\begin{hypothesis}[a circle does not pass through its own centre, \textnormal{OPEN}]
+\label{fhyp:seg-nondeg}
+A straight-line equal to a null straight-line is itself null:
+\[
+  \forall O\,T.\ \seg{OO} \scong \seg{OT} \ \to\ O = T .
+\]
+Equivalently, since a point lies on a circle exactly when the segment from the centre to it is
+equal to the radius segment: \emph{the centre of a circle does not lie on that circle.}
+
+\textbf{This is a hypothesis, not a theorem, and not a field of any class.} Its status: a
+\emph{residue}, and not a geometric assumption at all --- it is a non-degeneracy convention
+that Euclid settles by Def.~1.4, a straight-line having two distinct ends. Every Block~A and
+Block~B field of this base dodges the question by carrying a betweenness or a non-collinearity
+premise, which forces both of its segments to be genuine; \Cref{fax:circle-ray} dodges it by
+the clause $Y \neq \mathrm{centre}(K)$, and says so in its own disclosure.
+
+\textbf{``Not derivable'' is the published claim --- and it is disputed; read what follows
+narrowly.} Read equality of segments in the Cartesian plane as ``the two are of equal
+length, \emph{or} the first is null and the second of unit length, \emph{or} the second is
+null and the first of unit length''. Every field of the base \emph{other than}
+\texttt{ElemCircleCircle} survives, because none of them ever sees the fudged pairs;
+\Cref{fhyp:equidist} fails outright. \textbf{This argument is reproduced here, not rewritten,
+so a reader can weigh it --- but it does not establish what it claims to.}
+It is defective at \texttt{ElemCircleCircle}, and the
+exception it concedes there is not incidental: \texttt{Circle.Mem}, \texttt{Circle.Inside}
+and \texttt{Circle.Outside} are all \emph{defined} from segment congruence, so the fudge
+reaches them, and the circle--circle axiom itself fails in the fudged model. So
+\textbf{what the argument in fact establishes is at most that this hypothesis is not derivable
+from the base \emph{minus} \texttt{ElemCircleCircle} --- not that it is independent of the
+base this edition actually uses.} Whether it is derivable \emph{from}
+\texttt{ElemCircleCircle} is an open question, for which
+only a proof sketch exists, not a proof. This
+edition's status line above (``OPEN'') and its label should be read with exactly that
+narrowing; no derivability or independence claim beyond it is made here.
+
+% Layout only (integration review m-08, overfull box): a local tolerance for this paragraph.
+{\tolerance=1000 \emergencystretch=3em\relax \textbf{Consumers: one} --- \texttt{equidistOffLineHyp}, proving \Cref{fhyp:equidist} from
+this. \textbf{The reverse also holds}: \texttt{segNondegHyp\_of\_equidistOffLineHyp}
+proves this hypothesis \emph{from} \Cref{fhyp:equidist}, so the two are
+\textbf{equivalent}. Nothing rides on the equivalence: \Cref{fhyp:equidist} is discharged
+\emph{from the development}
+without settling this one, by proving the four side conditions \texttt{equidist\_off\_line}
+needs directly at its two call sites, and nothing below \Cref{chap:props-01-26} consumes
+either hypothesis. \textbf{No discharge of this hypothesis exists, deliberately}: its
+candidacy as a Block~A clause was \textbf{declined}
+by author decision, and it is \emph{not} added to
+\texttt{Elements/Axioms.lean}. The question it states remains open; settling it would settle
+\Cref{fhyp:equidist} as a \emph{statement}, and no
+proposition of this edition would change.\par}
+\lean{SegNondegHyp}{\noclass{a named hypothesis, not a class field}}
+\end{hypothesis}
+
+\begin{hypothesis}[side-controlled angle transfer, \textnormal{DISCHARGED NEUTRALLY}]
+\label{fhyp:angle-transfer}
+Given a genuine angle $\ang{DCE}$, a ray from $A$ through $R$, and a point $Q$ off the line
+$AR$, there is a point $G$ on $Q$'s side of that line with $\ang{RAG}$ equal to $\ang{DCE}$:
+\[
+\begin{aligned}
+  &\forall A\,R\,Q\,C\,D\,E. \\
+  &\quad A \neq R \ \to\ \lnot\,\mathrm{Collinear}\,D\,C\,E \ \to\
+    \lnot\,\mathrm{Collinear}\,A\,R\,Q \ \to\ {}\\
+  &\quad \exists G.\ \lnot\,\mathrm{Collinear}\,A\,R\,G \ \land\ \ang{DCE} \acong \ang{RAG}
+    \ \land\ {}\\
+  &\quad \phantom{\exists G.\ }
+    \forall l.\ \mathrm{On}\,A\,l \to \mathrm{On}\,R\,l \to \mathrm{SameSide}\,l\,G\,Q .
+\end{aligned}
+\]
+This is the existence half of Hilbert's III.4. Three features of the shape are deliberate. The
+arm is the \emph{given} ray point $R$ itself rather than a point cut off along it, which is the
+form the side--side--side proof consumes; arm-invariance (\Cref{fax:arm}) moves freely between
+the two readings. Side control is included, and is exactly what Euclid's own I.23 declines to
+assert --- it is not extra strength smuggled in, because on this base circle--circle continuity
+already delivers both copies at once, so side control is free once transfer is had at all.
+And \emph{uniqueness is not assumed}: Hilbert asserts it, and the proof does not need it,
+because I.7 supplies the uniqueness that superposition was standing in for. The side clause
+quantifies over all lines through $A$ and $R$ rather than naming one, which keeps the
+uniqueness of the joining line out of the statement.
+
+% Layout only (integration review m-08, overfull box): a local tolerance for this paragraph.
+{\tolerance=1000 \emergencystretch=3em\relax \textbf{This is a hypothesis in form; it is not a field of any class, and it is a theorem.}
+Three derivations stand. \texttt{angleTransferNeutral} proves it from the eight neutral
+classes, with no
+\Cref{fax:post-5} and no named hypothesis (\Cref{frem:i8-neutral}) --- and through the
+equivalence below, that is where \texttt{prop\_I\_8\_neutral\_v4} comes from.
+\texttt{angleTransfer\_side\_controlled} proves it at the price of \Cref{fax:post-5}
+(\Cref{frem:i8-parallel}). And \texttt{angleTransfer\_of\_sss} recovers it from
+\Cref{fhyp:sss} alone; since \Cref{fhyp:sss} follows from it in
+turn, the two are
+\textbf{equivalent} over this base. The canonical
+\texttt{prop\_I\_8} derives the same generic transfer directly, inlined rather than
+named, so that this abbreviation never appears in its closure (\Cref{frem:i8-euclid-order}).\par}
+
+\textbf{Consumers: two.} They are \texttt{prop\_I\_8\_of\_angle\_transfer} and
+\texttt{sssHyp\_of\_angle\_transfer}, both in \texttt{BookI\_08.lean}.
+\lean{AngleTransferHyp}{\noclass{a named hypothesis, not a class field}}
+\end{hypothesis}
+
+\subsection{The discharged hypotheses}
+
+The five that follow are \textbf{not} debts. Each was introduced as a hypothesis because the
+proposition that proves it was not yet available at the point of use, and each is now a
+theorem of the development. They are printed because a ledger that omits its settled entries
+cannot be checked, and because a reader meeting one of these names in a Lean signature should
+be able to find out at once that it costs nothing. \Cref{fhyp:sss} and
+\Cref{fhyp:angle-transfer} belong to this class as well, and are printed above
+rather than here because the argument they carry with them is longer than a ledger entry
+(\Cref{sec:i8}).
+
+\begin{hypothesis}[I.18, the greater side subtends the greater angle,
+  \textnormal{DISCHARGED}]
+\label{fhyp:i18}
+\[
+  \forall A\,B\,C.\ \lnot\,\mathrm{Collinear}\,A\,B\,C \ \to\
+  \mathrm{SegLt}\,A\,B\,A\,C \ \to\ \mathrm{AngLt}\,A\,C\,B\,A\,B\,C .
+\]
+In the triangle $ABC$, if the side $\seg{AB}$ is less than the side $\seg{AC}$, then the angle
+$\ang{ACB}$, which $\seg{AB}$ subtends, is less than the angle $\ang{ABC}$, which $\seg{AC}$
+subtends. The non-collinearity premise is Def.~1.19's ``triangle''.
+
+\textbf{Status: discharged, and no binder for it survives.} This is Euclid's own I.18, which
+he
+proves from I.5 and I.16; it was a hypothesis only because I.18 was not available at the
+position in the import graph where its consumers were written. It is the theorem
+\texttt{i18Hyp}, which costs \Cref{fhyp:sss} and \emph{no new assumption and no Postulate~5}.
+\textbf{Consumers: zero.} Where I.19, I.20
+and the existence form of I.20 use it (see \Cref{prop:I-19}, \Cref{prop:I-20}), they apply
+\texttt{i18Hyp\_order} --- a Euclid-order witness reached via I.1, I.2, I.3, I.5, I.7 and I.16
+only, positioned below its consumers --- directly at each call site, in place of a parameter.
+It must not be printed as an open debt, and it is not printed as a binder anywhere in
+this edition either.
+\lean{I18Hyp}{\noclass{a named hypothesis, not a class field; now a theorem}}
+\end{hypothesis}
+
+\begin{hypothesis}[I.20, the triangle inequality, \textnormal{DISCHARGED}]
+\label{fhyp:tri-ineq}
+For a triangle $XYZ$, the two sides meeting at $X$ taken together are greater than the side
+opposite to $X$:
+\[
+  \forall X\,Y\,Z.\ \lnot\,\mathrm{Collinear}\,X\,Y\,Z \ \to\
+  \mathrm{SumSegGt}\,Y\,X\,X\,Z\,Y\,Z ,
+\]
+where ``taken together'' is rendered without any addition: $\mathrm{SumSegGt}$
+(\Cref{fdef:sumseggt}) says that the
+two segments can be laid end to end along a betweenness $\mathrm{Btw}\,U\,V\,W$ with
+$\seg{UV}$ equal to the first and $\seg{VW}$ to the second, and that the third is less than
+$\seg{UW}$. Euclid's three instances are the three choices of $X$, got by permuting the
+triple.
+
+\textbf{Status: discharged, and no numbered proposition carries it.} Euclid's
+own I.20, which he proves from I.5 and I.19. It is the theorem \texttt{triIneqHyp},
+costing \Cref{fhyp:sss}, no new assumption and no Postulate~5.
+\textbf{Consumers: none carry it as a binder.} Where \Cref{prop:I-12} and \Cref{prop:I-23}
+use it, they apply \texttt{triIneqHyp\_order} directly at each call site --- a
+proposition-order-pure witness reached via \texttt{EuclidOrderI8.sumSegGt\_of\_triangle}
+(numbered closure \{I.1, I.2, I.3, I.5, I.7\}), positioned below both consumers in the import
+graph. \textbf{This route is chosen deliberately over the shorter one through I.20 itself}:
+discharging \Cref{prop:I-12} via \Cref{prop:I-20} would put I.20 into I.12's numbered
+dependency closure, a proof-order violation;
+\texttt{triIneqHyp\_order} avoids it entirely.
+\lean{TriIneqHyp}{\noclass{a named hypothesis, not a class field; now a theorem}}
+\end{hypothesis}
+
+\begin{hypothesis}[trichotomy for angles, \textnormal{DISCHARGED}]
+\label{fhyp:ang-trichotomy}
+Of two genuine angles, either they are equal, or the first is less than the second, or the
+second is less than the first:
+\[
+\begin{aligned}
+  &\forall a\,b\,c\,d\,e\,f. \\
+  &\quad \lnot\,\mathrm{Collinear}\,a\,b\,c \ \to\ \lnot\,\mathrm{Collinear}\,d\,e\,f \ \to\ {}\\
+  &\quad \ang{abc} \acong \ang{def} \ \lor\ \mathrm{AngLt}\,a\,b\,c\,d\,e\,f \ \lor\
+    \mathrm{AngLt}\,d\,e\,f\,a\,b\,c .
+\end{aligned}
+\]
+The two non-collinearity premises are Def.~1.8's ``not lying in a straight-line''. Euclid
+opens I.29 with this, as a common notion about magnitudes; this base has no magnitudes, and
+the only comparison principle it assumes is \emph{exclusivity} (\Cref{fax:ang-asymm}), whose
+totality counterpart was deliberately left out for want of a consumer. I.29 is that consumer.
+
+\textbf{Status: discharged.} The theorem is
+\texttt{angTrichotomyHyp\_of\_sss\_tri}, proved from \Cref{fhyp:sss} and
+\Cref{fhyp:tri-ineq}; the substantive proof needs a half-plane ray
+trichotomy and the two-sided form of I.23 --- side-controlled angle transfer built from
+Euclid's own materials. I.29 does not take it as a parameter: it discharges it on the spot.
+\textbf{Consumers: one.}
+\disclose{Why it was hard, and what the difficulty says about the base. The segment analogue
+is a theorem because segment transfer is a theorem \emph{with} a uniqueness clause: the copy
+lands on a named ray and is pinned there, so ray trichotomy decides the comparison. For angles
+the base had transfer-existence only, and the circle--circle intersection it is built from
+returns two points with no way to name one --- so without side control there is no ray to run
+trichotomy on.}
+\lean{AngTrichotomyHyp}{\noclass{a named hypothesis, not a class field; now a theorem}}
+\end{hypothesis}
+
+\begin{hypothesis}[totality of angle comparison, \textnormal{DISCHARGED}]
+\label{fhyp:ang-totality}
+\[
+\begin{aligned}
+  &\forall a\,b\,c\,d\,e\,f. \\
+  &\quad \lnot\,\mathrm{Collinear}\,a\,b\,c \ \to\ \lnot\,\mathrm{Collinear}\,d\,e\,f \ \to\ {}\\
+  &\quad \mathrm{AngLt}\,a\,b\,c\,d\,e\,f \ \lor\ \ang{abc} \acong \ang{def} \ \lor\
+    \mathrm{AngLt}\,d\,e\,f\,a\,b\,c .
+\end{aligned}
+\]
+\textbf{This is the same statement as \Cref{fhyp:ang-trichotomy}}, up to the re-association of
+a three-way disjunction. The two were introduced independently, by two different propositions,
+with two different justifications; the development proves the equivalence outright so that the
+ledger carries one debt and not two, and both directions are certified to depend on no axioms
+at all.
+
+\textbf{Status: discharged}, through \Cref{fhyp:ang-trichotomy}. It is the totality half of
+angle comparison, \Cref{fax:ang-asymm} being the exclusivity half. It is \emph{not} I.25 in
+disguise, and it is neither the transitivity of ``less than'' for angles nor the right-hand
+substitution rule --- both of those are theorems. I.25 does not take it. \textbf{Consumers:
+one}, the equivalence itself.
+\lean{AngTotalityHyp}{\noclass{a named hypothesis, not a class field; now a theorem}}
+\end{hypothesis}
+
+\begin{hypothesis}[one ray per angle on one side of a line, \textnormal{DISCHARGED}]
+\label{fhyp:ang-ray-unique}
+\[
+\begin{aligned}
+  &\forall j\ \forall X\,Q\,A\,A'. \\
+  &\quad \mathrm{On}\,X\,j \ \to\ \mathrm{On}\,Q\,j \ \to\ X \neq Q \ \to\ {}\\
+  &\quad \mathrm{SameSide}\,j\,A\,A' \ \to\ \ang{AXQ} \acong \ang{A'XQ} \ \to\
+    \mathrm{Collinear}\,X\,A\,A' .
+\end{aligned}
+\]
+On one side of the line $XQ$ there is at most one ray out of $X$ making a given angle with it.
+This is the \emph{uniqueness} clause of Hilbert's III.4. Euclid never states it; he reads it
+off the figure whenever he says that two straight-lines will coincide.
+
+\textbf{Status: discharged --- it is now a theorem}, \texttt{angRayUniqueHyp}, and it has
+\textbf{no consumers at all}: the name survives only as a name for the statement, every
+consumer having moved to the theorem. It is \emph{not} a form of Postulate~5 and does not
+carry \texttt{[ElemParallel P]}.
+\disclose{It was once believed underivable, and the reason it is not is worth recording. Its
+existence half is I.23, which carries the disclosed narrowing that the circle--circle
+intersection underlying it returns two points with no way to name one, so the side of the copy
+is not controlled --- and that was taken to block uniqueness too. It does not: the proof never
+transfers an \emph{angle}, only a \emph{segment}, and segment transfer along a named ray has no
+side ambiguity at all. Lay off a segment along the second ray equal to the first; the two
+resulting points are on one side of $XQ$ and equidistant from \emph{both} $X$ and $Q$, which is
+precisely I.7's hypothesis, so they coincide.}
+\lean{AngRayUniqueHyp}{\noclass{a named hypothesis, not a class field; now a theorem}}
+\end{hypothesis}
+
+\begin{remark}[What the ledger is for]
+\label{frem:other-hyps}
+The thirteen --- the eight above, the four stated with their propositions, and
+\texttt{AngDiffCongrHyp}, which has no consumers --- are the whole of it: there is no
+fourteenth, and there is no hypothesis hiding in a proof rather than in a
+signature. That is a consequence of the protocol and not of
+diligence --- a step used but not threaded through the signature would be either a field of
+\texttt{Elements/Axioms.lean}, and so would appear in \Cref{sec:inventory}'s count of
+thirty-nine, or an \texttt{axiom}, and there is none anywhere in the development.
+
+None of the thirteen is ever cited
+as though it were a proved proposition: where a proof uses one, the hypothesis is cited by
+name, with its status stated at its item, and no proposition of this edition carries one as a
+binder in its signature (\Cref{frem:i8-absent}).
+
+\textbf{The ledger is mechanical.} The
+inventory is regenerated into \texttt{../tools/named-hypotheses.baseline}, and the
+provenance guard fails the build if it changes without a disclosure.
+\end{remark}
+
+% =====================================================================
+\section{Two facts about what is \emph{not} assumed}
+\label{sec:not-assumed}
+
+\begin{remark}[Segment transfer, Postulate 3, and angle transfer are theorems]
+\label{frem:transfer-theorems}
+It bears repeating, because a reader of a modern axiomatization will expect otherwise. Given a
+segment and a ray, laying off a copy of the segment along the ray from its origin is
+\textbf{proved} here, at I.2 and I.3, from \Cref{fax:circle-ray} --- and its uniqueness is
+proved too, from ray trichotomy and C.N.~5, consuming no continuity at all. Postulate~3 is not
+an assumption, because under the collapsing-compass reading a circle is just a centre together
+with a point it passes through. Angle transfer is \textbf{proved} --- at I.23, but only from
+\Cref{fhyp:sss}, with which it is in fact equivalent (\Cref{frem:i8-status}), so by that route
+it is a conditional theorem where the other two are outright ones. \emph{It is an
+outright one as well}: \texttt{angleTransferNeutral} proves side-controlled transfer from the
+neutral base, with no named hypothesis and no Postulate~5 (\Cref{frem:i8-neutral}). (A third
+route derives it from Postulate~5 and does not pass through I.23 at all; that is
+\Cref{frem:i8-parallel}, the weakest of the three. A fourth derives the same
+generic transfer inline, as part of the Euclid-order canonical \texttt{prop\_I\_8}
+itself, rather than as a separately named theorem;
+\Cref{frem:i8-euclid-order} records it.) None of the four is a
+field of any class.
+
+Several further things a reader might expect to be assumed are likewise theorems: C.N.~5 for
+segments and for angles in their working forms; the fact that a ray interior to an angle makes
+the part less than the whole, which costs nothing at all because it is definitional; the
+uniqueness clause of Hilbert's III.4 (\Cref{fhyp:ang-ray-unique}); that a line from a vertex
+to a point of the opposite side divides a triangle into two triangles; that a diagonal of a
+parallelogram divides it into two triangles; and ``doubles of equal things are equal'', the
+Common Notion the transmitted text brackets at I.47.
+\end{remark}
+
+\begin{remark}[Pythagoras, as the development has it]
+\label{frem:i47}
+The development states I.47 twice, and the two statements divide the labour
+(\Cref{prop:I-47-full}, \Cref{prop:I-47}). The declaration that isolates the area content
+\textbf{assumes its diagram}: its hypotheses name the three squares,
+the parallels among their sides, and the incidences of the construction, and it concludes the
+equality of figures from those --- printing, in its hypotheses, the full list of facts Euclid
+takes from his figure. The canonical statement constructs that whole diagram from the
+triangle and its right angle alone, and concludes by the conditional one; it is printed with
+the construction's précis, and the conditional is printed with its hypotheses intact.
+
+Separately, and in the other direction: that Euclid's Def.~22 excludes a crossed
+quadrilateral is a \emph{theorem} here (\texttt{square\_not\_crossed}), and it needs only that
+the angles at the two ends of one side are right.
+\end{remark}

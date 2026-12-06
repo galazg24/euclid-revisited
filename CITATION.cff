@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: Please cite the version you consulted. Identify the repository release by its tag or Git
+  commit. See the component rights map for Apache-2.0 software, CC BY 4.0 original books and scholarly
+  documentation, and third-party exclusions.
+title: 'Euclid Revisited: From the Elements to Formal Proof and Back'
+authors:
+- family-names: Galaz-García
+  given-names: Fernando
+  affiliation: Durham University
+  orcid: https://orcid.org/0000-0003-3428-5190
+- family-names: Januszewski
+  given-names: Fabian
+  affiliation: Paderborn University
+  orcid: https://orcid.org/0000-0002-3184-237X
+type: software
+abstract: This research software contains Lean formalisations of Books I and II of Euclid’s Elements,
+  the English back-translation (Edition 4.1), and the records needed to inspect the correspondence between
+  propositions, formal proofs and reconstructed exposition. The principal proof library uses Lean 4.35.0.
+  Historical Lean 4.31.0 developments and models accompany it.
+  Attributed excerpts and adaptations from Richard Fitzpatrick’s translation are included with his permission.
+keywords:
+- Euclid
+- Elements
+- Euclidean geometry
+- formal mathematics
+- Lean
+- interactive theorem proving
+- formal verification
+- axiomatic geometry
+- back-translation
+- AI-assisted mathematics
+- history of mathematics
+repository-code: https://github.com/galazg24/euclid-revisited
+license-url: https://github.com/galazg24/euclid-revisited/blob/v1.0.0/LICENSES/COMPONENTS.md

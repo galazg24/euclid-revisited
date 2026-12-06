@@ -1,0 +1,124 @@
+% =====================================================================
+%  tikz-styles.tex --- the shared drawing system for the figures of
+%  this edition.  \input from main.tex, in the preamble.
+%
+%  WHY THIS FILE EXISTS.  CONVENTIONS.md 0.3 admits figures only if they
+%  are newly drawn from the Lean configuration, inline, in TikZ, and only
+%  if the stage adding them argues for them first.  The argument is
+%  STAGE-DIAGRAMS.md.  This file is the "one system" half of it: every
+%  figure of the edition draws with these styles and no others, so that
+%  a dashed line means the same thing on page 12 as on page 58.
+%
+%  THE FIGURES CARRY NO LOGICAL WEIGHT.  Nothing in this edition is read
+%  off a diagram.  No proof cites one.  Every `elemfigure' caption says
+%  so, automatically, and the environment gives it no way not to.
+%
+%  THE DRAWING VOCABULARY --- four line styles and three point styles:
+%
+%    given        solid            the configuration the STATEMENT supplies
+%    constructed  dashed           a line the PROOF draws
+%    auxiliary    dotted, grey     scaffolding: side conditions, completions
+%    arc          solid            a circle
+%
+%    \gpt         filled disc      a point the statement quantifies over
+%    \cpt         open disc        a point the proof or the conclusion produces
+%    \apt         small grey disc  an auxiliary point
+%
+%  Angle marks: \angmk (plain), \angmkstrong (the one being compared),
+%  \angmkfaint (present for orientation only), \rightmk (a right angle).
+% =====================================================================
+
+\usetikzlibrary{calc,angles}
+
+\tikzset{
+  % ------------------------------------------------------------- lines
+  elem/.style          = {line width=0.5pt, line cap=round, line join=round},
+  given/.style         = {elem},
+  constructed/.style   = {elem, densely dashed},
+  auxiliary/.style     = {elem, densely dotted, black!45},
+  arc/.style           = {elem},
+  % ------------------------------------------------------------ labels
+  ptlabel/.style       = {font=\footnotesize, inner sep=1.7pt},
+  auxlabel/.style      = {font=\footnotesize, inner sep=1.7pt, black!55},
+  linelabel/.style     = {font=\footnotesize\itshape, inner sep=2.2pt, black!70},
+  anglabel/.style      = {font=\scriptsize, inner sep=0pt},
+  % ------------------------------------------------------- angle marks
+  angmk/.style         = {draw, elem, angle radius=#1},
+  angmk/.default       = 7mm,
+  angmkstrong/.style   = {draw, line width=0.9pt, line cap=round, angle radius=#1},
+  angmkstrong/.default = 7mm,
+  angmkfaint/.style    = {draw, elem, densely dotted, black!50, angle radius=#1},
+  angmkfaint/.default  = 5mm,
+  rightmk/.style       = {draw, elem, angle radius=#1},
+  rightmk/.default     = 2.6mm,
+  % ------------------------------------------------------------- fills
+  figtintA/.style      = {fill=black!12},
+  figtintB/.style      = {fill=black!5},
+}
+
+% --------------------------------------------------------------- points
+%   #1 = coordinate, #2 = printed name (math mode), #3 = label placement
+\newcommand{\gpt}[3]{%
+  \fill (#1) circle (1.25pt);
+  \node[ptlabel,#3] at (#1) {$#2$};}
+\newcommand{\cpt}[3]{%
+  \draw[elem,fill=white] (#1) circle (1.5pt);
+  \node[ptlabel,#3] at (#1) {$#2$};}
+\newcommand{\apt}[3]{%
+  \fill[black!45] (#1) circle (1.0pt);
+  \node[auxlabel,#3] at (#1) {$#2$};}
+% A point drawn without any label (a crossing that needs no name).
+\newcommand{\gptnl}[1]{\fill (#1) circle (1.25pt);}
+
+% ------------------------------------------------- a free-standing label
+%   #1 = coordinate, #2 = text.  Used for angle names, where automatic
+%   placement round a pic is never good enough in a crowded figure.
+\newcommand{\albl}[2]{\node[anglabel] at (#1) {#2};}
+
+% =====================================================================
+%  THE FIGURE ENVIRONMENT
+%
+%  Deliberately NOT a `figure' float.  A figure of this edition
+%  illustrates one numbered item and must stay beside it; a float that
+%  migrates to the next page would be illustrating whatever happened to
+%  land there.  So: a centred `tikzpicture' in a fixed-width box, set
+%  where it is written, never moved.  The cost is that a figure may
+%  break a page badly; the benefit is that it is always adjacent to the
+%  statement it depicts, which is the only reason it is in the book.
+%
+%      \begin{elemfigure}{ffig:LABEL}{caption text}
+%        \begin{tikzpicture} ... \end{tikzpicture}
+%      \end{elemfigure}
+%
+%  Figures take their own counter, printed as CHAPTER.N, and are cited
+%  with \Cref{ffig:...} like everything else (CONVENTIONS.md 1.1).
+% =====================================================================
+
+\makeatletter
+\newcounter{elemfig}[chapter]
+\renewcommand{\theelemfig}{\thechapter.\arabic{elemfig}}
+% hyperref's patched \newcounter already supplies \theHelemfig (chapter-
+% prefixed, hence unique); \providecommand is the belt-and-braces case
+% of the document ever being built without hyperref.
+\providecommand{\theHelemfig}{elemfig.\thechapter.\arabic{elemfig}}
+\crefname{elemfig}{Figure}{Figures}
+\Crefname{elemfig}{Figure}{Figures}
+
+\newenvironment{elemfigure}[2]{%
+  \par\addvspace{\medskipamount}%
+  \refstepcounter{elemfig}%
+  \label{#1}%
+  \gdef\elem@figcaption{#2}%
+  \noindent\begin{minipage}{\linewidth}%
+  \centering
+}{%
+  \par\vspace{1.0ex}%
+  \begingroup
+    \footnotesize\raggedright\setlength{\parindent}{0pt}%
+    \textbf{Figure~\theelemfig.}\enspace\elem@figcaption\
+    {\scriptsize[\emph{illustrative; it carries no logical weight}]}\par
+  \endgroup
+  \end{minipage}%
+  \par\addvspace{\medskipamount}%
+}
+\makeatother

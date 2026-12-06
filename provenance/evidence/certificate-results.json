@@ -1,0 +1,18 @@
+[
+  {
+    "side": "orig",
+    "commit": "acf1947c861f851e28163c02dd9816d550d233e3",
+    "version": "Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+    "exit": 0,
+    "certificate_sha256": "394b23b0939ad6fb743cbcf59c9a6fb03e57f50dd689a1cf93d1e45e401ef2f0",
+    "twin_sha256": "d6f94dc0f7bfa8e3862d26af464cac9ba42882fdea7a826f64f02ff2c2619397"
+  },
+  {
+    "side": "port",
+    "commit": "4f2b02cba83ca0bde005499212121168989901d0",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "exit": 0,
+    "certificate_sha256": "394b23b0939ad6fb743cbcf59c9a6fb03e57f50dd689a1cf93d1e45e401ef2f0",
+    "twin_sha256": "d6f94dc0f7bfa8e3862d26af464cac9ba42882fdea7a826f64f02ff2c2619397"
+  }
+]

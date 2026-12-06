@@ -1,0 +1,10 @@
+name = "euclid"
+version = "0.1.0"
+defaultTargets = ["Euclid"]
+
+# ZERO EXTERNAL DEPENDENCIES.
+# There is deliberately no [[require]] section: no Mathlib, no Batteries, no aesop.
+# See DESIGN.md, section "Why zero dependencies".
+
+[[lean_lib]]
+name = "Euclid"
