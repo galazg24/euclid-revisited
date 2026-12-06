@@ -2,6 +2,8 @@
 
 **Fernando Galaz-García and Fabian Januszewski**
 
+[![Zenodo concept DOI 10.5281/zenodo.24902823](https://zenodo.org/badge/DOI/10.5281/zenodo.24902823.svg)](https://doi.org/10.5281/zenodo.24902823)
+
 **Read Edition 4.1** · [Books I and II together (371 pages)](books/pdf/edition-4.1/elements-i-ii.pdf) · [Book I (301 pages)](books/pdf/edition-4.1/book-i.pdf) · [Book II (68 pages)](books/pdf/edition-4.1/book-ii.pdf) · [Translation credit](THIRD_PARTY_RIGHTS.md)
 
 This project follows Euclid’s propositions from classical mathematical text into Lean and back into mathematical prose. The formal development makes the objects, hypotheses and steps available for inspection. The reconstructed books explain what the proofs establish and which assumptions they use. A reader can follow the exposition without installing Lean.
@@ -33,6 +35,8 @@ We thank Richard Fitzpatrick for kindly granting permission to include quotation
 
 Claude and GPT assisted proof development, formalisation, reconstruction and independent review. The two human authors supervised the work, adjudicated findings and take scholarly responsibility. The books preserve the historical title-page credit. [Authors](AUTHORS.md)
 
-Suggested citation: Fernando Galaz-García and Fabian Januszewski, *Euclid Revisited: From the Elements to Formal Proof and Back*, Books I and II, repository release v1.0.0, back-translation Edition 4.1. Identify the Git commit or version-specific DOI for the version consulted. [Citation metadata](CITATION.cff)
+Fernando Galaz-García and Fabian Januszewski (2026). *Euclid Revisited: From the Elements to Formal Proof and Back*. Books I and II, v1.0.0 (back-translation Edition 4.1). Zenodo. [https://doi.org/10.5281/zenodo.24902824](https://doi.org/10.5281/zenodo.24902824)
+
+Use the version-specific DOI above to cite or reproduce v1.0.0. The concept DOI identifies the project across releases. [Concept DOI](https://doi.org/10.5281/zenodo.24902823) · [Citation metadata](CITATION.cff) · [Archived v1.0.0 checksum manifest](release/v1.0.0/RELEASE_MANIFEST.sha256)
 
 Richard Fitzpatrick kindly granted permission for the project to include and redistribute credited excerpts and adaptations from his translation. The authors license their original formalisation and software under Apache-2.0 and their original books, figures and scholarly documentation under CC BY 4.0. Fitzpatrick’s expression is excluded from those grants. [Acknowledgements](ACKNOWLEDGEMENTS.md) · [Translation credit and permission](THIRD_PARTY_RIGHTS.md) · [Component terms](LICENSES/COMPONENTS.md) · [Editorial acceptance dossier](provenance/edition-4.1/README.md)
